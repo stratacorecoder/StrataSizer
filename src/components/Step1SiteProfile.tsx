@@ -1,15 +1,23 @@
 import React from 'react';
 import type { SiteProfile, LocationType, UtilityRateClass } from '../types';
 import { LOCATION_PRESETS, TARIFF_PRESETS } from '../constants/config';
-import { MapPin, Car, Clock, Zap, ArrowRight, Info } from 'lucide-react';
+import { MapPin, Car, Clock, Zap, ArrowRight, Info, ChevronDown } from 'lucide-react';
 
 interface Step1Props {
   siteProfile: SiteProfile;
+  electricityCostPerKwh: number;
   onChange: (updated: SiteProfile) => void;
+  onElectricityCostChange: (ratePerKwh: number) => void;
   onNext: () => void;
 }
 
-export const Step1SiteProfile: React.FC<Step1Props> = ({ siteProfile, onChange, onNext }) => {
+export const Step1SiteProfile: React.FC<Step1Props> = ({
+  siteProfile,
+  electricityCostPerKwh,
+  onChange,
+  onElectricityCostChange,
+  onNext,
+}) => {
   const handleLocationPresetSelect = (locId: LocationType) => {
     const preset = LOCATION_PRESETS[locId];
     onChange({
@@ -21,6 +29,16 @@ export const Step1SiteProfile: React.FC<Step1Props> = ({ siteProfile, onChange, 
       availableGridKw: preset.defaultGridKw,
     });
   };
+
+  const handleTariffSelect = (rateClass: UtilityRateClass) => {
+    onChange({ ...siteProfile, utilityRateClass: rateClass });
+    if (rateClass !== 'custom') {
+      onElectricityCostChange(TARIFF_PRESETS[rateClass].ratePerKwh);
+    }
+  };
+
+  const selectedTariff = TARIFF_PRESETS[siteProfile.utilityRateClass];
+  const isCustomTariff = siteProfile.utilityRateClass === 'custom';
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
@@ -176,34 +194,60 @@ export const Step1SiteProfile: React.FC<Step1Props> = ({ siteProfile, onChange, 
           </div>
 
           {/* Utility Rate Class */}
-          <div className="md:col-span-2">
+          <div className="md:col-span-2 space-y-3">
             <label className="block text-xs font-semibold text-slate-700 mb-1">
               Utility Distribution Rate Class (Philippine DU)
             </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {Object.values(TARIFF_PRESETS).map((tariff) => {
-                const isSelected = siteProfile.utilityRateClass === tariff.id;
-                return (
-                  <button
-                    key={tariff.id}
-                    type="button"
-                    onClick={() => onChange({ ...siteProfile, utilityRateClass: tariff.id as UtilityRateClass })}
-                    className={`p-3.5 rounded-xl border text-left transition-all flex justify-between items-center ${
-                      isSelected
-                        ? 'bg-emerald-50 border-emerald-500 text-emerald-900 ring-2 ring-emerald-500/10'
-                        : 'bg-slate-50/50 border-slate-200 text-slate-800 hover:bg-slate-100/60'
-                    }`}
-                  >
-                    <div>
-                      <p className="text-xs font-bold text-slate-900">{tariff.name}</p>
-                      <p className="text-[11px] text-slate-500">{tariff.description}</p>
-                    </div>
-                    <span className="text-xs font-mono font-bold text-emerald-700 ml-2">
-                      ₱{tariff.ratePerKwh}/kWh
-                    </span>
-                  </button>
-                );
-              })}
+
+            <div className="relative">
+              <select
+                value={siteProfile.utilityRateClass}
+                onChange={(e) => handleTariffSelect(e.target.value as UtilityRateClass)}
+                className="w-full appearance-none bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 pr-10 text-sm font-semibold text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 cursor-pointer"
+              >
+                {Object.values(TARIFF_PRESETS).map((tariff) => (
+                  <option key={tariff.id} value={tariff.id}>
+                    {tariff.name}
+                    {tariff.id !== 'custom' ? ` — ₱${tariff.ratePerKwh.toFixed(2)}/kWh` : ''}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+            </div>
+
+            <div
+              className={`p-3.5 rounded-xl border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 ${
+                isCustomTariff
+                  ? 'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-500/10'
+                  : 'bg-slate-50/50 border-slate-200'
+              }`}
+            >
+              <div>
+                <p className="text-xs font-bold text-slate-900">{selectedTariff.name}</p>
+                <p className="text-[11px] text-slate-500">{selectedTariff.description}</p>
+              </div>
+
+              {isCustomTariff ? (
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="text-xs font-semibold text-emerald-800">₱</span>
+                  <input
+                    type="number"
+                    min="5"
+                    max="35"
+                    step="0.10"
+                    value={electricityCostPerKwh}
+                    onChange={(e) =>
+                      onElectricityCostChange(Math.max(0, Number(e.target.value)))
+                    }
+                    className="w-28 bg-white border border-emerald-400 rounded-lg px-3 py-1.5 text-sm font-mono font-bold text-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/30"
+                  />
+                  <span className="text-xs font-mono font-bold text-emerald-700">/kWh</span>
+                </div>
+              ) : (
+                <span className="text-xs font-mono font-bold text-emerald-700 shrink-0">
+                  ₱{selectedTariff.ratePerKwh.toFixed(2)}/kWh
+                </span>
+              )}
             </div>
           </div>
         </div>

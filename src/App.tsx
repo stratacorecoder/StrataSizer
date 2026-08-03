@@ -80,7 +80,11 @@ export const App: React.FC = () => {
         {currentStep === 1 && (
           <Step1SiteProfile
             siteProfile={siteProfile}
+            electricityCostPerKwh={financials.electricityCostPerKwh}
             onChange={setSiteProfile}
+            onElectricityCostChange={(ratePerKwh) =>
+              setFinancials((prev) => ({ ...prev, electricityCostPerKwh: ratePerKwh }))
+            }
             onNext={() => goToStep(2)}
           />
         )}
