@@ -129,51 +129,95 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
             {formatPHP(results.totalCapex)}
           </p>
           <div className="text-[11px] text-ink-soft font-mono pt-1 border-t border-line">
-            Equity: {formatPHP(results.equityInvestment)}
+            {results.isNoCapexModel
+              ? 'Your equity: ₱0 (partner-funded)'
+              : `Equity: ${formatPHP(results.equityInvestment)}`}
           </div>
         </div>
 
         <div className="vs-kpi space-y-1">
           <div className="flex justify-between items-center text-xs text-ink-soft font-medium">
-            <span>Payback Period</span>
+            <span>{results.isNoCapexModel ? '5-Yr Operator Share' : 'Payback Period'}</span>
             <Clock className="w-4 h-4 text-sea" />
           </div>
-          <p className="text-xl lg:text-2xl font-mono font-bold text-sea">
-            {results.paybackPeriodMonths !== null ? `${results.paybackPeriodMonths} Mos` : '> 60 Mos'}
-          </p>
-          <div className="text-[11px] text-ink-soft font-mono pt-1 border-t border-line">
-            {results.paybackPeriodMonths !== null
-              ? `~${(results.paybackPeriodMonths / 12).toFixed(1)} Years`
-              : 'Requires price adjust'}
-          </div>
+          {results.isNoCapexModel ? (
+            <>
+              <p className="text-xl lg:text-2xl font-mono font-bold text-sea">
+                {formatPHP(results.fiveYearOperatorProfit)}
+              </p>
+              <div className="text-[11px] text-ink-soft font-mono pt-1 border-t border-line">
+                Your cut · {results.operatorProfitSharePercent}% of profits
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="text-xl lg:text-2xl font-mono font-bold text-sea">
+                {results.paybackPeriodMonths !== null
+                  ? `${results.paybackPeriodMonths} Mos`
+                  : '> 60 Mos'}
+              </p>
+              <div className="text-[11px] text-ink-soft font-mono pt-1 border-t border-line">
+                {results.paybackPeriodMonths !== null
+                  ? `~${(results.paybackPeriodMonths / 12).toFixed(1)} Years`
+                  : 'Requires price adjust'}
+              </div>
+            </>
+          )}
         </div>
 
         <div className="vs-kpi space-y-1">
           <div className="flex justify-between items-center text-xs text-ink-soft font-medium">
-            <span>5-Year ROI %</span>
+            <span>{results.isNoCapexModel ? '5-Yr Investor Share' : '5-Year ROI %'}</span>
             <TrendingUp className="w-4 h-4 text-sea" />
           </div>
-          <p className="text-xl lg:text-2xl font-mono font-bold text-sea-deep">
-            {results.fiveYearRoiPercent}%
-          </p>
-          <div className="text-[11px] text-ink-soft font-mono pt-1 border-t border-line">
-            5-Yr Net: {formatPHP(results.monthlyBreakdown[59]?.cumulativeCashFlow || 0)}
-          </div>
+          {results.isNoCapexModel ? (
+            <>
+              <p className="text-xl lg:text-2xl font-mono font-bold text-warn">
+                {formatPHP(results.fiveYearInvestorProfit)}
+              </p>
+              <div className="text-[11px] text-ink-soft font-mono pt-1 border-t border-line">
+                Partner cut · {results.investorProfitSharePercent}% of profits
+              </div>
+            </>
+          ) : (
+            <>
+              <p className="text-xl lg:text-2xl font-mono font-bold text-sea-deep">
+                {results.fiveYearRoiPercent}%
+              </p>
+              <div className="text-[11px] text-ink-soft font-mono pt-1 border-t border-line">
+                5-Yr Net: {formatPHP(results.monthlyBreakdown[59]?.cumulativeCashFlow || 0)}
+              </div>
+            </>
+          )}
         </div>
 
         <div className="vs-kpi space-y-1">
           <div className="flex justify-between items-center text-xs text-ink-soft font-medium">
-            <span>5-Yr NPV (8% Disc)</span>
+            <span>{results.isNoCapexModel ? 'Operator NPV (8%)' : '5-Yr NPV (8% Disc)'}</span>
             <Zap className="w-4 h-4 text-warn" />
           </div>
           <p className="text-xl lg:text-2xl font-mono font-bold text-warn">
             {formatPHP(results.npv)}
           </p>
           <div className="text-[11px] text-ink-soft font-mono pt-1 border-t border-line">
-            IRR: {results.irr !== null ? `${results.irr}%` : 'N/A'}
+            {results.isNoCapexModel
+              ? 'IRR N/A · zero equity outlay'
+              : `IRR: ${results.irr !== null ? `${results.irr}%` : 'N/A'}`}
           </div>
         </div>
       </div>
+
+      {results.isNoCapexModel && (
+        <div className="vs-panel vs-anim-item border-sea/30 bg-sea/5 text-xs space-y-2">
+          <p className="font-bold text-sm text-ink">No CAPEX · profit-share model</p>
+          <p className="text-ink-soft leading-relaxed">
+            Station CAPEX ({formatPHP(results.totalCapex)}) is funded by the capital partner. Monthly operating
+            profit is split {results.operatorProfitSharePercent}% operator / {results.investorProfitSharePercent}%
+            investor when positive; losses stay with the operator. Charts and free cash flow below show your
+            operator share only.
+          </p>
+        </div>
+      )}
 
       <section className="vs-panel vs-anim-item space-y-4">
         <h3 className="vs-section-title border-b border-line pb-3 flex items-center gap-2">
@@ -285,7 +329,9 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
                 <th className="p-3">Electricity Cost</th>
                 <th className="p-3">OPEX</th>
                 <th className="p-3">Debt Service</th>
-                <th className="p-3">Free Cash Flow</th>
+                <th className="p-3">
+                  {results.isNoCapexModel ? 'Operator Share' : 'Free Cash Flow'}
+                </th>
                 <th className="p-3 text-right">Cumulative Cash</th>
               </tr>
             </thead>
@@ -323,6 +369,13 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
                     <th className="p-2">Elec Cost</th>
                     <th className="p-2">OPEX</th>
                     <th className="p-2">Debt</th>
+                    {results.isNoCapexModel && (
+                      <>
+                        <th className="p-2">Op. Profit</th>
+                        <th className="p-2">Operator</th>
+                        <th className="p-2">Investor</th>
+                      </>
+                    )}
                     <th className="p-2">Net Cash</th>
                     <th className="p-2 text-right">Cumulative</th>
                   </tr>
@@ -337,6 +390,13 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
                       <td className="p-2 text-warn">{formatPHP(m.electricityCost)}</td>
                       <td className="p-2 text-ink-soft">{formatPHP(m.opex)}</td>
                       <td className="p-2 text-danger">{formatPHP(m.debtService)}</td>
+                      {results.isNoCapexModel && (
+                        <>
+                          <td className="p-2 text-ink-soft">{formatPHP(m.operatingProfit)}</td>
+                          <td className="p-2 text-sea">{formatPHP(m.operatorShare)}</td>
+                          <td className="p-2 text-warn">{formatPHP(m.investorShare)}</td>
+                        </>
+                      )}
                       <td className="p-2 font-bold text-sea-deep">{formatPHP(m.netCashFlow)}</td>
                       <td className="p-2 text-right font-bold text-ink">
                         {formatPHP(m.cumulativeCashFlow)}

@@ -198,6 +198,7 @@ export const INITIAL_FINANCIAL_ASSUMPTIONS: FinancialAssumptions = {
   downPaymentPercent: 30,
   loanInterestRateAnnual: 9.5,
   loanTermYears: 5,
+  operatorProfitSharePercent: 40,
 
   utilizationRamp: {
     month1to6: 18,   // 18% equivalent daily operating load

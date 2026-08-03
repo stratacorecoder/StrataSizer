@@ -2,7 +2,7 @@ export type LocationType = 'mall' | 'highway' | 'condo' | 'office' | 'gas_statio
 
 export type UtilityRateClass = 'meralco_commercial' | 'meralco_industrial' | 'provincial_du' | 'custom';
 
-export type FinancingType = 'cash' | 'loan';
+export type FinancingType = 'cash' | 'loan' | 'no_capex';
 
 export interface SiteProfile {
   locationType: LocationType;
@@ -53,6 +53,8 @@ export interface FinancialAssumptions {
   downPaymentPercent: number; // e.g., 30%
   loanInterestRateAnnual: number; // e.g., 9.5%
   loanTermYears: number; // e.g., 5
+  /** Operator share of monthly operating profit under No CAPEX (0–100). Investor gets the rest. */
+  operatorProfitSharePercent: number;
 
   // Utilization Ramp Curve (% of maximum operating hours per day, e.g. max 16 hrs/day)
   utilizationRamp: {
@@ -72,6 +74,12 @@ export interface MonthlyData {
   electricityCost: number;
   opex: number;
   debtService: number;
+  /** Gross revenue − electricity − OPEX (before debt / profit share). */
+  operatingProfit: number;
+  /** Operator portion after profit share (No CAPEX) or full residual (cash/loan). */
+  operatorShare: number;
+  /** Capex partner / investor portion (No CAPEX only; else 0). */
+  investorShare: number;
   netCashFlow: number;
   cumulativeCashFlow: number;
 }
@@ -93,9 +101,15 @@ export interface CalculationResults {
   totalCapex: number;
   hardwareCapex: number;
   installationCapex: number;
-  equityInvestment: number; // Initial cash outlay (Cash = 100% CAPEX, Loan = Downpayment)
+  equityInvestment: number; // Initial cash outlay (Cash = 100% CAPEX, Loan = Downpayment, No CAPEX = 0)
   loanAmount: number;
   monthlyDebtPayment: number;
+  /** True when site host funds $0 CAPEX and shares operating profit with the capex partner. */
+  isNoCapexModel: boolean;
+  operatorProfitSharePercent: number;
+  investorProfitSharePercent: number;
+  fiveYearOperatorProfit: number;
+  fiveYearInvestorProfit: number;
   
   // Sizing & Grid Load Metrics
   totalKwDemand: number;
@@ -127,6 +141,7 @@ export interface SensitivityMatrixCell {
   paybackMonths: number | null;
   fiveYearRoi: number;
   npv: number;
+  fiveYearOperatorProfit: number;
 }
 
 export interface SensitivityMatrix {

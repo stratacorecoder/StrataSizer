@@ -163,6 +163,10 @@ export function calculateResults(
   const totalCapex = hardwareCapex + installationCapex;
 
   // 2. Financing Setup
+  const isNoCapex = financials.financingType === 'no_capex';
+  const operatorSharePct = Math.min(100, Math.max(0, financials.operatorProfitSharePercent));
+  const investorSharePct = 100 - operatorSharePct;
+
   let equityInvestment = totalCapex;
   let loanAmount = 0;
   let monthlyDebtPayment = 0;
@@ -175,6 +179,11 @@ export function calculateResults(
       financials.loanInterestRateAnnual,
       financials.loanTermYears
     );
+  } else if (isNoCapex) {
+    // Capex partner funds hardware + install; site host puts up $0 equity
+    equityInvestment = 0;
+    loanAmount = 0;
+    monthlyDebtPayment = 0;
   }
 
   // 3. Grid Power Load & Sizing Checks
@@ -237,18 +246,45 @@ export function calculateResults(
     // Electricity CoGS
     const electricityCost = totalKwhDelivered * financials.electricityCostPerKwh;
 
-    // Debt payment applies during loan term
-    const activeDebtPayment = m <= financials.loanTermYears * 12 ? monthlyDebtPayment : 0;
+    // Operating profit before debt / profit share
+    const operatingProfit = grossRevenue - electricityCost - fixedOpexMonthly;
 
-    const netCashFlow = grossRevenue - electricityCost - fixedOpexMonthly - activeDebtPayment;
-    
-    // Check payback period
+    // Debt payment applies during loan term (cash / no-capex → 0)
+    const activeDebtPayment =
+      financials.financingType === 'loan' && m <= financials.loanTermYears * 12
+        ? monthlyDebtPayment
+        : 0;
+
+    let operatorShare = 0;
+    let investorShare = 0;
+    let netCashFlow = 0;
+
+    if (isNoCapex) {
+      /**
+       * No CAPEX profit share:
+       * - Positive operating profit is split by negotiated %.
+       * - Losses stay with the operator (host keeps site viable; investor is not billed).
+       */
+      if (operatingProfit > 0) {
+        operatorShare = operatingProfit * (operatorSharePct / 100);
+        investorShare = operatingProfit * (investorSharePct / 100);
+      } else {
+        operatorShare = operatingProfit;
+        investorShare = 0;
+      }
+      netCashFlow = operatorShare;
+    } else {
+      operatorShare = operatingProfit - activeDebtPayment;
+      investorShare = 0;
+      netCashFlow = operatorShare;
+    }
+
+    // Check payback period (N/A conceptually for zero equity — leave null when no CAPEX)
     const prevCumulative = cumulativeCash;
     cumulativeCash += netCashFlow;
 
-    if (paybackMonth === null && cumulativeCash >= 0) {
+    if (!isNoCapex && paybackMonth === null && cumulativeCash >= 0) {
       if (netCashFlow > 0) {
-        // Fractional month calculation
         const fraction = Math.abs(prevCumulative) / netCashFlow;
         paybackMonth = Math.round(((m - 1) + fraction) * 10) / 10;
       } else {
@@ -264,6 +300,9 @@ export function calculateResults(
       electricityCost: Math.round(electricityCost),
       opex: Math.round(fixedOpexMonthly),
       debtService: Math.round(activeDebtPayment),
+      operatingProfit: Math.round(operatingProfit),
+      operatorShare: Math.round(operatorShare),
+      investorShare: Math.round(investorShare),
       netCashFlow: Math.round(netCashFlow),
       cumulativeCashFlow: Math.round(cumulativeCash),
     });
@@ -284,7 +323,8 @@ export function calculateResults(
       yearMonths.reduce((sum, m) => sum + m.utilizationPercent, 0) / 12
     );
     const noi = grossRev - elecCost - opexTot;
-    const fcf = noi - debtServ;
+    const operatorYear = yearMonths.reduce((sum, m) => sum + m.operatorShare, 0);
+    const fcf = isNoCapex ? operatorYear : noi - debtServ;
     const endCumulative = yearMonths[11].cumulativeCashFlow;
 
     yearlyBreakdown.push({
@@ -303,9 +343,12 @@ export function calculateResults(
 
   // 8. ROI, NPV, and IRR
   const year5Cumulative = monthlyBreakdown[59].cumulativeCashFlow;
-  const fiveYearRoiPercent = equityInvestment > 0 ? (year5Cumulative / equityInvestment) * 100 : 0;
+  const fiveYearOperatorProfit = monthlyBreakdown.reduce((s, m) => s + m.operatorShare, 0);
+  const fiveYearInvestorProfit = monthlyBreakdown.reduce((s, m) => s + m.investorShare, 0);
+  const fiveYearRoiPercent =
+    equityInvestment > 0 ? (year5Cumulative / equityInvestment) * 100 : 0;
   const npv = calculateNPV(equityInvestment, monthlyCashFlowList);
-  const irr = calculateIRR(equityInvestment, monthlyCashFlowList);
+  const irr = equityInvestment > 0 ? calculateIRR(equityInvestment, monthlyCashFlowList) : null;
 
   // Recommendations
   const recs = calculateRecommendedPorts(site, chargers);
@@ -317,6 +360,11 @@ export function calculateResults(
     equityInvestment,
     loanAmount,
     monthlyDebtPayment: Math.round(monthlyDebtPayment),
+    isNoCapexModel: isNoCapex,
+    operatorProfitSharePercent: operatorSharePct,
+    investorProfitSharePercent: investorSharePct,
+    fiveYearOperatorProfit: Math.round(fiveYearOperatorProfit),
+    fiveYearInvestorProfit: Math.round(fiveYearInvestorProfit),
 
     totalKwDemand,
     availableGridKw: site.availableGridKw,
@@ -411,6 +459,7 @@ export function generateSensitivityMatrix(
         paybackMonths: res.paybackPeriodMonths,
         fiveYearRoi: res.fiveYearRoiPercent,
         npv: res.npv,
+        fiveYearOperatorProfit: res.fiveYearOperatorProfit,
       });
     }
 

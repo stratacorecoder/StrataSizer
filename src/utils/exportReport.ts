@@ -68,10 +68,20 @@ export function exportResultsCSV(
   lines.push(`Electricity Cost (PHP/kWh),${financials.electricityCostPerKwh}`);
   lines.push('');
   lines.push('SUMMARY KPIs');
+  lines.push(`Financing,${financials.financingType}`);
   lines.push(`Total CAPEX (PHP),${results.totalCapex}`);
   lines.push(`Equity Investment (PHP),${results.equityInvestment}`);
-  lines.push(`Payback (months),${results.paybackPeriodMonths ?? '>60'}`);
-  lines.push(`5-Year ROI (%),${results.fiveYearRoiPercent}`);
+  if (results.isNoCapexModel) {
+    lines.push(`Operator Profit Share (%),${results.operatorProfitSharePercent}`);
+    lines.push(`Investor Profit Share (%),${results.investorProfitSharePercent}`);
+    lines.push(`5-Year Operator Profit (PHP),${results.fiveYearOperatorProfit}`);
+    lines.push(`5-Year Investor Profit (PHP),${results.fiveYearInvestorProfit}`);
+    lines.push(`Payback (months),N/A (zero equity)`);
+    lines.push(`5-Year ROI (%),N/A`);
+  } else {
+    lines.push(`Payback (months),${results.paybackPeriodMonths ?? '>60'}`);
+    lines.push(`5-Year ROI (%),${results.fiveYearRoiPercent}`);
+  }
   lines.push(`NPV @ 8% (PHP),${results.npv}`);
   lines.push(`IRR (%),${results.irr ?? 'N/A'}`);
   lines.push('');
@@ -94,11 +104,38 @@ export function exportResultsCSV(
   lines.push('');
   lines.push('MONTHLY SCHEDULE');
   lines.push(
-    'Month,Utilization (%),Energy (kWh),Gross Revenue (PHP),Electricity Cost (PHP),OPEX (PHP),Debt Service (PHP),Net Cash Flow (PHP),Cumulative Cash Flow (PHP)'
+    results.isNoCapexModel
+      ? 'Month,Utilization (%),Energy (kWh),Gross Revenue (PHP),Electricity Cost (PHP),OPEX (PHP),Operating Profit (PHP),Operator Share (PHP),Investor Share (PHP),Net Cash Flow (PHP),Cumulative Cash Flow (PHP)'
+      : 'Month,Utilization (%),Energy (kWh),Gross Revenue (PHP),Electricity Cost (PHP),OPEX (PHP),Debt Service (PHP),Net Cash Flow (PHP),Cumulative Cash Flow (PHP)'
   );
   results.monthlyBreakdown.forEach((m) => {
     lines.push(
-      [m.month, m.utilizationPercent, m.kwhDelivered, m.revenue, m.electricityCost, m.opex, m.debtService, m.netCashFlow, m.cumulativeCashFlow]
+      (results.isNoCapexModel
+        ? [
+            m.month,
+            m.utilizationPercent,
+            m.kwhDelivered,
+            m.revenue,
+            m.electricityCost,
+            m.opex,
+            m.operatingProfit,
+            m.operatorShare,
+            m.investorShare,
+            m.netCashFlow,
+            m.cumulativeCashFlow,
+          ]
+        : [
+            m.month,
+            m.utilizationPercent,
+            m.kwhDelivered,
+            m.revenue,
+            m.electricityCost,
+            m.opex,
+            m.debtService,
+            m.netCashFlow,
+            m.cumulativeCashFlow,
+          ]
+      )
         .map(csvEscape)
         .join(',')
     );
@@ -398,15 +435,25 @@ export function exportResultsPDF(
   y = sectionTitle(pdf, 'Executive Summary', y);
 
   const cardW = (pageW - 28 - 9) / 4;
-  const kpis = [
-    { label: 'Total CAPEX', value: pdfMoney(results.totalCapex, true) },
-    {
-      label: 'Payback Period',
-      value: results.paybackPeriodMonths !== null ? `${results.paybackPeriodMonths} months` : '> 60 months',
-    },
-    { label: '5-Year ROI', value: `${results.fiveYearRoiPercent.toLocaleString()}%` },
-    { label: 'NPV @ 8%', value: pdfMoney(results.npv, true) },
-  ];
+  const kpis = results.isNoCapexModel
+    ? [
+        { label: 'Total CAPEX', value: pdfMoney(results.totalCapex, true) },
+        { label: '5-Yr Operator', value: pdfMoney(results.fiveYearOperatorProfit, true) },
+        { label: '5-Yr Investor', value: pdfMoney(results.fiveYearInvestorProfit, true) },
+        { label: 'Operator NPV @ 8%', value: pdfMoney(results.npv, true) },
+      ]
+    : [
+        { label: 'Total CAPEX', value: pdfMoney(results.totalCapex, true) },
+        {
+          label: 'Payback Period',
+          value:
+            results.paybackPeriodMonths !== null
+              ? `${results.paybackPeriodMonths} months`
+              : '> 60 months',
+        },
+        { label: '5-Year ROI', value: `${results.fiveYearRoiPercent.toLocaleString()}%` },
+        { label: 'NPV @ 8%', value: pdfMoney(results.npv, true) },
+      ];
 
   kpis.forEach((kpi, i) => {
     const x = 14 + i * (cardW + 3);
@@ -430,7 +477,9 @@ export function exportResultsPDF(
   pdf.setFontSize(8.5);
   pdf.setTextColor(...MUTED);
   pdf.text(
-    `IRR ${results.irr !== null ? `${results.irr}%` : 'N/A'}   ·   Equity ${pdfMoney(results.equityInvestment, true)}   ·   Loan ${pdfMoney(results.loanAmount, true)}   ·   ${siteName}`,
+    results.isNoCapexModel
+      ? `No CAPEX profit share   ·   Operator ${results.operatorProfitSharePercent}% / Investor ${results.investorProfitSharePercent}%   ·   Equity PHP 0   ·   ${siteName}`
+      : `IRR ${results.irr !== null ? `${results.irr}%` : 'N/A'}   ·   Equity ${pdfMoney(results.equityInvestment, true)}   ·   Loan ${pdfMoney(results.loanAmount, true)}   ·   ${siteName}`,
     14,
     y
   );
@@ -654,10 +703,22 @@ export function exportResultsPDF(
 
   y += 8;
   y = sectionTitle(pdf, 'Financing & OPEX', y);
-  kv(pdf, 'Financing', financials.financingType.toUpperCase(), 14, y);
-  kv(pdf, 'Down payment', `${financials.downPaymentPercent}%`, 70, y);
-  kv(pdf, 'Interest', `${financials.loanInterestRateAnnual}%`, 126, y);
-  kv(pdf, 'Term', `${financials.loanTermYears} yrs`, 168, y);
+  const financingLabel =
+    financials.financingType === 'no_capex'
+      ? 'NO CAPEX'
+      : financials.financingType === 'loan'
+        ? 'LOAN'
+        : 'CASH';
+  kv(pdf, 'Financing', financingLabel, 14, y);
+  if (results.isNoCapexModel) {
+    kv(pdf, 'Operator share', `${results.operatorProfitSharePercent}%`, 70, y);
+    kv(pdf, 'Investor share', `${results.investorProfitSharePercent}%`, 126, y);
+    kv(pdf, 'Your equity', 'PHP 0', 168, y);
+  } else {
+    kv(pdf, 'Down payment', `${financials.downPaymentPercent}%`, 70, y);
+    kv(pdf, 'Interest', `${financials.loanInterestRateAnnual}%`, 126, y);
+    kv(pdf, 'Term', `${financials.loanTermYears} yrs`, 168, y);
+  }
   y += 14;
   kv(pdf, 'Maintenance', `${financials.maintenancePercentAnnual}% / yr`, 14, y);
   kv(pdf, 'Insurance', `${financials.insuranceAnnualPercent}% / yr`, 70, y);

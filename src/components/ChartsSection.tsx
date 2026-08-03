@@ -58,14 +58,20 @@ export const ChartsSection: React.FC<ChartsSectionProps> = ({ results }) => {
               <h3 className="vs-section-title text-base">5-Year Cumulative Cash Flow & Break-Even</h3>
             </div>
             <p className="text-xs text-ink-soft mt-0.5">
-              Tracks initial outlay recovery and net cumulative profits across 60 months.
+              {results.isNoCapexModel
+                ? 'Operator cumulative share of operating profits across 60 months (₱0 equity outlay).'
+                : 'Tracks initial outlay recovery and net cumulative profits across 60 months.'}
             </p>
           </div>
 
           <div className="flex items-center space-x-4 text-xs font-mono">
             <div>
-              <span className="text-ink-soft">Equity Outlay: </span>
-              <span className="text-danger font-bold">-{formatPHP(results.equityInvestment)}</span>
+              <span className="text-ink-soft">
+                {results.isNoCapexModel ? 'Your equity: ' : 'Equity Outlay: '}
+              </span>
+              <span className={`font-bold ${results.isNoCapexModel ? 'text-sea' : 'text-danger'}`}>
+                {results.isNoCapexModel ? '₱0' : `-${formatPHP(results.equityInvestment)}`}
+              </span>
             </div>
             <div>
               <span className="text-ink-soft">Yr 5 Net: </span>

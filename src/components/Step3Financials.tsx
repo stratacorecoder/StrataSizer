@@ -1,7 +1,7 @@
 import React from 'react';
 import type { FinancialAssumptions } from '../types';
 import { applyUtilityCostChange } from '../constants/config';
-import { DollarSign, Percent, ArrowLeft, BarChart3, TrendingUp, Building2 } from 'lucide-react';
+import { DollarSign, Percent, ArrowLeft, BarChart3, TrendingUp, Building2, Handshake } from 'lucide-react';
 
 interface Step3Props {
   financials: FinancialAssumptions;
@@ -267,12 +267,12 @@ export const Step3Financials: React.FC<Step3Props> = ({
       </section>
 
       <section className="vs-panel vs-anim-item space-y-4">
-        <div className="flex flex-col sm:flex-row justify-between sm:items-center border-b border-line pb-3 gap-3">
+        <div className="flex flex-col gap-3 border-b border-line pb-3">
           <h3 className="vs-section-title flex items-center gap-2">
             <Percent className="w-4 h-4 text-sea" /> Capital Financing Structure
           </h3>
 
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() => onChange({ ...financials, financingType: 'cash' })}
@@ -290,6 +290,15 @@ export const Step3Financials: React.FC<Step3Props> = ({
               }`}
             >
               Bank Debt / Loan
+            </button>
+            <button
+              type="button"
+              onClick={() => onChange({ ...financials, financingType: 'no_capex' })}
+              className={`vs-choice px-3 py-1.5 text-xs font-semibold ${
+                financials.financingType === 'no_capex' ? 'vs-choice-active' : ''
+              }`}
+            >
+              No CAPEX (Profit Share)
             </button>
           </div>
         </div>
@@ -336,6 +345,95 @@ export const Step3Financials: React.FC<Step3Props> = ({
                 }
                 className="vs-input font-mono text-sm"
               />
+            </div>
+          </div>
+        )}
+
+        {financials.financingType === 'no_capex' && (
+          <div className="space-y-4 pt-1">
+            <div className="vs-panel-quiet space-y-3">
+              <div className="flex items-start gap-2">
+                <Handshake className="w-4 h-4 text-sea shrink-0 mt-0.5" />
+                <div>
+                  <h4 className="text-sm font-bold text-ink">How No CAPEX profit sharing works</h4>
+                  <p className="vs-hint mt-1">
+                    A capital partner funds hardware and installation. You (the site host / operator) put up
+                    ₱0 equity. Each month, operating profit is shared after electricity and OPEX are paid.
+                  </p>
+                </div>
+              </div>
+
+              <ol className="space-y-2 text-xs text-ink-soft list-decimal list-inside leading-relaxed">
+                <li>
+                  <span className="text-ink">Operating profit</span> = Gross revenue − utility electricity −
+                  fixed OPEX (maintenance, software, insurance, rent). No bank debt.
+                </li>
+                <li>
+                  When profit is <span className="text-sea font-semibold">positive</span>, it is split by the
+                  negotiated %: operator keeps their share; the capital partner receives the remainder.
+                </li>
+                <li>
+                  When the month is a <span className="text-danger font-semibold">loss</span>, the operator
+                  bears it in full. The investor is not billed a negative share (their floor is ₱0 that month).
+                </li>
+                <li>
+                  Dashboard cash flows, NPV, and cumulative charts reflect the{' '}
+                  <span className="text-ink font-semibold">operator’s share</span> only. Payback and ROI % are
+                  N/A with zero equity outlay.
+                </li>
+              </ol>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="vs-label flex justify-between">
+                  <span>Operator profit share</span>
+                  <span className="font-mono font-bold text-sea">
+                    {financials.operatorProfitSharePercent}%
+                  </span>
+                </label>
+                <input
+                  type="range"
+                  min="10"
+                  max="90"
+                  step="5"
+                  value={financials.operatorProfitSharePercent}
+                  onChange={(e) =>
+                    onChange({
+                      ...financials,
+                      operatorProfitSharePercent: Math.min(90, Math.max(10, Number(e.target.value))),
+                    })
+                  }
+                  className="w-full accent-[var(--sea)]"
+                />
+                <div className="flex justify-between text-[10px] font-mono text-ink-soft mt-1">
+                  <span>10% operator</span>
+                  <span>90% operator</span>
+                </div>
+              </div>
+
+              <div className="vs-panel-quiet !p-4 flex flex-col justify-center gap-2">
+                <div className="flex justify-between text-xs font-mono">
+                  <span className="text-ink-soft">You (operator)</span>
+                  <span className="font-bold text-sea">{financials.operatorProfitSharePercent}%</span>
+                </div>
+                <div className="h-2 rounded-full bg-mist overflow-hidden flex">
+                  <div
+                    className="h-full bg-sea"
+                    style={{ width: `${financials.operatorProfitSharePercent}%` }}
+                  />
+                  <div
+                    className="h-full bg-warn"
+                    style={{ width: `${100 - financials.operatorProfitSharePercent}%` }}
+                  />
+                </div>
+                <div className="flex justify-between text-xs font-mono">
+                  <span className="text-ink-soft">Capital partner</span>
+                  <span className="font-bold text-warn">
+                    {100 - financials.operatorProfitSharePercent}%
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         )}
