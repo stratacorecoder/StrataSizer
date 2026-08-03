@@ -1,12 +1,28 @@
 import React, { useState } from 'react';
 import type { SiteProfile, ChargerSelection, FinancialAssumptions } from '../types';
 import { generateSensitivityMatrix } from '../utils/calculations';
-import { SlidersHorizontal, ArrowUpDown } from 'lucide-react';
+import { SlidersHorizontal } from 'lucide-react';
 
 interface SensitivitySectionProps {
   siteProfile: SiteProfile;
   chargers: ChargerSelection;
   financials: FinancialAssumptions;
+}
+
+function cellTone(payback: number | null): string {
+  if (payback === null) {
+    return 'bg-danger/15 border-danger/30 text-danger';
+  }
+  if (payback <= 24) {
+    return 'bg-sea/25 border-sea/45 text-ink font-bold';
+  }
+  if (payback <= 36) {
+    return 'bg-sea/12 border-sea/25 text-ink font-semibold';
+  }
+  if (payback <= 48) {
+    return 'bg-warn/15 border-warn/30 text-warn';
+  }
+  return 'bg-white/5 border-white/10 text-ink-soft';
 }
 
 export const SensitivitySection: React.FC<SensitivitySectionProps> = ({
@@ -26,91 +42,87 @@ export const SensitivitySection: React.FC<SensitivitySectionProps> = ({
   );
 
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-5">
-      {/* Header & Control Selectors */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-slate-100 pb-4">
+    <div className="vs-panel space-y-5">
+      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4 border-b border-line pb-4">
         <div>
-          <div className="flex items-center space-x-2">
-            <div className="p-2 rounded-xl bg-teal-50 text-teal-700 border border-teal-200">
+          <div className="flex items-center gap-2">
+            <div className="p-2 rounded-md bg-sea/15 text-sea border border-sea/25">
               <SlidersHorizontal className="w-4 h-4" />
             </div>
-            <h3 className="text-lg font-bold text-slate-900">Live 2-Variable Sensitivity Matrix</h3>
+            <h3 className="vs-section-title">Live 2-Variable Sensitivity Matrix</h3>
           </div>
-          <p className="text-xs text-slate-500 mt-1">
-            Simulate how financial payback (months) and 5-year ROI shift dynamically across different operational conditions.
+          <p className="text-xs text-ink-soft mt-1.5 max-w-xl">
+            Simulate how payback (months) and 5-year ROI shift across operational conditions.
           </p>
         </div>
 
-        {/* Dynamic Variable Selection Toggles */}
-        <div className="flex flex-wrap items-center gap-3 text-xs">
-          <div className="flex items-center space-x-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
-            <span className="text-slate-500 px-2 font-medium">Axis 1 (Row):</span>
+        <div className="flex flex-col sm:flex-row flex-wrap gap-2 text-xs w-full lg:w-auto">
+          <div className="flex items-center gap-1 p-1 rounded-md border border-line bg-black/30">
+            <span className="text-ink-soft px-2 font-semibold uppercase tracking-[0.1em] text-[10px]">
+              Row
+            </span>
             <button
+              type="button"
               onClick={() => setVar1Type('utilization')}
-              className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${
-                var1Type === 'utilization'
-                  ? 'bg-emerald-600 text-white shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+              className={`px-3 py-1.5 rounded-md font-semibold transition-all ${
+                var1Type === 'utilization' ? 'vs-nav-pill-active' : 'text-ink-soft hover:text-ink'
               }`}
             >
               Utilization Ramp
             </button>
             <button
+              type="button"
               onClick={() => setVar1Type('traffic')}
-              className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${
-                var1Type === 'traffic'
-                  ? 'bg-emerald-600 text-white shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+              className={`px-3 py-1.5 rounded-md font-semibold transition-all ${
+                var1Type === 'traffic' ? 'vs-nav-pill-active' : 'text-ink-soft hover:text-ink'
               }`}
             >
               EV Traffic Share
             </button>
           </div>
 
-          <div className="flex items-center space-x-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
-            <span className="text-slate-500 px-2 font-medium">Axis 2 (Col):</span>
+          <div className="flex items-center gap-1 p-1 rounded-md border border-line bg-black/30">
+            <span className="text-ink-soft px-2 font-semibold uppercase tracking-[0.1em] text-[10px]">
+              Col
+            </span>
             <button
+              type="button"
               onClick={() => setVar2Type('driver_price')}
-              className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${
-                var2Type === 'driver_price'
-                  ? 'bg-teal-600 text-white shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+              className={`px-3 py-1.5 rounded-md font-semibold transition-all ${
+                var2Type === 'driver_price' ? 'vs-nav-pill-active' : 'text-ink-soft hover:text-ink'
               }`}
             >
               Driver Retail Price
             </button>
             <button
+              type="button"
               onClick={() => setVar2Type('utility_cost')}
-              className={`px-2.5 py-1 rounded-lg font-semibold transition-all ${
-                var2Type === 'utility_cost'
-                  ? 'bg-teal-600 text-white shadow-2xs'
-                  : 'text-slate-600 hover:text-slate-900'
+              className={`px-3 py-1.5 rounded-md font-semibold transition-all ${
+                var2Type === 'utility_cost' ? 'vs-nav-pill-active' : 'text-ink-soft hover:text-ink'
               }`}
             >
-              Utility Electricity Tariff
+              Utility Tariff
             </button>
           </div>
         </div>
       </div>
 
-      {/* Heatmap Grid */}
-      <div className="overflow-x-auto">
-        <table className="w-full text-center border-collapse min-w-[550px]">
+      <div className="overflow-x-auto rounded-md border border-line">
+        <table className="w-full text-center border-collapse min-w-[580px]">
           <thead>
             <tr>
-              <th className="p-3 text-xs font-bold text-slate-500 bg-slate-100 border border-slate-200 rounded-tl-xl">
-                <div className="flex items-center justify-center gap-1">
-                  <span>{matrixData.var1Label}</span>
-                  <ArrowUpDown className="w-3 h-3 text-slate-400" />
-                  <span>{matrixData.var2Label}</span>
-                </div>
+              <th className="p-3 text-[10px] uppercase tracking-[0.12em] font-bold text-ink-soft bg-mist border-b border-r border-line text-left">
+                {matrixData.var1Label} \ {matrixData.var2Label}
               </th>
               {matrixData.var2Values.map((val, idx) => (
                 <th
                   key={idx}
-                  className="p-2.5 text-xs font-bold text-teal-800 bg-slate-50 border border-slate-200"
+                  className="p-2.5 text-xs font-bold text-sea bg-mist/80 border-b border-line"
                 >
-                  {val} {matrixData.var2Unit}
+                  <span className="font-mono">
+                    {val}
+                    <span className="text-ink-soft font-semibold ml-1">{matrixData.var2Unit}</span>
+                  </span>
                 </th>
               ))}
             </tr>
@@ -119,38 +131,27 @@ export const SensitivitySection: React.FC<SensitivitySectionProps> = ({
           <tbody>
             {matrixData.matrix.map((row, rIdx) => (
               <tr key={rIdx}>
-                <th className="p-2.5 text-xs font-bold text-emerald-800 bg-slate-50 border border-slate-200 text-left px-3">
-                  {matrixData.var1Values[rIdx]} {matrixData.var1Unit}
+                <th className="p-2.5 text-xs font-bold text-ink bg-mist/50 border-r border-b border-line text-left px-3">
+                  <span className="font-mono text-sea">
+                    {matrixData.var1Values[rIdx]}
+                    <span className="text-ink-soft font-semibold ml-1">{matrixData.var1Unit}</span>
+                  </span>
                 </th>
 
                 {row.map((cell, cIdx) => {
                   const payback = cell.paybackMonths;
                   const roi = cell.fiveYearRoi;
 
-                  // Light Heatmap color logic
-                  let bgClass = 'bg-white border-slate-200 text-slate-700';
-                  if (payback !== null && payback <= 24) {
-                    bgClass = 'bg-emerald-100 border-emerald-300 text-emerald-950 font-bold';
-                  } else if (payback !== null && payback <= 36) {
-                    bgClass = 'bg-teal-50 border-teal-200 text-teal-900 font-semibold';
-                  } else if (payback !== null && payback <= 48) {
-                    bgClass = 'bg-amber-50 border-amber-200 text-amber-900';
-                  } else if (payback !== null) {
-                    bgClass = 'bg-slate-50 border-slate-200 text-slate-700';
-                  } else {
-                    bgClass = 'bg-rose-50 border-rose-200 text-rose-800';
-                  }
-
                   return (
                     <td
                       key={cIdx}
-                      className={`p-3 text-xs border transition-colors hover:brightness-95 ${bgClass}`}
+                      className={`p-3 text-xs border-b border-r border-line/60 transition-colors hover:brightness-110 ${cellTone(payback)}`}
                     >
                       <div className="font-mono font-bold text-sm">
                         {payback !== null ? `${payback} mos` : '> 60 mos'}
                       </div>
                       <div className="text-[10px] opacity-80 font-mono mt-0.5">
-                        ROI: {roi}%
+                        ROI: {roi.toFixed(1)}%
                       </div>
                     </td>
                   );
@@ -161,21 +162,20 @@ export const SensitivitySection: React.FC<SensitivitySectionProps> = ({
         </table>
       </div>
 
-      {/* Legend & Guide */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 pt-2 border-t border-slate-100">
-        <span>Heatmap Legend (Payback Period):</span>
-        <div className="flex items-center space-x-3">
-          <span className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" /> Fast (&le; 24 mos)
+      <div className="flex flex-wrap items-center justify-between gap-3 text-[11px] text-ink-soft pt-1">
+        <span className="uppercase tracking-[0.12em] font-bold text-[10px]">Heatmap · payback</span>
+        <div className="flex flex-wrap items-center gap-3">
+          <span className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-sea inline-block" /> Fast (≤ 24 mos)
           </span>
-          <span className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-teal-500 inline-block" /> Target (25-36 mos)
+          <span className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-sea/50 inline-block" /> Target (25–36)
           </span>
-          <span className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" /> Moderate (37-48 mos)
+          <span className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-warn inline-block" /> Moderate (37–48)
           </span>
-          <span className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block" /> Over 5 Yrs (&gt; 60 mos)
+          <span className="flex items-center gap-1.5">
+            <span className="w-2.5 h-2.5 rounded-full bg-danger inline-block" /> Over 5 yrs
           </span>
         </div>
       </div>

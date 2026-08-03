@@ -1,5 +1,6 @@
 import React from 'react';
 import type { FinancialAssumptions } from '../types';
+import { applyUtilityCostChange } from '../constants/config';
 import { DollarSign, Percent, ArrowLeft, BarChart3, TrendingUp, Building2 } from 'lucide-react';
 
 interface Step3Props {
@@ -17,129 +18,143 @@ export const Step3Financials: React.FC<Step3Props> = ({
 }) => {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
-      {/* Step Header */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs">
-        <div className="flex items-center space-x-3 mb-1">
-          <div className="p-2.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
-            <DollarSign className="w-5 h-5" />
-          </div>
-          <div>
-            <h2 className="text-xl font-bold text-slate-900">Step 3: Financial & Operational Assumptions</h2>
-            <p className="text-sm text-slate-500">
-              Configure Philippine electricity tariffs, driver retail pricing, OPEX overheads, and financing parameters.
-            </p>
-          </div>
-        </div>
-      </div>
+      <header className="vs-anim-item">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-sea mb-2 flex items-center gap-2">
+          <DollarSign className="w-3.5 h-3.5" /> Financial assumptions
+        </p>
+        <h2 className="vs-step-title">What will it cost to run?</h2>
+        <p className="vs-step-sub">
+          Configure Philippine electricity tariffs, driver retail pricing, OPEX overheads, and financing parameters.
+        </p>
+      </header>
 
-      {/* Electricity Tariffs & Driver Retail Pricing */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-5">
-        <h3 className="text-base font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
-          <DollarSign className="w-4 h-4 text-emerald-600" /> Tariff Rates & Driver Retail Pricing (₱ / kWh)
+      <section className="vs-panel vs-anim-item space-y-5">
+        <h3 className="vs-section-title flex items-center gap-2 border-b border-line pb-3">
+          <DollarSign className="w-4 h-4 text-sea" /> Tariff Rates & Driver Retail Pricing (₱ / kWh)
         </h3>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Utility Purchase Tariff */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1 flex justify-between">
+            <label className="vs-label flex justify-between">
               <span>Utility Electricity Cost (CoGS)</span>
-              <span className="text-emerald-700 font-mono font-bold">₱{financials.electricityCostPerKwh}/kWh</span>
+              <span className="font-mono font-bold text-sea">₱{financials.electricityCostPerKwh}/kWh</span>
             </label>
             <input
               type="number"
               min="5"
-              max="35"
+              max="50"
               step="0.10"
               value={financials.electricityCostPerKwh}
               onChange={(e) =>
-                onChange({ ...financials, electricityCostPerKwh: Math.max(0, Number(e.target.value)) })
+                onChange(applyUtilityCostChange(financials, Number(e.target.value)))
               }
-              className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2 text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-600 font-mono text-sm"
+              className="vs-input font-mono text-sm"
             />
-            <p className="text-[11px] text-slate-500 mt-1">
-              Rate paid to DU (e.g., Meralco commercial rate ~₱11.50/kWh).
+            <p className="vs-hint">
+              Rate paid to DU. Changing this also adjusts driver retail prices to keep energy margins.
             </p>
           </div>
 
-          {/* AC Driver Price */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1 flex justify-between">
+            <label className="vs-label flex justify-between">
               <span>Driver Retail Price — AC Level 2</span>
-              <span className="text-emerald-700 font-mono font-bold">₱{financials.driverPriceAcPerKwh}/kWh</span>
+              <span className="font-mono font-bold text-sea">₱{financials.driverPriceAcPerKwh}/kWh</span>
             </label>
             <input
               type="number"
               min="10"
-              max="50"
+              max="80"
               step="0.50"
               value={financials.driverPriceAcPerKwh}
               onChange={(e) =>
                 onChange({ ...financials, driverPriceAcPerKwh: Math.max(0, Number(e.target.value)) })
               }
-              className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2 text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-600 font-mono text-sm"
+              className="vs-input font-mono text-sm"
             />
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p
+              className={`vs-hint ${
+                financials.driverPriceAcPerKwh - financials.electricityCostPerKwh <= 0
+                  ? 'text-danger font-semibold'
+                  : ''
+              }`}
+            >
               Margin: ₱{(financials.driverPriceAcPerKwh - financials.electricityCostPerKwh).toFixed(2)}/kWh
+              {financials.driverPriceAcPerKwh - financials.electricityCostPerKwh <= 0
+                ? ' — below utility cost (negative contribution)'
+                : ''}
             </p>
           </div>
 
-          {/* DC Fast Driver Price */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1 flex justify-between">
+            <label className="vs-label flex justify-between">
               <span>Driver Retail Price — DC Fast</span>
-              <span className="text-teal-700 font-mono font-bold">₱{financials.driverPriceDcPerKwh}/kWh</span>
+              <span className="font-mono font-bold text-sea">₱{financials.driverPriceDcPerKwh}/kWh</span>
             </label>
             <input
               type="number"
               min="15"
-              max="70"
+              max="90"
               step="0.50"
               value={financials.driverPriceDcPerKwh}
               onChange={(e) =>
                 onChange({ ...financials, driverPriceDcPerKwh: Math.max(0, Number(e.target.value)) })
               }
-              className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2 text-slate-900 focus:bg-white focus:outline-none focus:border-teal-600 font-mono text-sm"
+              className="vs-input font-mono text-sm"
             />
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p
+              className={`vs-hint ${
+                financials.driverPriceDcPerKwh - financials.electricityCostPerKwh <= 0
+                  ? 'text-danger font-semibold'
+                  : ''
+              }`}
+            >
               Margin: ₱{(financials.driverPriceDcPerKwh - financials.electricityCostPerKwh).toFixed(2)}/kWh
+              {financials.driverPriceDcPerKwh - financials.electricityCostPerKwh <= 0
+                ? ' — below utility cost (negative contribution)'
+                : ''}
             </p>
           </div>
 
-          {/* DC Ultra-Fast Driver Price */}
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1 flex justify-between">
+            <label className="vs-label flex justify-between">
               <span>Driver Retail Price — DC Ultra-Fast</span>
-              <span className="text-amber-700 font-mono font-bold">₱{financials.driverPriceDcUltraPerKwh}/kWh</span>
+              <span className="font-mono font-bold text-warn">₱{financials.driverPriceDcUltraPerKwh}/kWh</span>
             </label>
             <input
               type="number"
               min="20"
-              max="90"
+              max="100"
               step="0.50"
               value={financials.driverPriceDcUltraPerKwh}
               onChange={(e) =>
                 onChange({ ...financials, driverPriceDcUltraPerKwh: Math.max(0, Number(e.target.value)) })
               }
-              className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2 text-slate-900 focus:bg-white focus:outline-none focus:border-amber-600 font-mono text-sm"
+              className="vs-input font-mono text-sm"
             />
-            <p className="text-[11px] text-slate-500 mt-1">
+            <p
+              className={`vs-hint ${
+                financials.driverPriceDcUltraPerKwh - financials.electricityCostPerKwh <= 0
+                  ? 'text-danger font-semibold'
+                  : ''
+              }`}
+            >
               Margin: ₱{(financials.driverPriceDcUltraPerKwh - financials.electricityCostPerKwh).toFixed(2)}/kWh
+              {financials.driverPriceDcUltraPerKwh - financials.electricityCostPerKwh <= 0
+                ? ' — below utility cost (negative contribution)'
+                : ''}
             </p>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Utilization Ramp Curve */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
-        <div className="flex justify-between items-center border-b border-slate-100 pb-3">
-          <div>
-            <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-emerald-600" /> Utilization Ramp-Up Curve (% of Active Load)
-            </h3>
-            <p className="text-xs text-slate-500">
-              Projected daily capacity utilization as EV adoption matures over Years 1 through 5.
-            </p>
-          </div>
+      <section className="vs-panel vs-anim-item space-y-4">
+        <div className="border-b border-line pb-3">
+          <h3 className="vs-section-title flex items-center gap-2">
+            <TrendingUp className="w-4 h-4 text-sea" /> Utilization Ramp-Up Curve (% of Active Load)
+          </h3>
+          <p className="vs-hint">
+            Projected daily capacity utilization as EV adoption matures over Years 1 through 5.
+          </p>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
@@ -152,11 +167,9 @@ export const Step3Financials: React.FC<Step3Props> = ({
           ].map((item) => {
             const val = financials.utilizationRamp[item.key as keyof FinancialAssumptions['utilizationRamp']];
             return (
-              <div key={item.key} className="bg-slate-50 border border-slate-200 p-3 rounded-xl">
-                <label className="block text-[11px] font-semibold text-slate-700 mb-1">
-                  {item.label}
-                </label>
-                <div className="flex items-center space-x-1">
+              <div key={item.key} className="vs-panel-quiet !p-3">
+                <label className="vs-label text-[11px]">{item.label}</label>
+                <div className="flex items-center gap-1">
                   <input
                     type="number"
                     min="5"
@@ -171,28 +184,25 @@ export const Step3Financials: React.FC<Step3Props> = ({
                         },
                       })
                     }
-                    className="w-full bg-white border border-slate-300 rounded-lg px-2 py-1 text-slate-900 text-xs font-mono font-bold text-center"
+                    className="vs-input text-xs font-mono font-bold text-center px-2 py-1.5"
                   />
-                  <span className="text-xs text-emerald-700 font-bold">%</span>
+                  <span className="text-xs text-sea font-bold">%</span>
                 </div>
               </div>
             );
           })}
         </div>
-      </div>
+      </section>
 
-      {/* Operating Expenses (OPEX) & Land Rent */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
-        <h3 className="text-base font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
-          <Building2 className="w-4 h-4 text-emerald-600" /> Operating Expenses (OPEX)
+      <section className="vs-panel vs-anim-item space-y-4">
+        <h3 className="vs-section-title flex items-center gap-2 border-b border-line pb-3">
+          <Building2 className="w-4 h-4 text-sea" /> Operating Expenses (OPEX)
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
-              Annual Maintenance (% of Hardware CAPEX)
-            </label>
-            <div className="flex items-center space-x-2">
+            <label className="vs-label">Annual Maintenance (% of Hardware CAPEX)</label>
+            <div className="flex items-center gap-2">
               <input
                 type="number"
                 min="0.5"
@@ -202,16 +212,14 @@ export const Step3Financials: React.FC<Step3Props> = ({
                 onChange={(e) =>
                   onChange({ ...financials, maintenancePercentAnnual: Math.max(0, Number(e.target.value)) })
                 }
-                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 text-sm font-mono"
+                className="vs-input font-mono text-sm"
               />
-              <span className="text-xs font-bold text-slate-500">% / yr</span>
+              <span className="text-xs font-bold text-ink-soft shrink-0">% / yr</span>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
-              Network & CPMS Software Fee (PHP / month / port)
-            </label>
+            <label className="vs-label">Network & CPMS Software Fee (PHP / month / port)</label>
             <input
               type="number"
               min="0"
@@ -220,15 +228,13 @@ export const Step3Financials: React.FC<Step3Props> = ({
               onChange={(e) =>
                 onChange({ ...financials, networkSoftwareFeeMonthlyPerPort: Math.max(0, Number(e.target.value)) })
               }
-              className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 text-sm font-mono"
+              className="vs-input font-mono text-sm"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
-              Asset Insurance (% of Hardware CAPEX / yr)
-            </label>
-            <div className="flex items-center space-x-2">
+            <label className="vs-label">Asset Insurance (% of Hardware CAPEX / yr)</label>
+            <div className="flex items-center gap-2">
               <input
                 type="number"
                 min="0"
@@ -238,16 +244,14 @@ export const Step3Financials: React.FC<Step3Props> = ({
                 onChange={(e) =>
                   onChange({ ...financials, insuranceAnnualPercent: Math.max(0, Number(e.target.value)) })
                 }
-                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 text-sm font-mono"
+                className="vs-input font-mono text-sm"
               />
-              <span className="text-xs font-bold text-slate-500">% / yr</span>
+              <span className="text-xs font-bold text-ink-soft shrink-0">% / yr</span>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
-              Monthly Site Land Lease / Rent (PHP / month)
-            </label>
+            <label className="vs-label">Monthly Site Land Lease / Rent (PHP / month)</label>
             <input
               type="number"
               min="0"
@@ -256,27 +260,24 @@ export const Step3Financials: React.FC<Step3Props> = ({
               onChange={(e) =>
                 onChange({ ...financials, landRentMonthly: Math.max(0, Number(e.target.value)) })
               }
-              className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 text-sm font-mono"
+              className="vs-input font-mono text-sm"
             />
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Financing Structure (Cash Purchase vs Bank Loan) */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
-        <div className="flex justify-between items-center border-b border-slate-100 pb-3">
-          <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
-            <Percent className="w-4 h-4 text-teal-600" /> Capital Financing Structure
+      <section className="vs-panel vs-anim-item space-y-4">
+        <div className="flex flex-col sm:flex-row justify-between sm:items-center border-b border-line pb-3 gap-3">
+          <h3 className="vs-section-title flex items-center gap-2">
+            <Percent className="w-4 h-4 text-sea" /> Capital Financing Structure
           </h3>
 
-          <div className="flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs">
+          <div className="flex gap-2">
             <button
               type="button"
               onClick={() => onChange({ ...financials, financingType: 'cash' })}
-              className={`px-3 py-1 rounded-lg font-semibold transition-all ${
-                financials.financingType === 'cash'
-                  ? 'bg-white text-emerald-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+              className={`vs-choice px-3 py-1.5 text-xs font-semibold ${
+                financials.financingType === 'cash' ? 'vs-choice-active' : ''
               }`}
             >
               100% Cash Purchase
@@ -284,10 +285,8 @@ export const Step3Financials: React.FC<Step3Props> = ({
             <button
               type="button"
               onClick={() => onChange({ ...financials, financingType: 'loan' })}
-              className={`px-3 py-1 rounded-lg font-semibold transition-all ${
-                financials.financingType === 'loan'
-                  ? 'bg-white text-teal-900 shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+              className={`vs-choice px-3 py-1.5 text-xs font-semibold ${
+                financials.financingType === 'loan' ? 'vs-choice-active' : ''
               }`}
             >
               Bank Debt / Loan
@@ -298,9 +297,7 @@ export const Step3Financials: React.FC<Step3Props> = ({
         {financials.financingType === 'loan' && (
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Downpayment Equity (%)
-              </label>
+              <label className="vs-label">Downpayment Equity (%)</label>
               <input
                 type="number"
                 min="10"
@@ -310,13 +307,11 @@ export const Step3Financials: React.FC<Step3Props> = ({
                 onChange={(e) =>
                   onChange({ ...financials, downPaymentPercent: Math.max(0, Number(e.target.value)) })
                 }
-                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 text-sm font-mono"
+                className="vs-input font-mono text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Bank Loan Interest Rate (% / yr)
-              </label>
+              <label className="vs-label">Bank Loan Interest Rate (% / yr)</label>
               <input
                 type="number"
                 min="3"
@@ -326,13 +321,11 @@ export const Step3Financials: React.FC<Step3Props> = ({
                 onChange={(e) =>
                   onChange({ ...financials, loanInterestRateAnnual: Math.max(0, Number(e.target.value)) })
                 }
-                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 text-sm font-mono"
+                className="vs-input font-mono text-sm"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Loan Term (Years)
-              </label>
+              <label className="vs-label">Loan Term (Years)</label>
               <input
                 type="number"
                 min="1"
@@ -341,29 +334,20 @@ export const Step3Financials: React.FC<Step3Props> = ({
                 onChange={(e) =>
                   onChange({ ...financials, loanTermYears: Math.max(1, Number(e.target.value)) })
                 }
-                className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-slate-900 text-sm font-mono"
+                className="vs-input font-mono text-sm"
               />
             </div>
           </div>
         )}
-      </div>
+      </section>
 
-      {/* Nav Buttons */}
-      <div className="flex justify-between pt-2">
-        <button
-          type="button"
-          onClick={onBack}
-          className="flex items-center space-x-2 px-5 py-3 bg-white hover:bg-slate-100 text-slate-700 font-semibold rounded-xl border border-slate-300 shadow-xs transition-all"
-        >
+      <div className="flex justify-between pt-2 vs-anim-item">
+        <button type="button" onClick={onBack} className="vs-btn-ghost">
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Chargers</span>
         </button>
 
-        <button
-          type="button"
-          onClick={onCalculate}
-          className="flex items-center space-x-2 px-7 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md shadow-emerald-600/20 transition-all hover:scale-[1.01] active:scale-[0.99]"
-        >
+        <button type="button" onClick={onCalculate} className="vs-btn-primary">
           <BarChart3 className="w-5 h-5" />
           <span>Generate ROI Results Dashboard</span>
         </button>

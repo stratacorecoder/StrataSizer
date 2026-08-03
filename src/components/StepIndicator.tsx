@@ -1,5 +1,9 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import gsap from 'gsap';
+import { useGSAP } from '@gsap/react';
 import { MapPin, BatteryCharging, DollarSign, BarChart3, Check } from 'lucide-react';
+
+gsap.registerPlugin(useGSAP);
 
 interface StepIndicatorProps {
   currentStep: number;
@@ -8,10 +12,10 @@ interface StepIndicatorProps {
 }
 
 const STEPS = [
-  { id: 1, name: 'Site Profile', icon: MapPin, desc: 'Traffic & Grid Power' },
-  { id: 2, name: 'Chargers', icon: BatteryCharging, desc: 'AC / DC Mix & CAPEX' },
-  { id: 3, name: 'Financials', icon: DollarSign, desc: 'Tariffs, OPEX & Loan' },
-  { id: 4, name: 'Results Dashboard', icon: BarChart3, desc: 'ROI & Cash Flow' },
+  { id: 1, name: 'Site', icon: MapPin, desc: 'Traffic & grid' },
+  { id: 2, name: 'Chargers', icon: BatteryCharging, desc: 'Ports & CAPEX' },
+  { id: 3, name: 'Money', icon: DollarSign, desc: 'Tariffs & OPEX' },
+  { id: 4, name: 'Results', icon: BarChart3, desc: 'ROI dashboard' },
 ];
 
 export const StepIndicator: React.FC<StepIndicatorProps> = ({
@@ -19,10 +23,37 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
   setStep,
   maxStepReached,
 }) => {
+  const navRef = useRef<HTMLElement>(null);
+  const progress = ((currentStep - 1) / (STEPS.length - 1)) * 100;
+
+  useGSAP(
+    () => {
+      gsap.to('.vs-progress-fill', {
+        width: `${progress}%`,
+        duration: 0.45,
+        ease: 'power2.out',
+      });
+    },
+    { dependencies: [progress], scope: navRef }
+  );
+
   return (
-    <div className="w-full max-w-5xl mx-auto px-4 py-2">
-      <nav aria-label="Progress" className="bg-white border border-slate-200 rounded-2xl p-2.5 sm:p-3 shadow-xs">
-        <ol role="list" className="grid grid-cols-2 md:grid-cols-4 gap-2">
+    <nav ref={navRef} aria-label="Wizard progress" className="w-full max-w-6xl mx-auto">
+      <div className="vs-panel !py-3.5 !px-3.5 sm:!px-4">
+        <div className="flex items-center justify-between gap-3 mb-2.5">
+          <p className="font-display text-sm font-bold text-ink">
+            Step {currentStep} <span className="text-ink-soft font-medium">of {STEPS.length}</span>
+          </p>
+          <p className="text-[10px] text-sea hidden sm:block uppercase tracking-[0.14em] font-bold">
+            {STEPS[currentStep - 1]?.desc}
+          </p>
+        </div>
+
+        <div className="vs-meter mb-3">
+          <div className="vs-progress-fill vs-meter-fill" style={{ width: `${progress}%` }} />
+        </div>
+
+        <ol className="grid grid-cols-4 gap-2">
           {STEPS.map((step) => {
             const isCurrent = currentStep === step.id;
             const isCompleted = currentStep > step.id;
@@ -35,46 +66,44 @@ export const StepIndicator: React.FC<StepIndicatorProps> = ({
                   type="button"
                   onClick={() => isAccessible && setStep(step.id)}
                   disabled={!isAccessible}
-                  className={`w-full text-left flex items-center p-2.5 rounded-xl border transition-all ${
+                  className={`w-full text-left rounded-md px-2 py-2 sm:px-3 transition-all ${
                     isCurrent
-                      ? 'bg-emerald-50 border-emerald-500 text-emerald-900 ring-2 ring-emerald-500/20 shadow-xs'
-                      : isCompleted
-                      ? 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-slate-100'
+                      ? 'vs-nav-pill-active'
                       : isAccessible
-                      ? 'bg-white border-slate-200 text-slate-500 hover:bg-slate-50'
-                      : 'bg-slate-50 border-slate-200/60 text-slate-400 opacity-60 cursor-not-allowed'
+                        ? 'hover:bg-white/5 text-ink'
+                        : 'opacity-40 cursor-not-allowed text-ink-soft'
                   }`}
                 >
-                  <div
-                    className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mr-3 text-xs font-bold ${
-                      isCurrent
-                        ? 'bg-emerald-600 text-white shadow-xs'
-                        : isCompleted
-                        ? 'bg-emerald-100 text-emerald-700 border border-emerald-200'
-                        : 'bg-slate-100 text-slate-500 border border-slate-200'
-                    }`}
-                  >
-                    {isCompleted ? <Check className="w-4 h-4" /> : <Icon className="w-4 h-4" />}
-                  </div>
-
-                  <div className="truncate">
-                    <p
-                      className={`text-xs font-semibold truncate ${
-                        isCurrent ? 'text-emerald-900' : isCompleted ? 'text-slate-900' : 'text-slate-500'
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 text-[11px] font-bold ${
+                        isCurrent
+                          ? 'bg-white/15 text-white'
+                          : isCompleted
+                            ? 'bg-sea/25 text-sea'
+                            : 'bg-white/5 text-ink-soft'
                       }`}
                     >
-                      Step {step.id}: {step.name}
-                    </p>
-                    <p className="text-[11px] text-slate-500 truncate hidden sm:block">
-                      {step.desc}
-                    </p>
+                      {isCompleted && !isCurrent ? <Check className="w-3.5 h-3.5" /> : <Icon className="w-3.5 h-3.5" />}
+                    </span>
+                    <span className="min-w-0 hidden sm:block">
+                      <span className={`block text-xs font-bold truncate ${isCurrent ? 'text-white' : 'text-ink'}`}>
+                        {step.name}
+                      </span>
+                      <span className={`block text-[10px] truncate ${isCurrent ? 'text-white/75' : 'text-ink-soft'}`}>
+                        {step.desc}
+                      </span>
+                    </span>
+                    <span className={`sm:hidden text-[10px] font-bold ${isCurrent ? 'text-white' : 'text-ink'}`}>
+                      {step.id}
+                    </span>
                   </div>
                 </button>
               </li>
             );
           })}
         </ol>
-      </nav>
-    </div>
+      </div>
+    </nav>
   );
 };

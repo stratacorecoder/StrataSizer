@@ -152,6 +152,37 @@ export const INITIAL_CHARGER_SELECTION: ChargerSelection = {
   installationCostPerPort: 60000, // average installation per port
 };
 
+/** Round to 2 decimal places for PHP/kWh rates. */
+export function roundPhpPerKwh(value: number): number {
+  return Math.round(value * 100) / 100;
+}
+
+/**
+ * When the utility (DU) tariff changes, pass the same delta through to
+ * driver retail prices so energy margins stay commercially consistent.
+ * Without this, a high custom tariff (e.g. ₱28) against default retail
+ * (AC ₱20 / DC ₱28) produces negative gross margin and false-negative ROI.
+ */
+export function applyUtilityCostChange(
+  financials: FinancialAssumptions,
+  newUtilityCostPerKwh: number
+): FinancialAssumptions {
+  const nextCost = Math.max(0, roundPhpPerKwh(newUtilityCostPerKwh));
+  const delta = nextCost - financials.electricityCostPerKwh;
+
+  if (delta === 0) {
+    return { ...financials, electricityCostPerKwh: nextCost };
+  }
+
+  return {
+    ...financials,
+    electricityCostPerKwh: nextCost,
+    driverPriceAcPerKwh: roundPhpPerKwh(financials.driverPriceAcPerKwh + delta),
+    driverPriceDcPerKwh: roundPhpPerKwh(financials.driverPriceDcPerKwh + delta),
+    driverPriceDcUltraPerKwh: roundPhpPerKwh(financials.driverPriceDcUltraPerKwh + delta),
+  };
+}
+
 export const INITIAL_FINANCIAL_ASSUMPTIONS: FinancialAssumptions = {
   electricityCostPerKwh: TARIFF_PRESETS.meralco_commercial.ratePerKwh,
   driverPriceAcPerKwh: CHARGER_HARDWARE_SPECS.ac.defaultDriverPrice,
