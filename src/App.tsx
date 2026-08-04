@@ -13,8 +13,10 @@ import { Step3Financials } from './components/Step3Financials';
 import { ResultsDashboard } from './components/ResultsDashboard';
 import { StepMotion } from './components/StepMotion';
 import { Onboarding, shouldShowOnboarding } from './components/Onboarding';
+import { LoginPage, isAuthenticated } from './components/LoginPage';
 
 export const App: React.FC = () => {
+  const [authed, setAuthed] = useState(() => isAuthenticated());
   const [currentStep, setCurrentStep] = useState<number>(1);
   const [maxStepReached, setMaxStepReached] = useState<number>(1);
   const [showOnboarding, setShowOnboarding] = useState(() => shouldShowOnboarding());
@@ -47,6 +49,10 @@ export const App: React.FC = () => {
     }
     setShowOnboarding(true);
   };
+
+  if (!authed) {
+    return <LoginPage onSuccess={() => setAuthed(true)} />;
+  }
 
   return (
     <div className="vs-shell">
