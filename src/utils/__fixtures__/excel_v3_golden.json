@@ -1,0 +1,643 @@
+{
+  "workplace": {
+    "inputs": {
+      "site": {
+        "mode": "Standalone",
+        "daysPerMonth": 30.0,
+        "electricityCostPerKwh": 15.0,
+        "sellingTariffPerKwh": 35.0,
+        "variableOpexPerKwh": 0.5,
+        "fixedSiteOpex": 5000.0,
+        "sharedSiteCapex": 10000.0,
+        "idleFeeRevenue": 0.0,
+        "otherRevenue": 0.0,
+        "availability": 0.95,
+        "billingRealization": 0.98,
+        "rampUp": 1.0,
+        "recoveryMultiple": 2.0,
+        "phase1Share": 0.75,
+        "phase2Share": 0.2
+      },
+      "groups": [
+        {
+          "qty": 0.0,
+          "type": "AC",
+          "ratedKw": 7.0,
+          "powerFactor": 0.75,
+          "avgSessionHrs": 1.5,
+          "idleGapHrs": 0.25,
+          "blockingHrs": 0.1,
+          "activeDemandHrsDay": 8.0,
+          "capexPerUnit": 80000.0
+        },
+        {
+          "qty": 0.0,
+          "type": "AC",
+          "ratedKw": 22.0,
+          "powerFactor": 0.75,
+          "avgSessionHrs": 1.25,
+          "idleGapHrs": 0.2,
+          "blockingHrs": 0.1,
+          "activeDemandHrsDay": 8.0,
+          "capexPerUnit": 180000.0
+        },
+        {
+          "qty": 1.0,
+          "type": "DC",
+          "ratedKw": 30.0,
+          "powerFactor": 0.7,
+          "avgSessionHrs": 0.6,
+          "idleGapHrs": 0.15,
+          "blockingHrs": 0.1,
+          "activeDemandHrsDay": 5.0,
+          "capexPerUnit": 300000.0
+        },
+        {
+          "qty": 0.0,
+          "type": "DC",
+          "ratedKw": 120.0,
+          "powerFactor": 0.65,
+          "avgSessionHrs": 0.45,
+          "idleGapHrs": 0.15,
+          "blockingHrs": 0.1,
+          "activeDemandHrsDay": 10.0,
+          "capexPerUnit": 2500000.0
+        }
+      ]
+    },
+    "expected": {
+      "siteMonthlyKwh": 2070.105882352941,
+      "totalMonthlyRevenue": 72453.70588235294,
+      "totalMonthlyCost": 37086.641176470584,
+      "siteOperatingProfit": 35367.06470588235,
+      "totalSiteCapex": 310000.0,
+      "selectedModeOperatorProfit": 35367.06470588235,
+      "standalonePaybackMonths": 8.765217090476833,
+      "standalonePaybackYears": 0.7304347575397361,
+      "selectedModePaybackMonths": 8.765217090476833,
+      "selectedModePaybackYears": 0.7304347575397361,
+      "recoveryTarget": 620000.0,
+      "standaloneRecoveryMonths": 17.530434180953666,
+      "selectedModeInitialRecoveryMonths": 17.530434180953666,
+      "phaseSwitchMonth": 0,
+      "operatorPaybackToTargetYears": 1.4608695150794722,
+      "month60CumulativeOperatorCf": 2122023.882352944,
+      "sumSiteOperatingProfit60": 2122023.882352941,
+      "groups": [
+        {
+          "monthlyKwh": 0.0,
+          "revenuePerMo": 0.0,
+          "groupCapex": 0.0
+        },
+        {
+          "monthlyKwh": 0.0,
+          "revenuePerMo": 0.0,
+          "groupCapex": 0.0
+        },
+        {
+          "monthlyKwh": 2070.105882352941,
+          "revenuePerMo": 72453.70588235294,
+          "groupCapex": 300000.0
+        },
+        {
+          "monthlyKwh": 0.0,
+          "revenuePerMo": 0.0,
+          "groupCapex": 0.0
+        }
+      ],
+      "timelineSample": [
+        {
+          "month": 1,
+          "label": "Standalone",
+          "cum": 35367.06470588235,
+          "share": 1.0
+        },
+        {
+          "month": 12,
+          "label": "Standalone",
+          "cum": 424404.7764705881,
+          "share": 1.0
+        },
+        {
+          "month": 60,
+          "label": "Standalone",
+          "cum": 2122023.882352944,
+          "share": 1.0
+        }
+      ]
+    }
+  },
+  "retail_mall": {
+    "inputs": {
+      "site": {
+        "mode": "Shared",
+        "daysPerMonth": 30.0,
+        "electricityCostPerKwh": 16.8,
+        "sellingTariffPerKwh": 35.0,
+        "variableOpexPerKwh": 10.0,
+        "fixedSiteOpex": 5000.0,
+        "sharedSiteCapex": 25000.0,
+        "idleFeeRevenue": 0.0,
+        "otherRevenue": 0.0,
+        "availability": 0.95,
+        "billingRealization": 0.98,
+        "rampUp": 1.0,
+        "recoveryMultiple": 2.0,
+        "phase1Share": 0.7,
+        "phase2Share": 0.5
+      },
+      "groups": [
+        {
+          "qty": 0,
+          "type": "AC",
+          "ratedKw": 7.0,
+          "powerFactor": 0.75,
+          "avgSessionHrs": 1.5,
+          "idleGapHrs": 0.25,
+          "blockingHrs": 0.1,
+          "activeDemandHrsDay": 8.0,
+          "capexPerUnit": 80000.0
+        },
+        {
+          "qty": 0.0,
+          "type": "AC",
+          "ratedKw": 22.0,
+          "powerFactor": 0.75,
+          "avgSessionHrs": 1.25,
+          "idleGapHrs": 0.2,
+          "blockingHrs": 0.1,
+          "activeDemandHrsDay": 8.0,
+          "capexPerUnit": 180000.0
+        },
+        {
+          "qty": 1.0,
+          "type": "DC",
+          "ratedKw": 30.0,
+          "powerFactor": 0.9,
+          "avgSessionHrs": 0.6,
+          "idleGapHrs": 0.15,
+          "blockingHrs": 0.1,
+          "activeDemandHrsDay": 4.0,
+          "capexPerUnit": 1200000.0
+        },
+        {
+          "qty": 0.0,
+          "type": "DC",
+          "ratedKw": 30.0,
+          "powerFactor": 0.65,
+          "avgSessionHrs": 0.45,
+          "idleGapHrs": 0.15,
+          "blockingHrs": 0.1,
+          "activeDemandHrsDay": 10.0,
+          "capexPerUnit": 2500000.0
+        }
+      ]
+    },
+    "expected": {
+      "siteMonthlyKwh": 2129.251764705882,
+      "totalMonthlyRevenue": 74523.81176470587,
+      "totalMonthlyCost": 62063.94729411764,
+      "siteOperatingProfit": 12459.864470588225,
+      "totalSiteCapex": 1225000.0,
+      "selectedModeOperatorProfit": 8721.905129411756,
+      "standalonePaybackMonths": 98.31567613689847,
+      "standalonePaybackYears": 8.192973011408206,
+      "selectedModePaybackMonths": 140.450965909855,
+      "selectedModePaybackYears": 11.704247159154583,
+      "recoveryTarget": 2450000.0,
+      "standaloneRecoveryMonths": 196.63135227379695,
+      "selectedModeInitialRecoveryMonths": 280.90193181971,
+      "phaseSwitchMonth": 0,
+      "operatorPaybackToTargetYears": 0,
+      "month60CumulativeOperatorCf": 523314.307764706,
+      "sumSiteOperatingProfit60": 747591.8682352935,
+      "groups": [
+        {
+          "monthlyKwh": 0.0,
+          "revenuePerMo": 0.0,
+          "groupCapex": 0.0
+        },
+        {
+          "monthlyKwh": 0.0,
+          "revenuePerMo": 0.0,
+          "groupCapex": 0.0
+        },
+        {
+          "monthlyKwh": 2129.251764705882,
+          "revenuePerMo": 74523.81176470587,
+          "groupCapex": 1200000.0
+        },
+        {
+          "monthlyKwh": 0.0,
+          "revenuePerMo": 0.0,
+          "groupCapex": 0.0
+        }
+      ],
+      "timelineSample": [
+        {
+          "month": 1,
+          "label": "Phase 1",
+          "cum": 8721.905129411756,
+          "share": 0.7
+        },
+        {
+          "month": 12,
+          "label": "Phase 1",
+          "cum": 104662.86155294105,
+          "share": 0.7
+        },
+        {
+          "month": 60,
+          "label": "Phase 1",
+          "cum": 523314.307764706,
+          "share": 0.7
+        }
+      ]
+    }
+  },
+  "hotel_destination": {
+    "inputs": {
+      "site": {
+        "mode": "Standalone",
+        "daysPerMonth": 30.0,
+        "electricityCostPerKwh": 16.8,
+        "sellingTariffPerKwh": 22.0,
+        "variableOpexPerKwh": 0.5,
+        "fixedSiteOpex": 5000.0,
+        "sharedSiteCapex": 100000.0,
+        "idleFeeRevenue": 0.0,
+        "otherRevenue": 0.0,
+        "availability": 0.95,
+        "billingRealization": 0.98,
+        "rampUp": 1.0,
+        "recoveryMultiple": 2.0,
+        "phase1Share": 0.75,
+        "phase2Share": 0.2
+      },
+      "groups": [
+        {
+          "qty": 1.0,
+          "type": "AC",
+          "ratedKw": 7.0,
+          "powerFactor": 0.75,
+          "avgSessionHrs": 1.5,
+          "idleGapHrs": 0.25,
+          "blockingHrs": 0.1,
+          "activeDemandHrsDay": 8.0,
+          "capexPerUnit": 80000.0
+        },
+        {
+          "qty": 0.0,
+          "type": "AC",
+          "ratedKw": 22.0,
+          "powerFactor": 0.75,
+          "avgSessionHrs": 1.25,
+          "idleGapHrs": 0.2,
+          "blockingHrs": 0.1,
+          "activeDemandHrsDay": 8.0,
+          "capexPerUnit": 180000.0
+        },
+        {
+          "qty": 0.0,
+          "type": "DC",
+          "ratedKw": 60.0,
+          "powerFactor": 0.7,
+          "avgSessionHrs": 0.6,
+          "idleGapHrs": 0.15,
+          "blockingHrs": 0.1,
+          "activeDemandHrsDay": 10.0,
+          "capexPerUnit": 1200000.0
+        },
+        {
+          "qty": 0.0,
+          "type": "DC",
+          "ratedKw": 120.0,
+          "powerFactor": 0.65,
+          "avgSessionHrs": 0.45,
+          "idleGapHrs": 0.15,
+          "blockingHrs": 0.1,
+          "activeDemandHrsDay": 10.0,
+          "capexPerUnit": 2500000.0
+        }
+      ]
+    },
+    "expected": {
+      "siteMonthlyKwh": 951.1297297297294,
+      "totalMonthlyRevenue": 20924.85405405405,
+      "totalMonthlyCost": 21454.54432432432,
+      "siteOperatingProfit": -529.6902702702719,
+      "totalSiteCapex": 180000.0,
+      "selectedModeOperatorProfit": -529.6902702702719,
+      "standalonePaybackMonths": -339.82123158153513,
+      "standalonePaybackYears": -28.31843596512793,
+      "selectedModePaybackMonths": -339.82123158153513,
+      "selectedModePaybackYears": -28.31843596512793,
+      "recoveryTarget": 360000.0,
+      "standaloneRecoveryMonths": -679.6424631630703,
+      "selectedModeInitialRecoveryMonths": -679.6424631630703,
+      "phaseSwitchMonth": 0,
+      "operatorPaybackToTargetYears": -56.63687193025586,
+      "month60CumulativeOperatorCf": -31781.416216216312,
+      "sumSiteOperatingProfit60": -31781.416216216312,
+      "groups": [
+        {
+          "monthlyKwh": 951.1297297297294,
+          "revenuePerMo": 20924.85405405405,
+          "groupCapex": 80000.0
+        },
+        {
+          "monthlyKwh": 0.0,
+          "revenuePerMo": 0.0,
+          "groupCapex": 0.0
+        },
+        {
+          "monthlyKwh": 0.0,
+          "revenuePerMo": 0.0,
+          "groupCapex": 0.0
+        },
+        {
+          "monthlyKwh": 0.0,
+          "revenuePerMo": 0.0,
+          "groupCapex": 0.0
+        }
+      ],
+      "timelineSample": [
+        {
+          "month": 1,
+          "label": "Standalone",
+          "cum": -529.6902702702719,
+          "share": 1.0
+        },
+        {
+          "month": 12,
+          "label": "Standalone",
+          "cum": -6356.283243243262,
+          "share": 1.0
+        },
+        {
+          "month": 60,
+          "label": "Standalone",
+          "cum": -31781.416216216312,
+          "share": 1.0
+        }
+      ]
+    }
+  },
+  "workplace_zero_qty": {
+    "inputs": {
+      "site": {
+        "mode": "Standalone",
+        "daysPerMonth": 30.0,
+        "electricityCostPerKwh": 15.0,
+        "sellingTariffPerKwh": 35.0,
+        "variableOpexPerKwh": 0.5,
+        "fixedSiteOpex": 5000.0,
+        "sharedSiteCapex": 10000.0,
+        "idleFeeRevenue": 0.0,
+        "otherRevenue": 0.0,
+        "availability": 0.95,
+        "billingRealization": 0.98,
+        "rampUp": 1.0,
+        "recoveryMultiple": 2.0,
+        "phase1Share": 0.75,
+        "phase2Share": 0.2
+      },
+      "groups": [
+        {
+          "qty": 0,
+          "type": "AC",
+          "ratedKw": 7.0,
+          "powerFactor": 0.75,
+          "avgSessionHrs": 1.5,
+          "idleGapHrs": 0.25,
+          "blockingHrs": 0.1,
+          "activeDemandHrsDay": 8.0,
+          "capexPerUnit": 80000.0
+        },
+        {
+          "qty": 0,
+          "type": "AC",
+          "ratedKw": 22.0,
+          "powerFactor": 0.75,
+          "avgSessionHrs": 1.25,
+          "idleGapHrs": 0.2,
+          "blockingHrs": 0.1,
+          "activeDemandHrsDay": 8.0,
+          "capexPerUnit": 180000.0
+        },
+        {
+          "qty": 0,
+          "type": "DC",
+          "ratedKw": 30.0,
+          "powerFactor": 0.7,
+          "avgSessionHrs": 0.6,
+          "idleGapHrs": 0.15,
+          "blockingHrs": 0.1,
+          "activeDemandHrsDay": 5.0,
+          "capexPerUnit": 300000.0
+        },
+        {
+          "qty": 0,
+          "type": "DC",
+          "ratedKw": 120.0,
+          "powerFactor": 0.65,
+          "avgSessionHrs": 0.45,
+          "idleGapHrs": 0.15,
+          "blockingHrs": 0.1,
+          "activeDemandHrsDay": 10.0,
+          "capexPerUnit": 2500000.0
+        }
+      ]
+    },
+    "expected": {
+      "siteMonthlyKwh": 0.0,
+      "totalMonthlyRevenue": 0.0,
+      "totalMonthlyCost": 5000.0,
+      "siteOperatingProfit": -5000.0,
+      "totalSiteCapex": 10000.0,
+      "selectedModeOperatorProfit": -5000.0,
+      "standalonePaybackMonths": -2.0,
+      "standalonePaybackYears": -0.16666666666666666,
+      "selectedModePaybackMonths": -2.0,
+      "selectedModePaybackYears": -0.16666666666666666,
+      "recoveryTarget": 20000.0,
+      "standaloneRecoveryMonths": -4.0,
+      "selectedModeInitialRecoveryMonths": -4.0,
+      "phaseSwitchMonth": 0,
+      "operatorPaybackToTargetYears": -0.3333333333333333,
+      "month60CumulativeOperatorCf": -300000.0,
+      "sumSiteOperatingProfit60": -300000.0,
+      "groups": [
+        {
+          "monthlyKwh": 0.0,
+          "revenuePerMo": 0.0,
+          "groupCapex": 0.0
+        },
+        {
+          "monthlyKwh": 0.0,
+          "revenuePerMo": 0.0,
+          "groupCapex": 0.0
+        },
+        {
+          "monthlyKwh": 0.0,
+          "revenuePerMo": 0.0,
+          "groupCapex": 0.0
+        },
+        {
+          "monthlyKwh": 0.0,
+          "revenuePerMo": 0.0,
+          "groupCapex": 0.0
+        }
+      ],
+      "timelineSample": [
+        {
+          "month": 1,
+          "label": "Standalone",
+          "cum": -5000.0,
+          "share": 1.0
+        },
+        {
+          "month": 12,
+          "label": "Standalone",
+          "cum": -60000.0,
+          "share": 1.0
+        },
+        {
+          "month": 60,
+          "label": "Standalone",
+          "cum": -300000.0,
+          "share": 1.0
+        }
+      ]
+    }
+  },
+  "shared_phase_switch": {
+    "inputs": {
+      "site": {
+        "mode": "Shared",
+        "daysPerMonth": 30,
+        "electricityCostPerKwh": 10,
+        "sellingTariffPerKwh": 30,
+        "variableOpexPerKwh": 1,
+        "fixedSiteOpex": 1000,
+        "sharedSiteCapex": 5000,
+        "idleFeeRevenue": 0,
+        "otherRevenue": 0,
+        "availability": 1,
+        "billingRealization": 1,
+        "rampUp": 1,
+        "recoveryMultiple": 2,
+        "phase1Share": 0.7,
+        "phase2Share": 0.3
+      },
+      "groups": [
+        {
+          "qty": 2,
+          "type": "AC",
+          "ratedKw": 7,
+          "powerFactor": 1,
+          "avgSessionHrs": 1,
+          "idleGapHrs": 0,
+          "blockingHrs": 0,
+          "activeDemandHrsDay": 8,
+          "capexPerUnit": 50000
+        },
+        {
+          "qty": 0,
+          "type": "AC",
+          "ratedKw": 22,
+          "powerFactor": 0.75,
+          "avgSessionHrs": 1.25,
+          "idleGapHrs": 0.2,
+          "blockingHrs": 0.1,
+          "activeDemandHrsDay": 8,
+          "capexPerUnit": 180000
+        },
+        {
+          "qty": 0,
+          "type": "DC",
+          "ratedKw": 60,
+          "powerFactor": 0.7,
+          "avgSessionHrs": 0.6,
+          "idleGapHrs": 0.15,
+          "blockingHrs": 0.1,
+          "activeDemandHrsDay": 10,
+          "capexPerUnit": 1200000
+        },
+        {
+          "qty": 0,
+          "type": "DC",
+          "ratedKw": 120,
+          "powerFactor": 0.65,
+          "avgSessionHrs": 0.45,
+          "idleGapHrs": 0.15,
+          "blockingHrs": 0.1,
+          "activeDemandHrsDay": 10,
+          "capexPerUnit": 2500000
+        }
+      ]
+    },
+    "expected": {
+      "siteMonthlyKwh": 3360.0,
+      "totalMonthlyRevenue": 100800.0,
+      "totalMonthlyCost": 37960.0,
+      "siteOperatingProfit": 62840.0,
+      "totalSiteCapex": 105000.0,
+      "selectedModeOperatorProfit": 43988.0,
+      "standalonePaybackMonths": 1.6709102482495226,
+      "standalonePaybackYears": 0.1392425206874602,
+      "selectedModePaybackMonths": 2.387014640356461,
+      "selectedModePaybackYears": 0.19891788669637175,
+      "recoveryTarget": 210000.0,
+      "standaloneRecoveryMonths": 3.3418204964990452,
+      "selectedModeInitialRecoveryMonths": 4.774029280712922,
+      "phaseSwitchMonth": 5,
+      "operatorPaybackToTargetYears": 0.3333333333333333,
+      "month60CumulativeOperatorCf": 1256800.0,
+      "sumSiteOperatingProfit60": 3770400.0,
+      "groups": [
+        {
+          "monthlyKwh": 3360.0,
+          "revenuePerMo": 100800.0,
+          "groupCapex": 100000.0
+        },
+        {
+          "monthlyKwh": 0,
+          "revenuePerMo": 0,
+          "groupCapex": 0.0
+        },
+        {
+          "monthlyKwh": 0,
+          "revenuePerMo": 0,
+          "groupCapex": 0.0
+        },
+        {
+          "monthlyKwh": 0,
+          "revenuePerMo": 0,
+          "groupCapex": 0.0
+        }
+      ],
+      "timelineSample": [
+        {
+          "month": 1,
+          "label": "Phase 1",
+          "cum": 43988.0,
+          "share": 0.7
+        },
+        {
+          "month": 12,
+          "label": "Phase 2",
+          "cum": 351904.0,
+          "share": 0.3
+        },
+        {
+          "month": 60,
+          "label": "Phase 2",
+          "cum": 1256800.0,
+          "share": 0.3
+        }
+      ],
+      "firstPhase2Month": 6
+    }
+  }
+}

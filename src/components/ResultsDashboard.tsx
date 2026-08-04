@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import type { SiteProfile, ChargerSelection, FinancialAssumptions, CalculationResults } from '../types';
-import { calculateResults, formatPHP } from '../utils/calculations';
-import { exportResultsCSV, exportResultsPDF } from '../utils/exportReport';
+import type { ClientEstimatorInputs, ClientEstimatorResults } from '../types/clientEstimator';
+import { calculateClientEstimator, formatPHP } from '../utils/clientEstimator';
+import { USE_CASE_PRESETS } from '../constants/clientEstimatorPresets';
+import { exportClientEstimatorCSV, exportClientEstimatorPDF } from '../utils/exportReport';
 import { ChartsSection } from './ChartsSection';
-import { SensitivitySection } from './SensitivitySection';
 import {
   TrendingUp,
   DollarSign,
@@ -14,32 +14,25 @@ import {
   Printer,
   ChevronDown,
   ChevronUp,
-  AlertTriangle,
   Edit3,
 } from 'lucide-react';
 
 interface ResultsDashboardProps {
-  siteProfile: SiteProfile;
-  chargers: ChargerSelection;
-  financials: FinancialAssumptions;
+  inputs: ClientEstimatorInputs;
   onEditInputs: (step: number) => void;
 }
 
-export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
-  siteProfile,
-  chargers,
-  financials,
-  onEditInputs,
-}) => {
-  const results: CalculationResults = calculateResults(siteProfile, chargers, financials);
+export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({ inputs, onEditInputs }) => {
+  const results: ClientEstimatorResults = calculateClientEstimator(inputs);
   const [showMonthlyTable, setShowMonthlyTable] = useState(false);
   const [isExportingPdf, setIsExportingPdf] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
+  const useCaseMeta = USE_CASE_PRESETS[inputs.useCase];
 
   const handleExportCSV = () => {
     try {
       setExportError(null);
-      exportResultsCSV(siteProfile, chargers, financials, results);
+      exportClientEstimatorCSV(inputs, results);
     } catch (err) {
       console.error('CSV export failed:', err);
       setExportError('CSV export failed. Please try again.');
@@ -50,9 +43,8 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
     setIsExportingPdf(true);
     setExportError(null);
     try {
-      // Allow UI to paint the loading state before heavy PDF work
       await new Promise((resolve) => setTimeout(resolve, 30));
-      exportResultsPDF(siteProfile, chargers, financials, results);
+      exportClientEstimatorPDF(inputs, results);
     } catch (err) {
       console.error('PDF export failed:', err);
       setExportError('PDF export failed. Please try again.');
@@ -61,6 +53,15 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
     }
   };
 
+  const paybackMonths =
+    inputs.site.mode === 'Standalone'
+      ? results.site.standalonePaybackMonths
+      : results.site.selectedModePaybackMonths;
+  const paybackYears =
+    inputs.site.mode === 'Standalone'
+      ? results.site.standalonePaybackYears
+      : results.site.selectedModePaybackYears;
+
   return (
     <div className="max-w-6xl mx-auto space-y-6 pb-12" id="dashboard-print-area">
       <header className="vs-anim-item flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
@@ -68,12 +69,9 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
           <p className="text-xs font-bold uppercase tracking-[0.14em] text-sea mb-2 flex items-center gap-2">
             <Zap className="w-3.5 h-3.5" /> Results dashboard
           </p>
-          <h2 className="vs-step-title">EV Charging Station ROI &amp; Sizing</h2>
+          <h2 className="vs-step-title">Client Estimator V3 Results</h2>
           <p className="vs-step-sub">
-            Philippine Market Model · 5-year horizon ·{' '}
-            <span className="font-mono text-ink-soft">
-              {siteProfile.locationType.toUpperCase()} · {siteProfile.availableGridKw} kW grid
-            </span>
+            {useCaseMeta.name} · {inputs.site.mode} · 60-month timeline · Excel-faithful math
           </p>
         </div>
 
@@ -82,12 +80,10 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
             <Edit3 className="w-3.5 h-3.5" />
             <span>Edit Inputs</span>
           </button>
-
           <button type="button" onClick={handleExportCSV} className="vs-btn-soft">
             <Download className="w-3.5 h-3.5" />
             <span>Export CSV</span>
           </button>
-
           <button
             type="button"
             onClick={handleExportPDF}
@@ -106,184 +102,148 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
         </div>
       )}
 
-      {results.isGridOverloaded && (
-        <div className="vs-panel vs-anim-item border-danger/40 bg-danger/5 flex items-start gap-3 text-danger">
-          <AlertTriangle className="w-6 h-6 shrink-0 mt-0.5" />
-          <div className="text-xs">
-            <span className="font-bold text-sm block mb-0.5">
-              WARNING: Grid Power Capacity Overloaded!
-            </span>
-            Total charger demand ({results.totalKwDemand} kW) exceeds site electrical grid limit (
-            {siteProfile.availableGridKw} kW). Reduce port counts or request transformer upgrade.
-          </div>
-        </div>
-      )}
-
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 vs-anim-item">
         <div className="vs-kpi space-y-1">
           <div className="flex justify-between items-center text-xs text-ink-soft font-medium">
-            <span>Total Initial CAPEX</span>
+            <span>Total Site CAPEX</span>
             <DollarSign className="w-4 h-4 text-sea" />
           </div>
           <p className="text-xl lg:text-2xl font-mono font-bold text-ink">
-            {formatPHP(results.totalCapex)}
+            {formatPHP(results.site.totalSiteCapex)}
           </p>
           <div className="text-[11px] text-ink-soft font-mono pt-1 border-t border-line">
-            {results.isNoCapexModel
-              ? 'Your equity: ₱0 (partner-funded)'
-              : `Equity: ${formatPHP(results.equityInvestment)}`}
+            Chargers {formatPHP(results.totals.chargerCapex)} + shared{' '}
+            {formatPHP(inputs.site.sharedSiteCapex)}
           </div>
         </div>
 
         <div className="vs-kpi space-y-1">
           <div className="flex justify-between items-center text-xs text-ink-soft font-medium">
-            <span>{results.isNoCapexModel ? '5-Yr Operator Share' : 'Payback Period'}</span>
+            <span>Selected-Mode Payback</span>
             <Clock className="w-4 h-4 text-sea" />
           </div>
-          {results.isNoCapexModel ? (
-            <>
-              <p className="text-xl lg:text-2xl font-mono font-bold text-sea">
-                {formatPHP(results.fiveYearOperatorProfit)}
-              </p>
-              <div className="text-[11px] text-ink-soft font-mono pt-1 border-t border-line">
-                Your cut · {results.operatorProfitSharePercent}% of profits
-              </div>
-            </>
-          ) : (
-            <>
-              <p className="text-xl lg:text-2xl font-mono font-bold text-sea">
-                {results.paybackPeriodMonths !== null
-                  ? `${results.paybackPeriodMonths} Mos`
-                  : '> 60 Mos'}
-              </p>
-              <div className="text-[11px] text-ink-soft font-mono pt-1 border-t border-line">
-                {results.paybackPeriodMonths !== null
-                  ? `~${(results.paybackPeriodMonths / 12).toFixed(1)} Years`
-                  : 'Requires price adjust'}
-              </div>
-            </>
-          )}
+          <p className="text-xl lg:text-2xl font-mono font-bold text-sea">
+            {paybackMonths === 0 ? 'N/A' : `${paybackMonths.toFixed(1)} Mos`}
+          </p>
+          <div className="text-[11px] text-ink-soft font-mono pt-1 border-t border-line">
+            Payback (years): {paybackYears === 0 ? 'N/A' : paybackYears.toFixed(2)}
+          </div>
         </div>
 
         <div className="vs-kpi space-y-1">
           <div className="flex justify-between items-center text-xs text-ink-soft font-medium">
-            <span>{results.isNoCapexModel ? '5-Yr Investor Share' : '5-Year ROI %'}</span>
+            <span>Site Op. Profit / Mo</span>
             <TrendingUp className="w-4 h-4 text-sea" />
           </div>
-          {results.isNoCapexModel ? (
-            <>
-              <p className="text-xl lg:text-2xl font-mono font-bold text-warn">
-                {formatPHP(results.fiveYearInvestorProfit)}
-              </p>
-              <div className="text-[11px] text-ink-soft font-mono pt-1 border-t border-line">
-                Partner cut · {results.investorProfitSharePercent}% of profits
-              </div>
-            </>
-          ) : (
-            <>
-              <p className="text-xl lg:text-2xl font-mono font-bold text-sea-deep">
-                {results.fiveYearRoiPercent}%
-              </p>
-              <div className="text-[11px] text-ink-soft font-mono pt-1 border-t border-line">
-                5-Yr Net: {formatPHP(results.monthlyBreakdown[59]?.cumulativeCashFlow || 0)}
-              </div>
-            </>
-          )}
+          <p className="text-xl lg:text-2xl font-mono font-bold text-sea-deep">
+            {formatPHP(results.site.siteOperatingProfit)}
+          </p>
+          <div className="text-[11px] text-ink-soft font-mono pt-1 border-t border-line">
+            Operator (selected): {formatPHP(results.site.selectedModeOperatorProfit)}
+          </div>
         </div>
 
         <div className="vs-kpi space-y-1">
           <div className="flex justify-between items-center text-xs text-ink-soft font-medium">
-            <span>{results.isNoCapexModel ? 'Operator NPV (8%)' : '5-Yr NPV (8% Disc)'}</span>
+            <span>Recovery Target</span>
             <Zap className="w-4 h-4 text-warn" />
           </div>
           <p className="text-xl lg:text-2xl font-mono font-bold text-warn">
-            {formatPHP(results.npv)}
+            {formatPHP(results.site.recoveryTarget)}
           </p>
           <div className="text-[11px] text-ink-soft font-mono pt-1 border-t border-line">
-            {results.isNoCapexModel
-              ? 'IRR N/A · zero equity outlay'
-              : `IRR: ${results.irr !== null ? `${results.irr}%` : 'N/A'}`}
+            {inputs.site.mode === 'Shared'
+              ? `Phase switch mo: ${results.timelineSummary.phaseSwitchMonth || 'none'}`
+              : `Standalone to target: ${results.site.standaloneRecoveryMonths.toFixed(1)} mo`}
           </div>
         </div>
       </div>
 
-      {results.isNoCapexModel && (
-        <div className="vs-panel vs-anim-item border-sea/30 bg-sea/5 text-xs space-y-2">
-          <p className="font-bold text-sm text-ink">No CAPEX · profit-share model</p>
-          <p className="text-ink-soft leading-relaxed">
-            Station CAPEX ({formatPHP(results.totalCapex)}) is funded by the capital partner. Monthly operating
-            profit is split {results.operatorProfitSharePercent}% operator / {results.investorProfitSharePercent}%
-            investor when positive; losses stay with the operator. Charts and free cash flow below show your
-            operator share only.
-          </p>
-        </div>
-      )}
-
       <section className="vs-panel vs-anim-item space-y-4">
         <h3 className="vs-section-title border-b border-line pb-3 flex items-center gap-2">
-          <BatteryCharging className="w-5 h-5 text-sea" /> Charger Sizing &amp; Power Demand Summary
+          <BatteryCharging className="w-5 h-5 text-sea" /> Site &amp; charger summary
         </h3>
-
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="vs-panel-quiet space-y-2">
-            <span className="text-xs text-ink-soft font-bold">Selected Charger Mix</span>
-            <div className="space-y-1 text-xs">
-              <div className="flex justify-between font-mono">
-                <span>AC Level 2 ({chargers.acPowerKw}kW):</span>
-                <span className="font-bold text-sea">{chargers.acLevel2Ports} Ports</span>
+            <span className="text-xs text-ink-soft font-bold">Charger counts</span>
+            <div className="space-y-1 text-xs font-mono">
+              <div className="flex justify-between">
+                <span>Total</span>
+                <span className="font-bold text-sea">{results.site.totalChargers}</span>
               </div>
-              <div className="flex justify-between font-mono">
-                <span>DC Fast ({chargers.dcPowerKw}kW):</span>
-                <span className="font-bold text-sea-deep">{chargers.dcFastPorts} Ports</span>
+              <div className="flex justify-between">
+                <span>AC</span>
+                <span>{results.site.acChargers}</span>
               </div>
-              <div className="flex justify-between font-mono">
-                <span>DC Ultra ({chargers.dcUltraPowerKw}kW):</span>
-                <span className="font-bold text-warn">{chargers.dcUltraFastPorts} Ports</span>
+              <div className="flex justify-between">
+                <span>DC</span>
+                <span>{results.site.dcChargers}</span>
               </div>
             </div>
           </div>
-
           <div className="vs-panel-quiet space-y-2">
-            <span className="text-xs text-ink-soft font-bold">Grid Electrical Load</span>
+            <span className="text-xs text-ink-soft font-bold">Energy</span>
             <div className="space-y-1 text-xs font-mono">
               <div className="flex justify-between">
-                <span>Peak Load Demand:</span>
-                <span className="font-bold text-ink">{results.totalKwDemand} kW</span>
+                <span>Daily kWh (adj.)</span>
+                <span>{results.site.siteDailyKwhAdjusted.toFixed(1)}</span>
               </div>
               <div className="flex justify-between">
-                <span>Available Grid:</span>
-                <span className="font-bold text-ink-soft">{results.availableGridKw} kW</span>
-              </div>
-              <div className="flex justify-between border-t border-line pt-1">
-                <span>Grid Capacity Utilization:</span>
-                <span
-                  className={`font-bold ${
-                    results.isGridOverloaded ? 'text-danger' : 'text-sea'
-                  }`}
-                >
-                  {results.gridUtilizationPercent}%
+                <span>Monthly kWh</span>
+                <span className="font-bold text-sea">
+                  {results.site.siteMonthlyKwh.toLocaleString(undefined, { maximumFractionDigits: 1 })}
                 </span>
               </div>
             </div>
           </div>
-
           <div className="vs-panel-quiet space-y-2">
-            <span className="text-xs text-ink-soft font-bold">Daily Throughput &amp; Traffic</span>
+            <span className="text-xs text-ink-soft font-bold">Monthly P&amp;L</span>
             <div className="space-y-1 text-xs font-mono">
               <div className="flex justify-between">
-                <span>EV Traffic Demand:</span>
-                <span>{results.trafficDemandSessionsPerDay} EV sessions/day</span>
+                <span>Revenue</span>
+                <span className="text-sea">{formatPHP(results.site.totalMonthlyRevenue)}</span>
               </div>
               <div className="flex justify-between">
-                <span>Max Station Capacity:</span>
-                <span>{results.expectedDailySessions} sessions/day</span>
+                <span>Cost</span>
+                <span className="text-warn">{formatPHP(results.site.totalMonthlyCost)}</span>
               </div>
               <div className="flex justify-between border-t border-line pt-1">
-                <span>Max Daily kWh:</span>
-                <span className="font-bold text-sea">{results.maxDailyKwhCapacity} kWh/day</span>
+                <span>Profit</span>
+                <span className="font-bold text-sea-deep">
+                  {formatPHP(results.site.siteOperatingProfit)}
+                </span>
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr className="bg-mist/60 text-ink-soft font-bold border-b border-line">
+                <th className="p-3">Group</th>
+                <th className="p-3">Monthly kWh</th>
+                <th className="p-3">Revenue / Mo</th>
+                <th className="p-3">Elec Cost</th>
+                <th className="p-3">Var OPEX</th>
+                <th className="p-3">Gross Contrib</th>
+                <th className="p-3 text-right">Group CAPEX</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line font-mono">
+              {results.groups.map((g) => (
+                <tr key={g.name} className="hover:bg-mist/40">
+                  <td className="p-3 font-bold text-ink">{g.name}</td>
+                  <td className="p-3">{g.monthlyKwh.toFixed(1)}</td>
+                  <td className="p-3 text-sea">{formatPHP(g.revenuePerMo)}</td>
+                  <td className="p-3 text-warn">{formatPHP(g.elecCostPerMo)}</td>
+                  <td className="p-3">{formatPHP(g.varOpexPerMo)}</td>
+                  <td className="p-3 text-sea-deep font-bold">{formatPHP(g.grossContribPerMo)}</td>
+                  <td className="p-3 text-right">{formatPHP(g.groupCapex)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </section>
 
@@ -291,121 +251,55 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
         <ChartsSection results={results} />
       </div>
 
-      <div className="vs-anim-item">
-        <SensitivitySection
-          siteProfile={siteProfile}
-          chargers={chargers}
-          financials={financials}
-        />
-      </div>
-
       <section className="vs-panel vs-anim-item space-y-4">
         <div className="flex flex-col sm:flex-row justify-between sm:items-center border-b border-line pb-3 gap-3">
           <div>
-            <h3 className="vs-section-title">5-Year Annual Financial Schedule</h3>
+            <h3 className="vs-section-title">60-Month Timeline</h3>
             <p className="vs-hint">
-              Summarized net operating incomes and free cash flows per year.
+              Operator CF to target years:{' '}
+              {results.timelineSummary.operatorPaybackToTargetYears === 0
+                ? 'N/A / not reached'
+                : `${results.timelineSummary.operatorPaybackToTargetYears.toFixed(2)} yrs`}
             </p>
           </div>
-
           <button
             type="button"
             onClick={() => setShowMonthlyTable(!showMonthlyTable)}
             className="vs-btn-soft shrink-0"
           >
-            <span>{showMonthlyTable ? 'Hide 60-Month Detail' : 'Show 60-Month Detail'}</span>
+            <span>{showMonthlyTable ? 'Hide Month Detail' : 'Show Month Detail'}</span>
             {showMonthlyTable ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </button>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-xs text-left border-collapse">
-            <thead>
-              <tr className="bg-mist/60 text-ink-soft font-bold border-b border-line">
-                <th className="p-3">Year</th>
-                <th className="p-3">Util %</th>
-                <th className="p-3">Energy (kWh)</th>
-                <th className="p-3">Gross Revenue</th>
-                <th className="p-3">Electricity Cost</th>
-                <th className="p-3">OPEX</th>
-                <th className="p-3">Debt Service</th>
-                <th className="p-3">
-                  {results.isNoCapexModel ? 'Operator Share' : 'Free Cash Flow'}
-                </th>
-                <th className="p-3 text-right">Cumulative Cash</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line font-mono">
-              {results.yearlyBreakdown.map((y) => (
-                <tr key={y.year} className="hover:bg-mist/40 transition-colors">
-                  <td className="p-3 font-bold text-ink">Year {y.year}</td>
-                  <td className="p-3 text-sea">{y.utilizationPercent}%</td>
-                  <td className="p-3 text-ink-soft">{y.kwhDelivered.toLocaleString()}</td>
-                  <td className="p-3 text-sea font-bold">{formatPHP(y.grossRevenue)}</td>
-                  <td className="p-3 text-warn">{formatPHP(y.electricityCost)}</td>
-                  <td className="p-3 text-ink-soft">{formatPHP(y.opexTotal)}</td>
-                  <td className="p-3 text-danger">{formatPHP(y.debtService)}</td>
-                  <td className="p-3 font-bold text-sea-deep">{formatPHP(y.freeCashFlow)}</td>
-                  <td className="p-3 text-right font-bold text-ink">
-                    {formatPHP(y.cumulativeCashFlow)}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
         {showMonthlyTable && (
-          <div className="pt-4 border-t border-line space-y-3">
-            <h4 className="text-xs font-bold text-ink">60-Month Granular Schedule</h4>
-            <div className="overflow-x-auto max-h-96 border border-line rounded-md">
-              <table className="w-full text-xs text-left border-collapse">
-                <thead className="sticky top-0 bg-mist text-ink-soft font-bold border-b border-line">
-                  <tr>
-                    <th className="p-2">Month</th>
-                    <th className="p-2">Util %</th>
-                    <th className="p-2">kWh</th>
-                    <th className="p-2">Revenue</th>
-                    <th className="p-2">Elec Cost</th>
-                    <th className="p-2">OPEX</th>
-                    <th className="p-2">Debt</th>
-                    {results.isNoCapexModel && (
-                      <>
-                        <th className="p-2">Op. Profit</th>
-                        <th className="p-2">Operator</th>
-                        <th className="p-2">Investor</th>
-                      </>
-                    )}
-                    <th className="p-2">Net Cash</th>
-                    <th className="p-2 text-right">Cumulative</th>
+          <div className="overflow-x-auto max-h-96 border border-line rounded-md">
+            <table className="w-full text-xs text-left border-collapse">
+              <thead className="sticky top-0 bg-mist text-ink-soft font-bold border-b border-line">
+                <tr>
+                  <th className="p-2">Month</th>
+                  <th className="p-2">Phase</th>
+                  <th className="p-2">Share</th>
+                  <th className="p-2">Site Profit</th>
+                  <th className="p-2">Operator CF</th>
+                  <th className="p-2">Cumulative</th>
+                  <th className="p-2 text-right">Progress</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line font-mono text-[11px]">
+                {results.timeline.map((m) => (
+                  <tr key={m.month} className="hover:bg-mist/40">
+                    <td className="p-2 text-ink-soft">M{m.month}</td>
+                    <td className="p-2 text-sea">{m.phaseLabel}</td>
+                    <td className="p-2">{(m.operatorShareFraction * 100).toFixed(0)}%</td>
+                    <td className="p-2">{formatPHP(m.siteOperatingProfit)}</td>
+                    <td className="p-2 text-sea">{formatPHP(m.operatorCashFlow)}</td>
+                    <td className="p-2 font-bold">{formatPHP(m.cumulativeOperatorCf)}</td>
+                    <td className="p-2 text-right">{(m.recoveryProgress * 100).toFixed(1)}%</td>
                   </tr>
-                </thead>
-                <tbody className="divide-y divide-line font-mono text-[11px]">
-                  {results.monthlyBreakdown.map((m) => (
-                    <tr key={m.month} className="hover:bg-mist/40">
-                      <td className="p-2 text-ink-soft">M{m.month}</td>
-                      <td className="p-2 text-sea">{m.utilizationPercent}%</td>
-                      <td className="p-2 text-ink-soft">{m.kwhDelivered.toLocaleString()}</td>
-                      <td className="p-2 text-sea">{formatPHP(m.revenue)}</td>
-                      <td className="p-2 text-warn">{formatPHP(m.electricityCost)}</td>
-                      <td className="p-2 text-ink-soft">{formatPHP(m.opex)}</td>
-                      <td className="p-2 text-danger">{formatPHP(m.debtService)}</td>
-                      {results.isNoCapexModel && (
-                        <>
-                          <td className="p-2 text-ink-soft">{formatPHP(m.operatingProfit)}</td>
-                          <td className="p-2 text-sea">{formatPHP(m.operatorShare)}</td>
-                          <td className="p-2 text-warn">{formatPHP(m.investorShare)}</td>
-                        </>
-                      )}
-                      <td className="p-2 font-bold text-sea-deep">{formatPHP(m.netCashFlow)}</td>
-                      <td className="p-2 text-right font-bold text-ink">
-                        {formatPHP(m.cumulativeCashFlow)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
         )}
       </section>

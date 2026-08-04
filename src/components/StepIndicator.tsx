@@ -12,10 +12,10 @@ interface StepIndicatorProps {
 }
 
 const STEPS = [
-  { id: 1, name: 'Site', icon: MapPin, desc: 'Traffic & grid' },
-  { id: 2, name: 'Chargers', icon: BatteryCharging, desc: 'Ports & CAPEX' },
-  { id: 3, name: 'Money', icon: DollarSign, desc: 'Tariffs & OPEX' },
-  { id: 4, name: 'Results', icon: BarChart3, desc: 'ROI dashboard' },
+  { id: 1, name: 'Site', icon: MapPin, desc: 'Use case & inputs' },
+  { id: 2, name: 'Chargers', icon: BatteryCharging, desc: 'Up to 4 groups' },
+  { id: 3, name: 'Factors', icon: DollarSign, desc: 'Share & recovery' },
+  { id: 4, name: 'Results', icon: BarChart3, desc: 'Payback & timeline' },
 ];
 
 export const StepIndicator: React.FC<StepIndicatorProps> = ({

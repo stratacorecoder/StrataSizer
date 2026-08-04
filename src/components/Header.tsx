@@ -2,17 +2,19 @@ import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { RefreshCw, Sparkles } from 'lucide-react';
-import type { LocationType } from '../types';
-import { LOCATION_PRESETS } from '../constants/config';
+import type { SiteUseCase } from '../types/clientEstimator';
+import { USE_CASE_PRESETS } from '../constants/clientEstimatorPresets';
 
 gsap.registerPlugin(useGSAP);
 
 interface HeaderProps {
   currentStep: number;
-  onSelectPreset: (presetId: LocationType) => void;
+  onSelectPreset: (useCase: SiteUseCase) => void;
   onReset: () => void;
   onReplayTour?: () => void;
 }
+
+const QUICK_PRESETS: SiteUseCase[] = ['retail_mall', 'workplace', 'highway_corridor'];
 
 export const Header: React.FC<HeaderProps> = ({
   currentStep: _currentStep,
@@ -70,19 +72,17 @@ export const Header: React.FC<HeaderProps> = ({
               <span className="text-sea">Sizer</span>
             </h1>
             <p className="text-[11px] uppercase tracking-[0.16em] text-sea mt-1.5 font-semibold truncate">
-              Stratacore EV Platform · ROI &amp; sizing
+              Stratacore EV Platform · Client Estimator V3
             </p>
           </div>
         </div>
 
         <div className="vs-header-actions flex items-center gap-2 shrink-0">
           <div className="hidden md:flex items-center gap-2 mr-1">
-            <span className="text-[11px] uppercase tracking-[0.14em] text-ink-soft">
-              Quick site
-            </span>
-            {Object.values(LOCATION_PRESETS)
-              .slice(0, 3)
-              .map((preset) => (
+            <span className="text-[11px] uppercase tracking-[0.14em] text-ink-soft">Quick site</span>
+            {QUICK_PRESETS.map((id) => {
+              const preset = USE_CASE_PRESETS[id];
+              return (
                 <button
                   key={preset.id}
                   type="button"
@@ -90,9 +90,10 @@ export const Header: React.FC<HeaderProps> = ({
                   className="vs-btn-soft"
                   title={preset.description}
                 >
-                  {preset.name.split('/')[0].trim()}
+                  {preset.name}
                 </button>
-              ))}
+              );
+            })}
           </div>
 
           {onReplayTour && (

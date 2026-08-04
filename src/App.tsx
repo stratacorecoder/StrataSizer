@@ -1,12 +1,10 @@
 import React, { useState } from 'react';
-import type { SiteProfile, ChargerSelection, FinancialAssumptions, LocationType } from './types';
+import type { ClientEstimatorInputs, SiteUseCase } from './types/clientEstimator';
 import {
-  INITIAL_SITE_PROFILE,
-  INITIAL_CHARGER_SELECTION,
-  INITIAL_FINANCIAL_ASSUMPTIONS,
-  LOCATION_PRESETS,
-  applyUtilityCostChange,
-} from './constants/config';
+  INITIAL_CLIENT_ESTIMATOR,
+  cloneUseCasePreset,
+  USE_CASE_PRESETS,
+} from './constants/clientEstimatorPresets';
 import { Header } from './components/Header';
 import { StepIndicator } from './components/StepIndicator';
 import { Step1SiteProfile } from './components/Step1SiteProfile';
@@ -20,10 +18,7 @@ export const App: React.FC = () => {
   const [currentStep, setCurrentStep] = useState<number>(1);
   const [maxStepReached, setMaxStepReached] = useState<number>(1);
   const [showOnboarding, setShowOnboarding] = useState(() => shouldShowOnboarding());
-
-  const [siteProfile, setSiteProfile] = useState<SiteProfile>(INITIAL_SITE_PROFILE);
-  const [chargers, setChargers] = useState<ChargerSelection>(INITIAL_CHARGER_SELECTION);
-  const [financials, setFinancials] = useState<FinancialAssumptions>(INITIAL_FINANCIAL_ASSUMPTIONS);
+  const [inputs, setInputs] = useState<ClientEstimatorInputs>(INITIAL_CLIENT_ESTIMATOR);
 
   const goToStep = (step: number) => {
     setCurrentStep(step);
@@ -32,31 +27,13 @@ export const App: React.FC = () => {
     }
   };
 
-  const handleSelectPreset = (presetId: LocationType) => {
-    const preset = LOCATION_PRESETS[presetId];
-    setSiteProfile({
-      ...siteProfile,
-      locationType: presetId,
-      dailyTraffic: preset.defaultTraffic,
-      dwellTimeMinutes: preset.defaultDwellTime,
-      evAdoptionRatePercent: preset.defaultEvAdoption,
-      availableGridKw: preset.defaultGridKw,
-    });
-
-    setChargers({
-      ...chargers,
-      acLevel2Ports: preset.recommendedMix.acPorts,
-      dcFastPorts: preset.recommendedMix.dcPorts,
-      dcUltraFastPorts: preset.recommendedMix.dcUltraPorts,
-    });
-
+  const handleSelectPreset = (useCase: SiteUseCase) => {
+    setInputs(cloneUseCasePreset(useCase));
     goToStep(1);
   };
 
   const handleReset = () => {
-    setSiteProfile(INITIAL_SITE_PROFILE);
-    setChargers(INITIAL_CHARGER_SELECTION);
-    setFinancials(INITIAL_FINANCIAL_ASSUMPTIONS);
+    setInputs(structuredClone(INITIAL_CLIENT_ESTIMATOR));
     setCurrentStep(1);
     setMaxStepReached(1);
   };
@@ -92,21 +69,16 @@ export const App: React.FC = () => {
         <StepMotion stepKey={currentStep}>
           {currentStep === 1 && (
             <Step1SiteProfile
-              siteProfile={siteProfile}
-              electricityCostPerKwh={financials.electricityCostPerKwh}
-              onChange={setSiteProfile}
-              onElectricityCostChange={(ratePerKwh) =>
-                setFinancials((prev) => applyUtilityCostChange(prev, ratePerKwh))
-              }
+              inputs={inputs}
+              onChange={setInputs}
               onNext={() => goToStep(2)}
             />
           )}
 
           {currentStep === 2 && (
             <Step2ChargerConfig
-              chargers={chargers}
-              siteProfile={siteProfile}
-              onChange={setChargers}
+              inputs={inputs}
+              onChange={setInputs}
               onNext={() => goToStep(3)}
               onBack={() => goToStep(1)}
             />
@@ -114,20 +86,15 @@ export const App: React.FC = () => {
 
           {currentStep === 3 && (
             <Step3Financials
-              financials={financials}
-              onChange={setFinancials}
+              inputs={inputs}
+              onChange={setInputs}
               onCalculate={() => goToStep(4)}
               onBack={() => goToStep(2)}
             />
           )}
 
           {currentStep === 4 && (
-            <ResultsDashboard
-              siteProfile={siteProfile}
-              chargers={chargers}
-              financials={financials}
-              onEditInputs={(step) => goToStep(step)}
-            />
+            <ResultsDashboard inputs={inputs} onEditInputs={(step) => goToStep(step)} />
           )}
         </StepMotion>
       </main>
@@ -139,7 +106,9 @@ export const App: React.FC = () => {
             <span className="text-sea">Sizer</span>{' '}
             <span className="font-sans font-normal text-ink-soft">© {new Date().getFullYear()}</span>
           </span>
-          <span>Powered by STRATACORE · Philippine DU tariffs · 60-month cash flow</span>
+          <span>
+            {USE_CASE_PRESETS[inputs.useCase].name} · Client Estimator V3 · 60-month timeline
+          </span>
         </div>
       </footer>
     </div>
