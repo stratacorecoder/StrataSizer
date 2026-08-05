@@ -50,7 +50,7 @@ export const ChartsSection: React.FC<ChartsSectionProps> = ({ results }) => {
               <h3 className="vs-section-title text-base">60-Month Operator Cumulative Cash Flow</h3>
             </div>
             <p className="text-xs text-ink-soft mt-0.5">
-              Operator share of site operating profit vs recovery target (Client Estimator V3).
+              Operator share of site operating profit vs recovery target.
             </p>
           </div>
           <div className="flex items-center space-x-4 text-xs font-mono">

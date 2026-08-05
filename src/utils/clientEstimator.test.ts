@@ -100,7 +100,7 @@ function assertAgainstExpected(
   });
 }
 
-describe('calculateClientEstimator — Excel V3 golden parity', () => {
+describe('calculateClientEstimator — golden parity', () => {
   it('matches Workplace Standalone defaults', () => {
     const fixture = golden.workplace;
     const inputs = toInputs('workplace', fixture.inputs.site, fixture.inputs.groups);

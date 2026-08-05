@@ -1,5 +1,6 @@
 import type { AuthFormValues } from '@/components/ui/login';
 import { AuthFormSplitScreen } from '@/components/ui/login';
+import StrataSizerMark from '@/components/StrataSizerMark';
 
 const AUTH_SESSION_KEY = 'stratasizer-auth-session';
 const AUTH_PERSIST_KEY = 'stratasizer-auth-persist';
@@ -63,13 +64,7 @@ export function LoginPage({ onSuccess }: LoginPageProps) {
     <AuthFormSplitScreen
       logo={
         <div className="flex items-center gap-3">
-          <div
-            className="w-11 h-11 rounded-md flex items-center justify-center text-white shrink-0 font-display font-extrabold text-lg"
-            style={{ background: 'linear-gradient(145deg, #ff8f3d, #d35400)' }}
-            aria-hidden
-          >
-            S
-          </div>
+          <StrataSizerMark className="w-11 h-11" alt="" />
           <div>
             <p className="font-display text-xl font-extrabold tracking-tight leading-none">
               <span className="text-ink">Strata</span>
@@ -82,7 +77,7 @@ export function LoginPage({ onSuccess }: LoginPageProps) {
         </div>
       }
       title="Welcome back"
-      description="Sign in to open the Client Estimator V3 workspace."
+      description="Sign in to open the StrataSizer workspace."
       imageSrc="https://images.unsplash.com/photo-1593941707882-a5bba14938c7?auto=format&fit=crop&q=80&w=1600"
       imageAlt="Electric vehicle charging station at dusk"
       onSubmit={handleLogin}

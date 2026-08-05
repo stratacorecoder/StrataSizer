@@ -227,8 +227,8 @@ export function AuthFormSplitScreen({
             Strata<span className="text-sea">Sizer</span>
           </p>
           <p className="text-sm text-ink-soft max-w-sm leading-relaxed">
-            Philippine EV charging Client Estimator V3 — model site economics with Excel-faithful
-            math.
+            Philippine EV charging economics — model site profit, payback, and power fit in one
+            workspace.
           </p>
         </div>
       </div>

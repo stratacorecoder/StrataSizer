@@ -9,6 +9,7 @@ import {
   IllustMoney,
   IllustResults,
 } from './onboarding/illustrations';
+import StrataSizerMark from './StrataSizerMark';
 
 gsap.registerPlugin(useGSAP);
 
@@ -34,21 +35,21 @@ const SLIDES = [
     id: 'welcome',
     kicker: 'Welcome',
     title: 'Model EV site economics accurately.',
-    body: 'StrataSizer Client Estimator V3 ports the Excel multi-charger money model — session physics, CAPEX, and 60-month Shared recovery — for Philippine sites.',
+    body: 'StrataSizer models multi-charger site economics — session physics, CAPEX, and 60-month Shared recovery — for Philippine sites.',
     Illustration: IllustWelcome,
   },
   {
     id: 'site',
     kicker: 'Step 1 · Site',
     title: 'Pick a use-case preset.',
-    body: 'Choose Retail Mall, Workplace, Hotel, Urban Public, Highway, Fleet Hub, LGU Civic, or Multifamily. Presets load Excel yellow-cell defaults you can tune.',
+    body: 'Choose Retail Mall, Workplace, Hotel, Urban Public, Highway, Fleet Hub, LGU Civic, or Multifamily. Presets load sensible defaults you can tune.',
     Illustration: IllustSite,
   },
   {
     id: 'chargers',
     kicker: 'Step 2 · Chargers',
     title: 'Configure up to 4 charger groups.',
-    body: 'Mix AC/DC, power, utilization, and unit CAPEX. Set qty to 0 to disable a group — same as the Excel workbook.',
+    body: 'Mix AC/DC, power, utilization, and unit CAPEX. Set qty to 0 to disable a group.',
     Illustration: IllustChargers,
   },
   {
@@ -136,12 +137,7 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
 
         <div className="flex items-center justify-between px-5 sm:px-6 pt-5 pb-2">
           <div className="flex items-center gap-2">
-            <span
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-display font-extrabold"
-              style={{ background: 'linear-gradient(145deg, #ff8f3d, #d35400)' }}
-            >
-              S
-            </span>
+            <StrataSizerMark className="w-8 h-8" />
             <div>
               <p className="font-display text-sm font-bold leading-none">
                 <span className="text-ink">Strata</span>

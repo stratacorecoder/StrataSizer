@@ -36,7 +36,7 @@ export function exportClientEstimatorCSV(
 ): void {
   const lines: string[] = [];
   const meta = USE_CASE_PRESETS[inputs.useCase];
-  lines.push('StrataSizer Client Estimator V3 Export');
+  lines.push('StrataSizer Business Case Export');
   lines.push(`Generated,${new Date().toISOString()}`);
   lines.push(`Use Case,${meta.name}`);
   lines.push(`Operating Mode,${inputs.site.mode}`);
@@ -120,7 +120,7 @@ export function exportClientEstimatorPDF(
   doc.rect(0, 0, 595, 36, 'F');
   doc.setTextColor(255, 255, 255);
   doc.setFontSize(14);
-  doc.text('StrataSizer · Client Estimator V3', 40, 24);
+  doc.text('StrataSizer · Business Case', 40, 24);
 
   y = 64;
   doc.setTextColor(...INK);
@@ -129,7 +129,7 @@ export function exportClientEstimatorPDF(
   y += 18;
   doc.setFontSize(10);
   doc.setTextColor(...MUTED);
-  doc.text(`Generated ${new Date().toLocaleString()} · Excel-faithful money model`, 40, y);
+  doc.text(`Generated ${new Date().toLocaleString()} · Site economics model`, 40, y);
   y += 28;
 
   const rows: Array<[string, string]> = [

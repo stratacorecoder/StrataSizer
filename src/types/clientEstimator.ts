@@ -1,4 +1,4 @@
-/** Excel V3 Client Estimator domain types (money source of truth). */
+/** Business Case domain types (money source of truth). */
 
 export type SiteUseCase =
   | 'retail_mall'

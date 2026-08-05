@@ -63,15 +63,17 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({ inputs, onEd
       : results.site.selectedModePaybackYears;
 
   return (
-    <div className="max-w-6xl mx-auto space-y-6 pb-12" id="dashboard-print-area">
+    <div className="space-y-6 pb-4" id="dashboard-print-area">
       <header className="vs-anim-item flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-sea mb-2 flex items-center gap-2">
-            <Zap className="w-3.5 h-3.5" /> Results dashboard
+          <p className="vs-section-kicker text-ink-soft flex items-center gap-2">
+            <Zap className="w-3 h-3" /> Step 4 of 4 — Your results
           </p>
-          <h2 className="vs-step-title">Client Estimator V3 Results</h2>
+          <h2 className="vs-step-title">Here’s how the business case looks</h2>
           <p className="vs-step-sub">
-            {useCaseMeta.name} · {inputs.site.mode} · 60-month timeline · Excel-faithful math
+            {useCaseMeta.name}
+            {inputs.site.mode === 'Shared' ? ' · Shared with host' : ' · You keep all profit'} ·
+            5-year outlook
           </p>
         </div>
 
@@ -91,7 +93,7 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({ inputs, onEd
             className="vs-btn-primary text-xs px-4 py-2 disabled:opacity-60 disabled:cursor-wait"
           >
             <Printer className="w-3.5 h-3.5" />
-            <span>{isExportingPdf ? 'Generating PDF...' : 'Download PDF Report'}</span>
+            <span>{isExportingPdf ? 'Generating PDF...' : 'Download PDF'}</span>
           </button>
         </div>
       </header>
@@ -104,51 +106,51 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({ inputs, onEd
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 vs-anim-item">
         <div className="vs-kpi space-y-1">
-          <div className="flex justify-between items-center text-xs text-ink-soft font-medium">
-            <span>Total Site CAPEX</span>
-            <DollarSign className="w-4 h-4 text-sea" />
+          <div className="flex justify-between items-center text-[11px] text-ink-soft font-medium">
+            <span>Total investment</span>
+            <DollarSign className="w-3.5 h-3.5 text-sea" />
           </div>
-          <p className="text-xl lg:text-2xl font-mono font-bold text-ink">
+          <p className="text-lg lg:text-xl font-mono font-bold text-ink">
             {formatPHP(results.site.totalSiteCapex)}
           </p>
           <div className="text-[11px] text-ink-soft font-mono pt-1 border-t border-line">
-            Chargers {formatPHP(results.totals.chargerCapex)} + shared{' '}
+            Chargers {formatPHP(results.totals.chargerCapex)} + site setup{' '}
             {formatPHP(inputs.site.sharedSiteCapex)}
           </div>
         </div>
 
         <div className="vs-kpi space-y-1">
-          <div className="flex justify-between items-center text-xs text-ink-soft font-medium">
-            <span>Selected-Mode Payback</span>
-            <Clock className="w-4 h-4 text-sea" />
+          <div className="flex justify-between items-center text-[11px] text-ink-soft font-medium">
+            <span>Time to recover investment</span>
+            <Clock className="w-3.5 h-3.5 text-sea" />
           </div>
-          <p className="text-xl lg:text-2xl font-mono font-bold text-sea">
-            {paybackMonths === 0 ? 'N/A' : `${paybackMonths.toFixed(1)} Mos`}
+          <p className="text-lg lg:text-xl font-mono font-bold text-sea">
+            {paybackMonths === 0 ? 'N/A' : `${paybackMonths.toFixed(1)} months`}
           </p>
           <div className="text-[11px] text-ink-soft font-mono pt-1 border-t border-line">
-            Payback (years): {paybackYears === 0 ? 'N/A' : paybackYears.toFixed(2)}
+            About {paybackYears === 0 ? 'N/A' : `${paybackYears.toFixed(1)} years`}
           </div>
         </div>
 
         <div className="vs-kpi space-y-1">
-          <div className="flex justify-between items-center text-xs text-ink-soft font-medium">
-            <span>Site Op. Profit / Mo</span>
-            <TrendingUp className="w-4 h-4 text-sea" />
+          <div className="flex justify-between items-center text-[11px] text-ink-soft font-medium">
+            <span>Monthly operating profit</span>
+            <TrendingUp className="w-3.5 h-3.5 text-sea" />
           </div>
-          <p className="text-xl lg:text-2xl font-mono font-bold text-sea-deep">
+          <p className="text-lg lg:text-xl font-mono font-bold text-sea-deep">
             {formatPHP(results.site.siteOperatingProfit)}
           </p>
           <div className="text-[11px] text-ink-soft font-mono pt-1 border-t border-line">
-            Operator (selected): {formatPHP(results.site.selectedModeOperatorProfit)}
+            Your share: {formatPHP(results.site.selectedModeOperatorProfit)}
           </div>
         </div>
 
         <div className="vs-kpi space-y-1">
-          <div className="flex justify-between items-center text-xs text-ink-soft font-medium">
-            <span>Recovery Target</span>
-            <Zap className="w-4 h-4 text-warn" />
+          <div className="flex justify-between items-center text-[11px] text-ink-soft font-medium">
+            <span>Recovery goal</span>
+            <Zap className="w-3.5 h-3.5 text-warn" />
           </div>
-          <p className="text-xl lg:text-2xl font-mono font-bold text-warn">
+          <p className="text-lg lg:text-xl font-mono font-bold text-warn">
             {formatPHP(results.site.recoveryTarget)}
           </p>
           <div className="text-[11px] text-ink-soft font-mono pt-1 border-t border-line">
