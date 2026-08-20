@@ -13,6 +13,7 @@ import {
   Activity,
   Cable,
   FileText,
+  PieChart,
 } from 'lucide-react';
 import { FloatingStepNav } from './FloatingStepNav';
 import { WorkspaceSwitch } from './WorkspaceSwitch';
@@ -25,7 +26,7 @@ const CLIENT_STEPS = [
   { id: 1, name: 'Site', icon: MapPin },
   { id: 2, name: 'Chargers', icon: BatteryCharging },
   { id: 3, name: 'Adjust', icon: SlidersHorizontal },
-  { id: 4, name: 'Results', icon: BarChart3 },
+  { id: 4, name: 'Summary', icon: BarChart3 },
 ];
 
 const ENG_STEPS = [
@@ -34,6 +35,7 @@ const ENG_STEPS = [
   { id: 3, name: 'Chargers', icon: BatteryCharging },
   { id: 4, name: 'Scope', icon: Cable },
   { id: 5, name: 'Quote', icon: FileText },
+  { id: 6, name: 'Summary', icon: PieChart },
 ];
 
 interface HeaderProps {

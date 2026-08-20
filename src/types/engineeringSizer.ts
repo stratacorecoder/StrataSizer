@@ -1,7 +1,7 @@
 /** Engineering Sizer domain types — separate from the Business Case money model. */
 
 import type { ChargerProduct } from './productCatalog';
-import type { ClientSiteInputs } from './clientEstimator';
+import type { ClientSiteInputs, ClientEstimatorResults } from './clientEstimator';
 
 export type WorkspaceId = 'client' | 'engineering';
 
@@ -77,6 +77,17 @@ export type BoqCategory =
   | 'permits'
   | 'contingency';
 
+export type EngineeringStarterId =
+  | 'retail_mall'
+  | 'workplace'
+  | 'hotel_destination'
+  | 'urban_public'
+  | 'highway_corridor'
+  | 'fleet_hub'
+  | 'lgu_civic'
+  | 'multifamily'
+  | 'manual';
+
 export interface ProjectMeta {
   projectName: string;
   clientName: string;
@@ -90,6 +101,8 @@ export interface ProjectMeta {
   notesClient: string;
   createdAt: string;
   updatedAt: string;
+  /** How this study was started — Philippine template id or blank manual. */
+  starterTemplateId?: EngineeringStarterId;
 }
 
 export interface ElectricalSupply {
@@ -339,6 +352,7 @@ export interface QuotationTotals {
   grandTotal: number;
 }
 
+
 /** Payback from the Business Case model applied to the engineering mix */
 export interface EngineeringPayback {
   paybackMonths: number;
@@ -352,6 +366,8 @@ export interface EngineeringPayback {
   operatorPaybackToTargetYears: number;
   mode: 'Standalone' | 'Shared';
   hasChargers: boolean;
+  /** Full Client Estimator results for summary charts (no re-calculation needed) */
+  clientResults: ClientEstimatorResults | null;
 }
 
 export interface EngineeringResults {

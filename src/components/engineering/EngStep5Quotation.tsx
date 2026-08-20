@@ -2,12 +2,8 @@ import React from 'react';
 import type { EngineeringProject, QuoteViewRole, ProjectStatus } from '../../types/engineeringSizer';
 import type { EngineeringResults } from '../../types/engineeringSizer';
 import { formatPHP } from '../../utils/clientEstimator';
-import {
-  exportEngineeringBoqCsv,
-  exportEngineeringLoadScheduleCsv,
-  exportEngineeringQuotationPdf,
-  exportEngineeringTechnicalReportPdf,
-} from '../../utils/exportEngineering';
+import { exportEngineeringBoqCsv, exportEngineeringLoadScheduleCsv, exportEngineeringQuotationPdf, exportEngineeringTechnicalReportPdf } from '../../utils/exportEngineering';
+import { KpiStatCard } from '../KpiStatCard';
 
 interface Props {
   project: EngineeringProject;
@@ -36,6 +32,13 @@ export const EngStep5Quotation: React.FC<Props> = ({ project, onChange, results 
       meta: { ...project.meta, ...patch, updatedAt: new Date().toISOString() },
     });
 
+  const selectOption = (id: EngineeringProject['selectedOptionId']) =>
+    onChange({
+      ...project,
+      selectedOptionId: id,
+      meta: { ...project.meta, updatedAt: new Date().toISOString() },
+    });
+
   const rows: Array<{ label: string; value: number; internal?: boolean }> = [
     { label: 'Charger equipment', value: q.chargerEquipment },
     { label: 'Electrical materials', value: q.electricalMaterials },
@@ -52,9 +55,9 @@ export const EngStep5Quotation: React.FC<Props> = ({ project, onChange, results 
   ];
 
   return (
-    <div className="space-y-6">
-      <header>
-        <p className="vs-section-kicker">Step 5 of 5 — Quote &amp; payback</p>
+    <div className="vs-step-body">
+      <header className="space-y-2">
+        <p className="vs-section-kicker">Step 5 of 6 — Quote &amp; payback</p>
         <h2 className="vs-step-title">Your preliminary quote</h2>
         <p className="vs-step-sub">
           Here’s your preliminary investment and how long until ROI — using the same payback math as
@@ -69,60 +72,65 @@ export const EngStep5Quotation: React.FC<Props> = ({ project, onChange, results 
         </div>
       )}
 
-      <section className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="vs-kpi space-y-1">
-          <p className="text-[11px] text-ink-soft font-medium">Time to recover investment</p>
-          <p className="text-lg font-mono font-bold text-sea">
-            {!results.payback.hasChargers || results.payback.paybackMonths <= 0
-              ? 'N/A'
-              : `${results.payback.paybackMonths.toFixed(1)} months`}
-          </p>
-          <p className="text-[11px] text-ink-soft font-mono border-t border-line pt-1">
-            About{' '}
-            {!results.payback.hasChargers || results.payback.paybackYears <= 0
-              ? 'N/A'
-              : `${results.payback.paybackYears.toFixed(1)} years`}{' '}
-            · {results.payback.mode === 'Shared' ? 'shared site' : 'you keep profit'}
-          </p>
-        </div>
-        <div className="vs-kpi space-y-1">
-          <p className="text-[11px] text-ink-soft font-medium">Monthly operating profit</p>
-          <p className="text-lg font-mono font-bold text-ink">
-            {formatPHP(results.payback.siteOperatingProfit)}
-          </p>
-          <p className="text-[11px] text-ink-soft font-mono border-t border-line pt-1">
-            Your share: {formatPHP(results.payback.selectedModeOperatorProfit)}
-          </p>
-        </div>
-        <div className="vs-kpi space-y-1">
-          <p className="text-[11px] text-ink-soft font-medium">Total investment (model)</p>
-          <p className="text-lg font-mono font-bold text-ink">
-            {formatPHP(results.payback.totalSiteCapex)}
-          </p>
-          <p className="text-[11px] text-ink-soft font-mono border-t border-line pt-1">
-            Chargers {formatPHP(results.payback.chargerCapex)}
-          </p>
-        </div>
-        <div className="vs-kpi space-y-1">
-          <p className="text-[11px] text-ink-soft font-medium">Recovery goal</p>
-          <p className="text-lg font-mono font-bold text-warn">
-            {results.payback.operatorPaybackToTargetYears <= 0
-              ? 'N/A'
-              : `${results.payback.operatorPaybackToTargetYears.toFixed(2)} yrs`}
-          </p>
-          <p className="text-[11px] text-ink-soft font-mono border-t border-line pt-1">
-            Target {formatPHP(results.payback.recoveryTarget)}
-          </p>
+      <section className="vs-step-section">
+        <p className="text-[12px] text-ink-soft mb-4">
+          Tap a metric to jump to the inputs or breakdown below.
+        </p>
+        <div className="vs-kpi-row">
+          <KpiStatCard
+            label="Time to recover investment"
+            value={
+              !results.payback.hasChargers || results.payback.paybackMonths <= 0
+                ? 'N/A'
+                : `${results.payback.paybackMonths.toFixed(1)} months`
+            }
+            footnote={`About ${
+              !results.payback.hasChargers || results.payback.paybackYears <= 0
+                ? 'N/A'
+                : `${results.payback.paybackYears.toFixed(1)} years`
+            } · ${results.payback.mode === 'Shared' ? 'shared site' : 'you keep profit'}`}
+            tone="accent"
+            scrollToId="quote-payback-inputs"
+            actionLabel="Edit payback inputs"
+          />
+          <KpiStatCard
+            label="Monthly operating profit"
+            value={formatPHP(results.payback.siteOperatingProfit)}
+            footnote={`Your share: ${formatPHP(results.payback.selectedModeOperatorProfit)}`}
+            scrollToId="quote-payback-inputs"
+            actionLabel="Edit tariffs & OPEX"
+          />
+          <KpiStatCard
+            label="Total investment (model)"
+            value={formatPHP(results.payback.totalSiteCapex)}
+            footnote={`Chargers ${formatPHP(results.payback.chargerCapex)}`}
+            scrollToId="quote-breakdown"
+            actionLabel="View quote breakdown"
+          />
+          <KpiStatCard
+            label="Recovery goal"
+            value={
+              results.payback.operatorPaybackToTargetYears <= 0
+                ? 'N/A'
+                : `${results.payback.operatorPaybackToTargetYears.toFixed(2)} yrs`
+            }
+            footnote={`Target ${formatPHP(results.payback.recoveryTarget)}`}
+            tone="warn"
+            scrollToId="quote-payback-inputs"
+            actionLabel="Adjust recovery multiple"
+          />
         </div>
       </section>
 
-      <section className="space-y-3">
-        <h3 className="vs-section-title">Prices that drive payback</h3>
-        <p className="text-[11px] text-ink-soft">
-          Same numbers as the Business Case tool. Change them here if this site’s rates are
-          different.
-        </p>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <section id="quote-payback-inputs" className="vs-step-section space-y-4 scroll-mt-28">
+        <div>
+          <h3 className="vs-section-title">Prices that drive payback</h3>
+          <p className="text-[11px] text-ink-soft mt-1">
+            Same numbers as the Business Case tool. Change them here if this site’s rates are
+            different.
+          </p>
+        </div>
+        <div className="vs-form-grid">
           <label className="block space-y-1">
             <span className="vs-label !mb-0">Operating mode</span>
             <select
@@ -174,7 +182,9 @@ export const EngStep5Quotation: React.FC<Props> = ({ project, onChange, results 
         </div>
       </section>
 
-      <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <section className="vs-step-section space-y-4">
+        <h3 className="vs-section-title">Project &amp; commercial settings</h3>
+        <div className="vs-form-grid">
         <label className="block space-y-1">
           <span className="vs-label !mb-0">View role</span>
           <select
@@ -220,9 +230,8 @@ export const EngStep5Quotation: React.FC<Props> = ({ project, onChange, results 
             onChange={(e) => patchMeta({ reviewedBy: e.target.value })}
           />
         </label>
-      </section>
-
-      <section className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        </div>
+        <div className="vs-form-grid border-t border-line pt-5">
         {(
           [
             ['Material markup (%)', 'materialMarkup'],
@@ -262,9 +271,10 @@ export const EngStep5Quotation: React.FC<Props> = ({ project, onChange, results 
             />
           </label>
         ))}
+        </div>
       </section>
 
-      <section className="vs-panel !p-4 space-y-2">
+      <section id="quote-breakdown" className="vs-step-section space-y-3 scroll-mt-28">
         <h3 className="vs-section-title">
           Quotation summary — {results.selected?.name ?? 'No option'}
         </h3>
@@ -301,27 +311,51 @@ export const EngStep5Quotation: React.FC<Props> = ({ project, onChange, results 
         </p>
       </section>
 
-      <section className="grid grid-cols-1 md:grid-cols-3 gap-3">
-        {results.options.map((opt) => (
-          <div
-            key={opt.id}
-            className={`vs-panel-quiet ${
-              project.selectedOptionId === opt.id ? 'ring-1 ring-sea' : ''
-            }`}
-          >
-            <p className="text-sm font-semibold">{opt.name}</p>
-            <p className="text-[11px] text-ink-soft mt-1">{opt.description}</p>
-            <p className="font-mono text-xs mt-2">
-              {opt.chargerCount} chargers · {opt.ports} ports · {opt.dayConnectedKva} kVA
-            </p>
-            <p className="font-mono text-xs text-sea mt-1">
-              Charger CAPEX {formatPHP(opt.totalCapexChargers)}
-            </p>
-          </div>
-        ))}
+      <section className="vs-step-section space-y-4">
+        <div>
+          <h3 className="vs-section-title">Sizing options</h3>
+          <p className="text-[11px] text-ink-soft mt-1">
+            Click an option to use it for this quote and payback totals.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {results.options.map((opt) => {
+            const isSelected = project.selectedOptionId === opt.id;
+            return (
+              <button
+                key={opt.id}
+                type="button"
+                onClick={() => selectOption(opt.id)}
+                aria-pressed={isSelected}
+                className={`vs-choice text-left w-full ${
+                  isSelected ? 'vs-choice-active' : ''
+                }`}
+              >
+                <p className="text-sm font-semibold">{opt.name}</p>
+                <p
+                  className={`text-[11px] mt-1 ${
+                    isSelected ? 'vs-choice-desc' : 'text-ink-soft'
+                  }`}
+                >
+                  {opt.description}
+                </p>
+                <p className="font-mono text-xs mt-2">
+                  {opt.chargerCount} chargers · {opt.ports} ports · {opt.dayConnectedKva} kVA
+                </p>
+                <p
+                  className={`font-mono text-xs mt-1 ${
+                    isSelected ? 'opacity-90' : 'text-sea'
+                  }`}
+                >
+                  Charger CAPEX {formatPHP(opt.totalCapexChargers)}
+                </p>
+              </button>
+            );
+          })}
+        </div>
       </section>
 
-      <section className="space-y-2">
+      <section className="vs-step-section space-y-3">
         <h3 className="vs-section-title">Exports</h3>
         <div className="flex flex-wrap gap-2">
           <button
@@ -367,7 +401,8 @@ export const EngStep5Quotation: React.FC<Props> = ({ project, onChange, results 
         </p>
       </section>
 
-      <section className="grid grid-cols-1 md:grid-cols-2 gap-3">
+      <section className="vs-step-section">
+        <div className="vs-form-grid-2">
         <label className="block space-y-1">
           <span className="vs-label !mb-0">Technical notes</span>
           <textarea
@@ -384,6 +419,7 @@ export const EngStep5Quotation: React.FC<Props> = ({ project, onChange, results 
             onChange={(e) => patchMeta({ notesClient: e.target.value })}
           />
         </label>
+        </div>
       </section>
     </div>
   );

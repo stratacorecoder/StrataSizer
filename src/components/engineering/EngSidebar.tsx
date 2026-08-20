@@ -29,7 +29,7 @@ function CapacityBar({ results }: { results: EngineeringResults }) {
   }
 
   return (
-    <div className="space-y-2.5">
+    <div className="space-y-3">
       <div
         className="h-2.5 rounded-full overflow-hidden flex bg-white/5 border border-line"
         role="img"
@@ -40,7 +40,7 @@ function CapacityBar({ results }: { results: EngineeringResults }) {
         <div className="bg-sea h-full" style={{ width: pct(ev) }} title="EV demand" />
         <div className="bg-success/40 h-full" style={{ width: pct(remaining) }} title="Remaining" />
       </div>
-      <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] text-ink-soft leading-snug">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] text-ink-soft leading-snug">
         <span>Building {existing.toFixed(0)} kVA</span>
         <span>Reserved {reserved.toFixed(0)} kVA</span>
         <span>EV {ev.toFixed(0)} kVA</span>
@@ -92,7 +92,8 @@ export const EngSidebar: React.FC<EngSidebarProps> = ({
     2: 'Next: Choose chargers',
     3: 'Next: Equipment list',
     4: 'Next: See quote & payback',
-    5: 'Back to site power',
+    5: 'See visual summary',
+    6: 'Back to site power',
   };
 
   const worst = results.warnings.find((w) => w.severity === 'infeasible')
@@ -104,15 +105,17 @@ export const EngSidebar: React.FC<EngSidebarProps> = ({
         : 'Looking good';
 
   return (
-    <aside className="vs-sidebar lg:sticky lg:top-28 h-fit no-print !gap-4">
-      <div className="space-y-0.5">
+    <aside className="vs-sidebar lg:sticky lg:top-28 h-fit no-print vs-kpi-sidebar">
+      <div className="space-y-1">
         <h3 className="text-[13px] font-semibold text-ink leading-snug">Live summary</h3>
         <p className="text-[11px] text-ink-soft leading-snug">Updates as you fill things in</p>
       </div>
 
-      <CapacityBar results={results} />
+      <div className="rounded-lg border border-line bg-mist/20 p-4">
+        <CapacityBar results={results} />
+      </div>
 
-      <div className="grid grid-cols-2 gap-2.5">
+      <div className="vs-kpi-grid">
         <Kpi value={results.serviceCapacityKva.toFixed(0)} label="Power available (kVA)" />
         <Kpi
           value={(results.dayCapacity?.maxPermittedDemandKva ?? 0).toFixed(0)}
@@ -147,7 +150,7 @@ export const EngSidebar: React.FC<EngSidebarProps> = ({
           }
           label="Years to recover"
         />
-        <div className="vs-kpi col-span-2 !min-h-[4.25rem]">
+        <div className="vs-kpi col-span-2">
           <p className="vs-kpi-value !text-[15px] text-sea">
             {results.incomplete ? '—' : formatPHP(results.quotation.grandTotal)}
           </p>
@@ -170,7 +173,7 @@ export const EngSidebar: React.FC<EngSidebarProps> = ({
         {results.warnings.length === 1 ? '' : 's'}
       </div>
 
-      <div className="flex flex-col gap-2.5 pt-1">
+      <div className="pt-1 flex flex-col gap-2.5 border-t border-line">
         {onBack && (
           <button type="button" onClick={onBack} className="vs-btn-ghost w-full text-sm">
             Back

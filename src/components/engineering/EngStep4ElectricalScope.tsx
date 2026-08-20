@@ -76,9 +76,9 @@ export const EngStep4ElectricalScope: React.FC<Props> = ({
   };
 
   return (
-    <div className="space-y-6">
-      <header>
-        <p className="vs-section-kicker">Step 4 of 5 — Equipment &amp; works</p>
+    <div className="vs-step-body">
+      <header className="space-y-2">
+        <p className="vs-section-kicker">Step 4 of 6 — Equipment &amp; works</p>
         <h2 className="vs-step-title">What’s included in the project?</h2>
         <p className="vs-step-sub">
           This is a starter shopping list (panels, cables, civil works, labor). Adjust quantities or
@@ -86,7 +86,9 @@ export const EngStep4ElectricalScope: React.FC<Props> = ({
         </p>
       </header>
 
-      <section className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <section className="vs-step-section space-y-5">
+        <h3 className="vs-section-title">Design parameters</h3>
+        <div className="vs-form-grid">
         {(
           [
             ['Installation distance (m)', 'installationDistanceM'],
@@ -109,17 +111,17 @@ export const EngStep4ElectricalScope: React.FC<Props> = ({
             />
           </label>
         ))}
-      </section>
+        </div>
 
-      <button
-        type="button"
-        className="text-xs text-sea"
-        onClick={() => setShowAdvanced(!showAdvanced)}
-      >
-        {showAdvanced ? 'Hide' : 'Show'} advanced design settings
-      </button>
-      {showAdvanced && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 vs-panel-quiet">
+        <button
+          type="button"
+          className="text-xs text-sea font-semibold"
+          onClick={() => setShowAdvanced(!showAdvanced)}
+        >
+          {showAdvanced ? 'Hide' : 'Show'} advanced design settings
+        </button>
+        {showAdvanced && (
+          <div className="vs-form-grid-2 vs-panel-quiet !p-4">
           <label className="block space-y-1">
             <span className="vs-label !mb-0">Cable installation method</span>
             <input
@@ -171,9 +173,10 @@ export const EngStep4ElectricalScope: React.FC<Props> = ({
             />
           </label>
         </div>
-      )}
+        )}
+      </section>
 
-      <section className="space-y-2">
+      <section className="vs-step-section space-y-4">
         <div className="flex items-center justify-between gap-2">
           <h3 className="vs-section-title">Bill of quantities</h3>
           <div className="flex gap-2">
@@ -193,31 +196,31 @@ export const EngStep4ElectricalScope: React.FC<Props> = ({
             )}
           </div>
         </div>
-        <div className="overflow-x-auto rounded-xl border border-line max-h-[28rem]">
+        <div className="overflow-x-auto rounded-lg border border-line max-h-[28rem]">
           <table className="w-full text-[11px] text-left">
             <thead className="sticky top-0 bg-mist text-ink-soft z-10">
               <tr>
-                <th className="p-2">Category</th>
-                <th className="p-2">Item</th>
-                <th className="p-2">Qty</th>
-                <th className="p-2">Calc</th>
-                <th className="p-2">Mat.</th>
-                <th className="p-2">Labor</th>
-                <th className="p-2">Flags</th>
-                <th className="p-2" />
+                <th className="p-3">Category</th>
+                <th className="p-3">Item</th>
+                <th className="p-3">Qty</th>
+                <th className="p-3">Calc</th>
+                <th className="p-3">Mat.</th>
+                <th className="p-3">Labor</th>
+                <th className="p-3">Flags</th>
+                <th className="p-3" />
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
               {workingBoq.map((b) => (
                 <tr key={b.id} className={b.excluded ? 'opacity-40' : ''}>
-                  <td className="p-2 text-ink-soft whitespace-nowrap">
+                  <td className="p-3 text-ink-soft whitespace-nowrap">
                     {BOQ_CATEGORY_LABELS[b.category]}
                   </td>
-                  <td className="p-2">
+                  <td className="p-3">
                     <div className="font-semibold text-ink">{b.description}</div>
                     <div className="text-ink-soft">{b.specification}</div>
                   </td>
-                  <td className="p-2">
+                  <td className="p-3">
                     <input
                       type="number"
                       className="vs-input font-mono !py-1 !px-2 !w-16"
@@ -252,7 +255,7 @@ export const EngStep4ElectricalScope: React.FC<Props> = ({
                       }
                     />
                   </td>
-                  <td className="p-2">
+                  <td className="p-3">
                     <div className="flex flex-col gap-0.5">
                       <label className="flex items-center gap-1">
                         <input
@@ -283,7 +286,7 @@ export const EngStep4ElectricalScope: React.FC<Props> = ({
                       {b.isOverride && <span className="text-warn">override</span>}
                     </div>
                   </td>
-                  <td className="p-2">
+                  <td className="p-3">
                     <button
                       type="button"
                       className="text-danger text-[10px]"
@@ -310,7 +313,7 @@ export const EngStep4ElectricalScope: React.FC<Props> = ({
         </p>
       </section>
 
-      <section className="space-y-2">
+      <section className="vs-step-section space-y-3">
         <h3 className="vs-section-title">Technical warnings</h3>
         <div className="space-y-2">
           {results.warnings.map((w) => (

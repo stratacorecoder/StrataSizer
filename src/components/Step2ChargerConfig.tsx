@@ -71,8 +71,8 @@ export const Step2ChargerConfig: React.FC<Step2Props> = ({ inputs, onChange }) =
   };
 
   return (
-    <div className="space-y-6">
-      <header className="vs-anim-item space-y-2">
+    <div className="vs-step-body">
+      <header className="vs-anim-item space-y-3">
         <p className="vs-section-kicker text-ink-soft">Step 2 of 4 — Chargers</p>
         <h2 className="vs-step-title">Choose your chargers</h2>
         <p className="vs-step-sub">
@@ -94,10 +94,10 @@ export const Step2ChargerConfig: React.FC<Step2Props> = ({ inputs, onChange }) =
         <p>If you’re not sure, keep the defaults from your site type and only change quantity.</p>
       </PlainExplain>
 
-      <div className="space-y-4">
+      <div className="space-y-5">
         {inputs.groups.map((group, index) => (
-          <section key={group.name} className="vs-panel vs-anim-item space-y-3 !p-4">
-            <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-4">
+          <section key={group.name} className="vs-step-section vs-anim-item space-y-5">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-5">
               <div className="min-w-0 space-y-1">
                 <h3 className="vs-section-title">{group.name}</h3>
                 <p className="text-[12px] text-ink-soft leading-snug">
@@ -123,7 +123,7 @@ export const Step2ChargerConfig: React.FC<Step2Props> = ({ inputs, onChange }) =
               </div>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-5 items-start">
+            <div className="vs-form-grid">
               {GROUP_FIELDS.map((field) => (
                 <label key={field.key} className="vs-field-stack">
                   <FieldLabel label={field.label} hint={field.hint} />

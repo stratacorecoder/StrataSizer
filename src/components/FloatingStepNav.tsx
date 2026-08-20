@@ -1,9 +1,6 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { useGSAP } from '@gsap/react';
 import type { LucideIcon } from 'lucide-react';
-
-gsap.registerPlugin(useGSAP);
 
 export type FloatStep = {
   id: number;
@@ -36,44 +33,92 @@ export const FloatingStepNav: React.FC<Props> = ({
   const pillRef = useRef<HTMLDivElement>(null);
   const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const readyRef = useRef(false);
+  const animatingRef = useRef(false);
 
-  const syncPill = (animate: boolean) => {
+  const measurePill = useCallback(() => {
     const track = trackRef.current;
     const pill = pillRef.current;
     const btn = btnRefs.current[currentStep - 1];
-    if (!track || !pill || !btn) return;
+    if (!track || !pill || !btn) return null;
 
     const trackBox = track.getBoundingClientRect();
     const btnBox = btn.getBoundingClientRect();
-    const vars = {
-      x: btnBox.left - trackBox.left,
-      y: btnBox.top - trackBox.top,
-      width: btnBox.width,
-      height: btnBox.height,
-      duration: animate && readyRef.current && !prefersReducedMotion() ? 0.45 : 0,
-      ease: 'power3.out',
-      overwrite: 'auto' as const,
+
+    return {
+      x: Math.round(btnBox.left - trackBox.left),
+      y: Math.round(btnBox.top - trackBox.top),
+      width: Math.round(btnBox.width),
+      height: Math.round(btnBox.height),
     };
+  }, [currentStep]);
 
-    if (vars.duration === 0) gsap.set(pill, vars);
-    else gsap.to(pill, vars);
+  const syncPill = useCallback(
+    (animate: boolean) => {
+      const pill = pillRef.current;
+      const metrics = measurePill();
+      if (!pill || !metrics) return;
 
-    readyRef.current = true;
-  };
+      const shouldAnimate = animate && readyRef.current && !prefersReducedMotion();
 
-  useGSAP(
-    () => {
-      syncPill(true);
+      gsap.killTweensOf(pill);
+      animatingRef.current = false;
+
+      if (!shouldAnimate) {
+        gsap.set(pill, { ...metrics, force3D: true });
+        readyRef.current = true;
+        return;
+      }
+
+      animatingRef.current = true;
+      gsap.to(pill, {
+        ...metrics,
+        duration: 0.38,
+        ease: 'power2.inOut',
+        overwrite: 'auto',
+        force3D: true,
+        onComplete: () => {
+          animatingRef.current = false;
+          const snap = measurePill();
+          if (snap) gsap.set(pill, { ...snap, force3D: true });
+        },
+      });
+      readyRef.current = true;
     },
-    { dependencies: [currentStep, steps.length], scope: rootRef }
+    [measurePill]
   );
 
+  // Measure after React commits layout, then again after the browser paints.
+  useLayoutEffect(() => {
+    let raf1 = 0;
+    let raf2 = 0;
+
+    raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => syncPill(true));
+    });
+
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [currentStep, steps.length, syncPill]);
+
   useEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+
+    const ro = new ResizeObserver(() => {
+      if (!animatingRef.current) syncPill(false);
+    });
+    ro.observe(track);
+
     const onResize = () => syncPill(false);
     window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentStep, steps.length]);
+
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', onResize);
+    };
+  }, [syncPill]);
 
   return (
     <nav ref={rootRef} className="vs-float-steps no-print" aria-label={label}>
@@ -100,33 +145,29 @@ export const FloatingStepNav: React.FC<Props> = ({
                 onClick={() => isAccessible && setStep(step.id)}
                 disabled={!isAccessible}
                 aria-current={isCurrent ? 'step' : undefined}
-                className={`vs-float-step relative z-10 inline-flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1.5 transition-colors ${
+                className={`vs-float-step relative z-10 inline-flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1.5 ${
                   isAccessible ? 'cursor-pointer' : 'opacity-40 cursor-not-allowed'
                 } ${isCurrent ? 'text-sea' : isCompleted ? 'text-ink' : 'text-ink-soft'}`}
               >
                 <span
-                  className={`flex items-center justify-center w-5 h-5 rounded-full shrink-0 transition-colors ${
+                  className={`vs-float-step-icon flex items-center justify-center w-5 h-5 rounded-full shrink-0 ${
                     isCurrent
-                      ? 'bg-sea text-white shadow-[0_0_12px_rgba(240,124,35,0.45)]'
+                      ? 'bg-sea text-white'
                       : isCompleted
                         ? 'bg-sea/20 text-sea'
                         : 'bg-white/10 text-ink-soft'
                   }`}
                 >
-                  {isCurrent ? (
-                    <span className="w-1.5 h-1.5 rounded-full bg-white" aria-hidden />
-                  ) : (
-                    <Icon className="w-3 h-3" />
-                  )}
+                  <Icon className="w-3 h-3" aria-hidden />
                 </span>
-                <span className="text-[11px] sm:text-xs font-semibold whitespace-nowrap">
+                <span className="vs-float-step-label text-[11px] sm:text-xs font-semibold whitespace-nowrap">
                   {step.name}
                 </span>
               </button>
 
               {index < steps.length - 1 && (
                 <span
-                  className={`w-2.5 sm:w-3.5 h-px shrink-0 relative z-10 ${
+                  className={`vs-float-connector w-2.5 sm:w-3.5 h-px shrink-0 relative z-10 ${
                     currentStep > step.id ? 'bg-sea/50' : 'bg-white/15'
                   }`}
                   aria-hidden

@@ -95,17 +95,19 @@ export const ScenarioSidebar: React.FC<ScenarioSidebarProps> = ({
   const defaultLabels: Record<number, string> = {
     1: 'Next: Choose chargers',
     2: 'Next: Fine-tune forecast',
-    3: 'See my results',
+    3: 'See summary',
     4: 'Edit my site',
   };
 
   const label = primaryLabel ?? defaultLabels[step] ?? 'Continue';
 
   return (
-    <aside className="vs-sidebar lg:sticky lg:top-24 h-fit no-print">
-      <div>
-        <h3 className="text-[13px] font-semibold text-ink leading-snug">At a glance</h3>
-        <p className="text-[11px] text-ink-soft mt-0.5 leading-snug">
+    <aside className="vs-sidebar lg:sticky lg:top-28 h-fit no-print">
+      <div className="space-y-1">
+        <h3 className="text-[13px] font-semibold text-ink leading-snug">
+          {step === 4 ? 'Next steps' : 'At a glance'}
+        </h3>
+        <p className="text-[11px] text-ink-soft leading-snug">
           {preset.name} ·{' '}
           {site.mode === 'Shared' ? 'Shared with host' : 'You keep all profit'}
         </p>
@@ -113,7 +115,7 @@ export const ScenarioSidebar: React.FC<ScenarioSidebarProps> = ({
 
       {step === 1 && (
         <>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="vs-kpi-grid">
             <SnapMetric
               value={site.electricityCostPerKwh.toFixed(1)}
               label="You pay (₱/kWh)"
@@ -132,7 +134,7 @@ export const ScenarioSidebar: React.FC<ScenarioSidebarProps> = ({
             />
           </div>
 
-          <div className="space-y-3">
+          <div className="rounded-lg border border-line bg-mist/30 p-4 space-y-3">
             <h4 className="text-xs font-semibold text-ink">Where your margin goes</h4>
             <WaterfallChart
               tariff={site.sellingTariffPerKwh}
@@ -148,7 +150,7 @@ export const ScenarioSidebar: React.FC<ScenarioSidebarProps> = ({
       )}
 
       {step === 2 && (
-        <div className="grid grid-cols-2 gap-2">
+        <div className="vs-kpi-grid">
           <SnapMetric value={String(totalChargers)} label="Chargers planned" />
           <SnapMetric
             value={String(groups.filter((g) => g.qty > 0).length)}
@@ -160,7 +162,7 @@ export const ScenarioSidebar: React.FC<ScenarioSidebarProps> = ({
       )}
 
       {step === 3 && (
-        <div className="grid grid-cols-2 gap-2">
+        <div className="vs-kpi-grid">
           <SnapMetric
             value={`${(site.availability * 100).toFixed(0)}%`}
             label="Uptime assumed"
@@ -180,37 +182,26 @@ export const ScenarioSidebar: React.FC<ScenarioSidebarProps> = ({
         </div>
       )}
 
-      {step === 4 && results && (
-        <div className="grid grid-cols-2 gap-2">
-          <SnapMetric
-            value={formatPHP(results.site.totalSiteCapex)}
-            label="Total investment"
-          />
-          <SnapMetric
-            value={
-              (site.mode === 'Standalone'
-                ? results.site.standalonePaybackMonths
-                : results.site.selectedModePaybackMonths) === 0
-                ? 'N/A'
-                : `${(site.mode === 'Standalone'
-                    ? results.site.standalonePaybackMonths
-                    : results.site.selectedModePaybackMonths
-                  ).toFixed(1)} mo`
-            }
-            label="Time to recover"
-          />
-          <SnapMetric
-            value={formatPHP(results.site.siteOperatingProfit)}
-            label="Profit / month"
-          />
-          <SnapMetric
-            value={formatPHP(results.site.selectedModeOperatorProfit)}
-            label="Your share / month"
-          />
+      {step === 4 && (
+        <div className="rounded-lg border border-line bg-mist/30 p-4 space-y-3 text-[12px] text-ink-soft leading-relaxed">
+          <p>
+            Your headline numbers are in the chart area. Use <strong className="text-ink">Show numbers</strong>{' '}
+            below the charts for tables, or export when you need a file.
+          </p>
+          <p>
+            Recovery to target:{' '}
+            <span className="font-mono text-ink">
+              {results
+                ? results.timelineSummary.operatorPaybackToTargetYears === 0
+                  ? 'Not reached in 60 mo'
+                  : `${results.timelineSummary.operatorPaybackToTargetYears.toFixed(2)} yrs`
+                : '—'}
+            </span>
+          </p>
         </div>
       )}
 
-      <div className="mt-auto pt-2 flex flex-col gap-2">
+      <div className="pt-1 flex flex-col gap-2.5 border-t border-line">
         {onBack && step > 1 && step < 4 && (
           <button type="button" onClick={onBack} className="vs-btn-ghost w-full text-sm">
             <ArrowLeft className="w-4 h-4" />

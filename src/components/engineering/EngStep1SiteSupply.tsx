@@ -7,12 +7,14 @@ import type {
   EngineeringResults,
 } from '../../types/engineeringSizer';
 import { SUPPLY_TYPE_LABELS } from '../../constants/engineeringDefaults';
+import { getEngineeringSiteTemplate } from '../../constants/engineeringSiteTemplates';
 import { HelpTip, PlainExplain, FieldLabel } from '../ui/HelpTip';
 
 interface Props {
   project: EngineeringProject;
   onChange: (p: EngineeringProject) => void;
   results: EngineeringResults;
+  onChangeStartingPoint?: () => void;
 }
 
 function Field({
@@ -33,7 +35,12 @@ function Field({
   );
 }
 
-export const EngStep1SiteSupply: React.FC<Props> = ({ project, onChange, results }) => {
+export const EngStep1SiteSupply: React.FC<Props> = ({
+  project,
+  onChange,
+  results,
+  onChangeStartingPoint,
+}) => {
   const { meta, supply } = project;
   const patchMeta = (patch: Partial<typeof meta>) =>
     onChange({ ...project, meta: { ...meta, ...patch, updatedAt: new Date().toISOString() } });
@@ -50,17 +57,35 @@ export const EngStep1SiteSupply: React.FC<Props> = ({ project, onChange, results
   const leftoverHint = Math.max(0, safeToUse - reserved);
 
   return (
-    <div className="space-y-6">
+    <div className="vs-step-body">
       <header className="space-y-2">
-        <p className="vs-section-kicker">Step 1 of 5 — Power supply</p>
+        <p className="vs-section-kicker">Step 1 of 6 — Power supply</p>
         <h2 className="vs-step-title">How much power does the site have?</h2>
         <p className="vs-step-sub">
           Enter the one number from the transformer or utility nameplate. We’ll handle the rest.
         </p>
+        {onChangeStartingPoint ? (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-[12px]">
+            <span className="text-ink-soft">
+              Starting from:{' '}
+              <span className="font-semibold text-ink">
+                {getEngineeringSiteTemplate(project.meta.starterTemplateId)?.name ??
+                  (project.meta.starterTemplateId === 'manual' ? 'Blank site' : 'Custom')}
+              </span>
+            </span>
+            <button
+              type="button"
+              className="vs-btn-ghost !px-3 !py-2 text-xs min-h-11"
+              onClick={onChangeStartingPoint}
+            >
+              Change starting point
+            </button>
+          </div>
+        ) : null}
       </header>
 
       {/* —— Primary: the only thing that must be filled —— */}
-      <section className="vs-panel !p-5 space-y-5">
+      <section className="vs-step-section space-y-5">
         <div className="space-y-1">
           <h3 className="vs-section-title">Site capacity</h3>
           <p className="text-[12px] text-ink-soft leading-relaxed">
@@ -154,9 +179,9 @@ export const EngStep1SiteSupply: React.FC<Props> = ({ project, onChange, results
       </section>
 
       {/* —— Project naming: secondary —— */}
-      <section className="space-y-3">
+      <section className="vs-step-section space-y-4">
         <h3 className="vs-section-title">Project name</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="vs-form-grid-2">
           <Field label="Project name">
             <input
               className="vs-input"

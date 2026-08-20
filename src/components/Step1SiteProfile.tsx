@@ -103,7 +103,7 @@ export const Step1SiteProfile: React.FC<Step1Props> = ({ inputs, onChange }) => 
   );
 
   return (
-    <div ref={rootRef} className="space-y-6">
+    <div ref={rootRef} className="vs-step-body">
       <header className="vs-anim-item space-y-2">
         <p className="vs-section-kicker text-ink-soft">Step 1 of 4 — Your site</p>
         <h2 className="vs-step-title">Tell us about your charging site</h2>
@@ -113,10 +113,12 @@ export const Step1SiteProfile: React.FC<Step1Props> = ({ inputs, onChange }) => 
         </p>
       </header>
 
-      <section className="vs-anim-item space-y-3">
-        <h3 className="vs-section-title">What kind of site is this?</h3>
-        <HelpTip>Choose the closest match. We pre-fill typical prices and charger setups for you.</HelpTip>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+      <section className="vs-step-section vs-anim-item space-y-4">
+        <div className="space-y-2">
+          <h3 className="vs-section-title">What kind of site is this?</h3>
+          <HelpTip>Choose the closest match. We pre-fill typical prices and charger setups for you.</HelpTip>
+        </div>
+        <div className="vs-choice-grid">
           {(Object.keys(USE_CASE_PRESETS) as SiteUseCase[]).map((id) => {
             const preset = USE_CASE_PRESETS[id];
             const Icon = USE_CASE_ICONS[id];
@@ -148,8 +150,8 @@ export const Step1SiteProfile: React.FC<Step1Props> = ({ inputs, onChange }) => 
         </div>
       </section>
 
-      <section className="vs-anim-item space-y-5">
-        <div className="space-y-2">
+      <section className="vs-step-section vs-anim-item">
+        <div className="space-y-2 pb-1">
           <h3 className="vs-section-title">Money basics</h3>
           <HelpTip>
             These numbers drive your profit per kilowatt-hour and how fast you recover your
@@ -157,11 +159,9 @@ export const Step1SiteProfile: React.FC<Step1Props> = ({ inputs, onChange }) => 
           </HelpTip>
         </div>
 
-        <div className="space-y-3">
-          <h4 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-soft">
-            Who keeps the profit?
-          </h4>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
+        <div className="vs-step-subsection">
+          <h4 className="vs-subsection-title">Who keeps the profit?</h4>
+          <div className="vs-form-grid-2">
             <div className="vs-field-stack">
               <FieldLabel
                 label="Business arrangement"
@@ -197,11 +197,9 @@ export const Step1SiteProfile: React.FC<Step1Props> = ({ inputs, onChange }) => 
           </div>
         </div>
 
-        <div className="space-y-3">
-          <h4 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-soft">
-            Price of electricity vs what drivers pay
-          </h4>
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 items-end">
+        <div className="vs-step-subsection">
+          <h4 className="vs-subsection-title">Price of electricity vs what drivers pay</h4>
+          <div className="vs-form-grid">
             <NumField
               label="You pay (₱/kWh)"
               hint="Utility / electricity cost"
@@ -224,11 +222,8 @@ export const Step1SiteProfile: React.FC<Step1Props> = ({ inputs, onChange }) => 
               step="0.01"
             />
             <div className="vs-field-stack">
-              <FieldLabel
-                label="Profit per kWh"
-                hint="Drivers − power − fees"
-              />
-              <div className="vs-contrib !min-h-0 h-[2.375rem] !py-0 !px-3 items-center">
+              <FieldLabel label="Profit per kWh" hint="Drivers − power − fees" />
+              <div className="vs-contrib">
                 <Check className="w-3.5 h-3.5 text-success shrink-0" aria-hidden />
                 <p className="min-w-0 font-mono text-[13px] font-bold text-success tabular-nums leading-none truncate">
                   {contrib.toFixed(2)}{' '}
@@ -250,11 +245,9 @@ export const Step1SiteProfile: React.FC<Step1Props> = ({ inputs, onChange }) => 
           </PlainExplain>
         </div>
 
-        <div className="space-y-3">
-          <h4 className="text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-soft">
-            Monthly costs &amp; extras
-          </h4>
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 items-end">
+        <div className="vs-step-subsection">
+          <h4 className="vs-subsection-title">Monthly costs &amp; extras</h4>
+          <div className="vs-form-grid">
             <NumField
               label="Fixed costs (₱/mo)"
               hint="Rent, staff, internet"

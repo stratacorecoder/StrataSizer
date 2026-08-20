@@ -61,9 +61,9 @@ const SLIDES = [
   },
   {
     id: 'results',
-    kicker: 'Step 4 · Results',
-    title: 'See payback years & the 60-month timeline.',
-    body: 'Headline payback is months÷12 (not ROI %). For Shared sites, the timeline shows when Phase 2 begins. Export CSV or PDF when ready.',
+    kicker: 'Step 4 · Summary',
+    title: 'See your business case in charts.',
+    body: 'A visual summary shows payback, cash flow, P&L, charger mix, and ₱/kWh economics. Export CSV or PDF when ready.',
     Illustration: IllustResults,
   },
 ] as const;

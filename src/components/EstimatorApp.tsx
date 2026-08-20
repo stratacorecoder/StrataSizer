@@ -31,6 +31,7 @@ export const EstimatorApp: React.FC<EstimatorAppProps> = ({ onLogout }) => {
   const [engStep, setEngStep] = useState(1);
   const [engMaxStep, setEngMaxStep] = useState(1);
   const [engResetToken, setEngResetToken] = useState(0);
+  const [engStarterToken, setEngStarterToken] = useState(0);
 
   const goClientStep = (step: number) => {
     setClientStep(step);
@@ -40,6 +41,13 @@ export const EstimatorApp: React.FC<EstimatorAppProps> = ({ onLogout }) => {
   const goEngStep = (step: number) => {
     setEngStep(step);
     if (step > engMaxStep) setEngMaxStep(step);
+  };
+
+  const handleWorkspaceChange = (next: WorkspaceId) => {
+    if (workspace === 'client' && next === 'engineering') {
+      setEngStarterToken((t) => t + 1);
+    }
+    setWorkspace(next);
   };
 
   const handleReset = () => {
@@ -91,7 +99,7 @@ export const EstimatorApp: React.FC<EstimatorAppProps> = ({ onLogout }) => {
 
       <Header
         workspace={workspace}
-        onWorkspaceChange={setWorkspace}
+        onWorkspaceChange={handleWorkspaceChange}
         currentStep={currentStep}
         maxStepReached={maxStepReached}
         setStep={workspace === 'client' ? goClientStep : goEngStep}
@@ -100,10 +108,16 @@ export const EstimatorApp: React.FC<EstimatorAppProps> = ({ onLogout }) => {
         onReplayTour={workspace === 'client' ? handleReplayTour : undefined}
       />
 
-      <main className="flex-1 w-full max-w-7xl mx-auto px-4 lg:px-6 py-6 sm:py-8">
+      <main className="flex-1 w-full max-w-[88rem] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         {workspace === 'client' ? (
           <StepMotion stepKey={clientStep}>
-            <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_320px] xl:grid-cols-[minmax(0,1fr)_340px] gap-6 lg:gap-8 items-start">
+            <div
+              className={
+                clientStep === 4
+                  ? 'min-w-0'
+                  : 'grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_360px] gap-8 lg:gap-10 items-start'
+              }
+            >
               <div className="min-w-0">
                 {clientStep === 1 && (
                   <Step1SiteProfile inputs={inputs} onChange={setInputs} />
@@ -122,12 +136,14 @@ export const EstimatorApp: React.FC<EstimatorAppProps> = ({ onLogout }) => {
                 )}
               </div>
 
-              <ScenarioSidebar
-                step={clientStep}
-                inputs={inputs}
-                onPrimary={handleSidebarPrimary}
-                onBack={clientStep > 1 && clientStep < 4 ? handleSidebarBack : undefined}
-              />
+              {clientStep < 4 && (
+                <ScenarioSidebar
+                  step={clientStep}
+                  inputs={inputs}
+                  onPrimary={handleSidebarPrimary}
+                  onBack={clientStep > 1 ? handleSidebarBack : undefined}
+                />
+              )}
             </div>
           </StepMotion>
         ) : (
@@ -136,12 +152,13 @@ export const EstimatorApp: React.FC<EstimatorAppProps> = ({ onLogout }) => {
             maxStepReached={engMaxStep}
             onStepChange={goEngStep}
             resetToken={engResetToken}
+            starterToken={engStarterToken}
           />
         )}
       </main>
 
       <footer className="border-t border-line py-5 px-4 no-print">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-soft">
+        <div className="max-w-[88rem] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-soft">
           <span className="font-display font-semibold text-ink">
             <span className="text-ink">Strata</span>
             <span className="text-sea">Sizer</span>{' '}
@@ -152,7 +169,7 @@ export const EstimatorApp: React.FC<EstimatorAppProps> = ({ onLogout }) => {
           <span>
             {workspace === 'client'
               ? `${USE_CASE_PRESETS[inputs.useCase].name} · Business Case · 60-month timeline`
-              : 'Engineering Sizer · Site capacity, allocation & quotation'}
+              : 'Engineering Sizer · Site capacity, allocation, quote & summary'}
           </span>
         </div>
       </footer>

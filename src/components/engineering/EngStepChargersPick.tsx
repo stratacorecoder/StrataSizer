@@ -179,9 +179,9 @@ export const EngStepChargersPick: React.FC<Props> = ({ project, onChange }) => {
   ];
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-7 vs-step-body">
       <header className="space-y-3">
-        <p className="vs-section-kicker text-ink-soft">Step 3 of 5 — Chargers</p>
+        <p className="vs-section-kicker text-ink-soft">Step 3 of 6 — Chargers</p>
         <h2 className="vs-step-title">Choose your chargers</h2>
         <p className="vs-step-sub !mt-0">
           Pick models that fit the leftover power from the previous steps. The live summary shows
@@ -224,7 +224,7 @@ export const EngStepChargersPick: React.FC<Props> = ({ project, onChange }) => {
           const p = resolve(raw.id);
           const qty = qtyFor(p.id);
           return (
-            <section key={p.id} className="vs-panel !p-5 space-y-5">
+            <section key={p.id} className="vs-step-section space-y-5">
               <div className="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-line">
                 <div className="min-w-0 space-y-1">
                   <h3 className="vs-section-title">
@@ -260,7 +260,7 @@ export const EngStepChargersPick: React.FC<Props> = ({ project, onChange }) => {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-x-4 gap-y-5 items-start">
+              <div className="vs-form-grid">
                 {fieldsFor(p, qty).map((f) => (
                   <label key={f.key} className="vs-field-stack">
                     <FieldLabel label={f.label} hint={f.hint} />

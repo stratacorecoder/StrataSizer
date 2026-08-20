@@ -41,8 +41,8 @@ export const Step3Financials: React.FC<Step3Props> = ({ inputs, onChange }) => {
   };
 
   return (
-    <div className="space-y-6">
-      <header className="vs-anim-item space-y-2">
+    <div className="vs-step-body">
+      <header className="vs-anim-item space-y-3">
         <p className="vs-section-kicker text-ink-soft">Step 3 of 4 — Adjustments</p>
         <h2 className="vs-step-title">Fine-tune how realistic the forecast is</h2>
         <p className="vs-step-sub">
@@ -59,9 +59,9 @@ export const Step3Financials: React.FC<Step3Props> = ({ inputs, onChange }) => {
         </p>
       </PlainExplain>
 
-      <section className="vs-panel vs-anim-item space-y-4 !p-4">
+      <section className="vs-step-section vs-anim-item space-y-5">
         <h3 className="vs-section-title">How busy &amp; reliable is the site?</h3>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-start">
+        <div className="vs-form-grid-3">
           <NumField
             label="Uptime (0–1)"
             value={site.availability}
@@ -86,13 +86,15 @@ export const Step3Financials: React.FC<Step3Props> = ({ inputs, onChange }) => {
         </div>
       </section>
 
-      <section className="vs-panel vs-anim-item space-y-4 !p-4">
-        <h3 className="vs-section-title">Investment recovery (shared sites)</h3>
-        <HelpTip>
-          On shared sites, you may take a larger share of profit until your investment is recovered,
-          then a smaller ongoing share.
-        </HelpTip>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+      <section className="vs-step-section vs-anim-item space-y-5">
+        <div className="space-y-2">
+          <h3 className="vs-section-title">Investment recovery (shared sites)</h3>
+          <HelpTip>
+            On shared sites, you may take a larger share of profit until your investment is recovered,
+            then a smaller ongoing share.
+          </HelpTip>
+        </div>
+        <div className="vs-form-grid-2">
           <NumField
             label="Recovery goal (× investment)"
             value={site.recoveryMultiple}
