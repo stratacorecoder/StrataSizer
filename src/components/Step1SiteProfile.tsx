@@ -200,14 +200,14 @@ export const Step1SiteProfile: React.FC<Step1Props> = ({ inputs, onChange }) => 
               <FieldLabel label="Profit per kWh" hint="Drivers − power − fees" />
               <div className="vs-contrib">
                 <Check className="w-3.5 h-3.5 text-success shrink-0" aria-hidden />
-                <p className="min-w-0 font-mono text-[13px] font-bold text-success tabular-nums leading-none truncate">
+                <p className="min-w-0 font-mono text-sm font-bold text-success tabular-nums leading-none truncate">
                   {contrib.toFixed(2)}{' '}
-                  <span className="text-[11px] font-semibold text-ink-soft">₱/kWh</span>
+                  <span className="text-[13px] font-semibold text-ink-soft">₱/kWh</span>
                 </p>
               </div>
             </div>
           </div>
-          <p className="text-[11px] text-ink-soft font-mono tabular-nums leading-snug">
+          <p className="text-[13px] text-ink-soft font-mono tabular-nums leading-snug">
             {site.sellingTariffPerKwh.toFixed(2)} − {site.electricityCostPerKwh.toFixed(2)} −{' '}
             {site.variableOpexPerKwh.toFixed(2)} = {contrib.toFixed(2)} ₱/kWh
           </p>

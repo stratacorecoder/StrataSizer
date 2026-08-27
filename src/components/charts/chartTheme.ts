@@ -26,12 +26,17 @@ export const CHART_TOOLTIP_STYLE: CSSProperties = {
   background: CHART_COLORS.panelBg,
   border: `1px solid ${CHART_COLORS.panelBorder}`,
   borderRadius: 6,
-  fontSize: 12,
+  fontSize: 13,
 };
 
 export const CHART_AXIS = {
   stroke: CHART_COLORS.inkSoft,
-  tick: { fontSize: 11, fill: 'var(--chart-muted, #a8a29e)' },
+  tick: { fontSize: 13, fill: 'var(--chart-muted, #a8a29e)' },
+};
+
+export const CHART_LEGEND_STYLE: CSSProperties = {
+  fontSize: 13,
+  paddingTop: 8,
 };
 
 export function formatPhpKTick(val: number): string {

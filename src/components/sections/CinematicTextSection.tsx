@@ -115,12 +115,12 @@ export const CinematicTextSection: React.FC = () => {
       />
 
       <div
-        className="relative z-20 max-w-5xl px-6 sm:px-12 flex items-center justify-center"
+        className="relative z-20 w-full max-w-6xl px-6 sm:px-10 md:px-14 flex items-center justify-center"
         style={{ perspective: '900px' }}
       >
         <p
           ref={textRef}
-          className="font-sans font-normal text-[22px] sm:text-[30px] md:text-[36px] lg:text-[42px] text-white leading-[1.35] tracking-[-0.02em] select-none text-center will-change-transform"
+          className="lp-manifesto font-sans select-none text-center will-change-transform"
           style={{ transformStyle: 'preserve-3d' }}
         >
           Model charger economics and electrical fit before you build. StrataSizer runs site

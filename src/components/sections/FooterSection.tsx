@@ -69,19 +69,19 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
             <div className="min-w-0">
               <p
                 className={`font-medium tracking-tight leading-none ${
-                  compact ? 'text-[13px] mb-1' : 'text-[14px] mb-1.5'
+                  compact ? 'text-[0.9375rem] mb-1' : 'text-[1rem] mb-1.5'
                 }`}
               >
                 <span className="text-white/70">Strata</span>
                 <span className="text-sea">Sizer</span>
               </p>
-              <p className="text-white/35 text-[11px] sm:text-[12px] leading-snug truncate sm:whitespace-normal">
+              <p className="text-white/45 text-[0.8125rem] sm:text-[0.875rem] leading-snug truncate sm:whitespace-normal">
                 Part of the Stratacore EV Platform
               </p>
             </div>
           </div>
 
-          <p className="text-white/25 text-[11px] sm:text-[12px] sm:text-right shrink-0">
+          <p className="text-white/35 text-[0.8125rem] sm:text-[0.875rem] sm:text-right shrink-0">
             © 2026 Stratacore EV Platform · StrataSizer
           </p>
         </div>

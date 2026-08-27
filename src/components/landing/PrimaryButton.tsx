@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes } from 'react';
 import { cn } from '@/lib/utils';
 import { AnimatedText } from './AnimatedText';
 
-type ButtonSize = 'sm';
+type ButtonSize = 'sm' | 'md';
 
 interface PrimaryButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   size?: ButtonSize;
@@ -12,6 +12,7 @@ interface PrimaryButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const sizeClass: Record<ButtonSize, string> = {
   sm: 'h-8 px-4 text-sm',
+  md: 'h-10 px-5 text-[0.9375rem]',
 };
 
 export function PrimaryButton({

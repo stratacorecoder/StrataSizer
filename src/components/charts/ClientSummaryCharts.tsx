@@ -16,18 +16,12 @@ import {
   Tooltip,
   Legend,
 } from 'recharts';
-import {
-  TrendingUp,
-  BarChart2,
-  PieChart as PieChartIcon,
-  DollarSign,
-  BatteryCharging,
-} from 'lucide-react';
 import { ChartPanel, ChartEmpty } from './ChartPanel';
 import {
   CHART_AXIS,
   CHART_COLORS,
   CHART_TOOLTIP_STYLE,
+  CHART_LEGEND_STYLE,
   formatPhpKTick,
   formatPhpTooltip,
   formatKwhTooltip,
@@ -74,7 +68,6 @@ export const CashFlowChart: React.FC<CashFlowChartProps> = ({
     <ChartPanel
       title="60-Month Operator Cumulative Cash Flow"
       subtitle="Operator share of site operating profit vs recovery target."
-      icon={TrendingUp}
       height={height}
       headerRight={
         <>
@@ -100,7 +93,7 @@ export const CashFlowChart: React.FC<CashFlowChartProps> = ({
           <XAxis dataKey="name" {...CHART_AXIS} interval={5} />
           <YAxis {...CHART_AXIS} tickFormatter={formatPhpKTick} />
           <Tooltip formatter={formatPhpTooltip} contentStyle={CHART_TOOLTIP_STYLE} />
-          <Legend />
+          <Legend wrapperStyle={CHART_LEGEND_STYLE} />
           <Area
             type="monotone"
             dataKey="cumulativeOperatorCf"
@@ -139,7 +132,6 @@ export const AnnualProfitChart: React.FC<AnnualProfitChartProps> = ({
     <ChartPanel
       title="Annual Profit Rollup"
       subtitle="Site operating profit vs operator cash flow by year."
-      icon={BarChart2}
       height={height}
     >
       <ResponsiveContainer width="100%" height="100%">
@@ -148,7 +140,7 @@ export const AnnualProfitChart: React.FC<AnnualProfitChartProps> = ({
           <XAxis dataKey="name" {...CHART_AXIS} />
           <YAxis {...CHART_AXIS} tickFormatter={formatPhpKTick} />
           <Tooltip formatter={formatPhpTooltip} contentStyle={CHART_TOOLTIP_STYLE} />
-          <Legend />
+          <Legend wrapperStyle={CHART_LEGEND_STYLE} />
           <Bar dataKey="Site Operating Profit" fill={CHART_COLORS.teal} radius={[2, 2, 0, 0]} />
           <Bar dataKey="Operator Cash Flow" fill={CHART_COLORS.sea} radius={[2, 2, 0, 0]} />
         </BarChart>
@@ -175,7 +167,6 @@ export const MonthlyPnlChart: React.FC<MonthlyPnlChartProps> = ({ results }) => 
     <ChartPanel
       title="Monthly P&L"
       subtitle="Revenue, total cost, and operating profit per month."
-      icon={DollarSign}
       height={240}
     >
       <ResponsiveContainer width="100%" height="100%">
@@ -184,7 +175,7 @@ export const MonthlyPnlChart: React.FC<MonthlyPnlChartProps> = ({ results }) => 
           <XAxis dataKey="name" {...CHART_AXIS} />
           <YAxis {...CHART_AXIS} tickFormatter={formatPhpKTick} />
           <Tooltip formatter={formatPhpTooltip} contentStyle={CHART_TOOLTIP_STYLE} />
-          <Legend />
+          <Legend wrapperStyle={CHART_LEGEND_STYLE} />
           <Bar dataKey="Revenue" fill={CHART_COLORS.sea} radius={[2, 2, 0, 0]} />
           <Bar dataKey="Cost" fill={CHART_COLORS.danger} radius={[2, 2, 0, 0]} />
           <Bar dataKey="Profit" fill={CHART_COLORS.teal} radius={[2, 2, 0, 0]} />
@@ -202,7 +193,7 @@ export const ChargerGroupsChart: React.FC<ChargerGroupsChartProps> = ({ results 
   const activeGroups = results.groups.filter((g) => g.monthlyKwh > 0 || g.groupCapex > 0);
   if (activeGroups.length === 0) {
     return (
-      <ChartPanel title="Charger Groups" subtitle="kWh, revenue, and contribution per group." icon={BatteryCharging} height={240}>
+      <ChartPanel title="Charger Groups" subtitle="kWh, revenue, and contribution per group." height={240}>
         <ChartEmpty message="Add chargers with quantity greater than 0 to see group breakdown." />
       </ChartPanel>
     );
@@ -220,7 +211,6 @@ export const ChargerGroupsChart: React.FC<ChargerGroupsChartProps> = ({ results 
     <ChartPanel
       title="Charger Groups"
       subtitle="kWh, revenue, and gross contribution per group."
-      icon={BatteryCharging}
       height={260}
     >
       <ResponsiveContainer width="100%" height="100%">
@@ -238,7 +228,7 @@ export const ChargerGroupsChart: React.FC<ChargerGroupsChartProps> = ({ results 
             }
             contentStyle={CHART_TOOLTIP_STYLE}
           />
-          <Legend />
+          <Legend wrapperStyle={CHART_LEGEND_STYLE} />
           <Bar yAxisId="right" dataKey="Monthly kWh" fill={CHART_COLORS.warnBright} radius={[2, 2, 0, 0]} />
           <Bar yAxisId="left" dataKey="Revenue" fill={CHART_COLORS.sea} radius={[2, 2, 0, 0]} />
           <Bar yAxisId="left" dataKey="Contribution" fill={CHART_COLORS.teal} radius={[2, 2, 0, 0]} />
@@ -261,14 +251,14 @@ export const CapexSplitChart: React.FC<CapexSplitChartProps> = ({ results, siteS
 
   if (data.length === 0) {
     return (
-      <ChartPanel title="CAPEX Split" subtitle="Chargers vs site setup investment." icon={PieChartIcon} height={220}>
+      <ChartPanel title="CAPEX Split" subtitle="Chargers vs site setup investment." height={220}>
         <ChartEmpty message="No CAPEX entered yet." />
       </ChartPanel>
     );
   }
 
   return (
-    <ChartPanel title="CAPEX Split" subtitle="Chargers vs site setup investment." icon={PieChartIcon} height={220}>
+    <ChartPanel title="CAPEX Split" subtitle="Chargers vs site setup investment." height={220}>
       <ResponsiveContainer width="100%" height="100%">
         <PieChart>
           <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={48} outerRadius={72} paddingAngle={2}>
@@ -277,7 +267,7 @@ export const CapexSplitChart: React.FC<CapexSplitChartProps> = ({ results, siteS
             ))}
           </Pie>
           <Tooltip formatter={formatPhpTooltip} contentStyle={CHART_TOOLTIP_STYLE} />
-          <Legend />
+          <Legend wrapperStyle={CHART_LEGEND_STYLE} />
         </PieChart>
       </ResponsiveContainer>
     </ChartPanel>
@@ -302,7 +292,6 @@ export const TariffEconomicsChart: React.FC<TariffEconomicsChartProps> = ({ inpu
     <ChartPanel
       title="₱/kWh Economics"
       subtitle="Tariff minus electricity and variable OPEX equals contribution per kWh."
-      icon={DollarSign}
       height={240}
     >
       <ResponsiveContainer width="100%" height="100%">
@@ -338,14 +327,14 @@ export const AcDcMixChart: React.FC<AcDcMixChartProps> = ({ results }) => {
 
   if (data.length === 0) {
     return (
-      <ChartPanel title="AC / DC Mix" subtitle="Charger count by type." icon={BatteryCharging} height={200}>
+      <ChartPanel title="AC / DC Mix" subtitle="Charger count by type." height={200}>
         <ChartEmpty message="No chargers configured." />
       </ChartPanel>
     );
   }
 
   return (
-    <ChartPanel title="AC / DC Mix" subtitle="Charger count by type." icon={BatteryCharging} height={200}>
+    <ChartPanel title="AC / DC Mix" subtitle="Charger count by type." height={200}>
       <ResponsiveContainer width="100%" height="100%">
         <PieChart>
           <Pie data={data} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={40} outerRadius={64} paddingAngle={3}>
@@ -354,7 +343,7 @@ export const AcDcMixChart: React.FC<AcDcMixChartProps> = ({ results }) => {
             ))}
           </Pie>
           <Tooltip formatter={(v) => `${v} charger${Number(v) === 1 ? '' : 's'}`} contentStyle={CHART_TOOLTIP_STYLE} />
-          <Legend />
+          <Legend wrapperStyle={CHART_LEGEND_STYLE} />
         </PieChart>
       </ResponsiveContainer>
     </ChartPanel>

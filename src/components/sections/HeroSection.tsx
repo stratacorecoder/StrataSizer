@@ -55,13 +55,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onEntranceComplete }) 
         initial={{ opacity: 0 }}
         animate={{ opacity: entranceComplete ? 1 : 0 }}
         transition={{ duration: 1.0 }}
-        className="relative z-20 w-full h-full flex flex-col justify-between px-4 sm:px-6 md:px-8 pt-20 sm:pt-24 pb-8 sm:pb-12"
+        className="relative z-20 w-full h-full flex flex-col justify-between px-5 sm:px-8 md:px-10 pt-24 sm:pt-28 pb-10 sm:pb-14"
       >
         <div className="flex-1" />
 
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between w-full">
-          <div className="flex flex-col gap-4">
-            <h1 className="text-white font-light leading-[0.95] tracking-[-0.03em] text-[clamp(40px,10vw,100px)]">
+        <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between md:gap-8 w-full">
+          <div className="flex flex-col gap-5 max-w-xl">
+            <h1 className="lp-display">
               <ScrambleIn text="Site" delay={200} triggered={entranceComplete} />
               <br />
               <ScrambleIn text="And Scale" delay={500} triggered={entranceComplete} />
@@ -75,7 +75,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onEntranceComplete }) 
                 delay: 0.2,
                 ease: [0.215, 0.61, 0.355, 1.0],
               }}
-              className="max-w-sm text-[13px] sm:text-[15px] text-white/60 leading-relaxed"
+              className="lp-body max-w-[34rem]"
             >
               Built for Philippine EV charging sites. StrataSizer models site economics and
               engineering fit — CAPEX, payback, power capacity, and quotation — in one Stratacore
@@ -83,7 +83,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onEntranceComplete }) 
             </motion.p>
           </div>
 
-          <h1 className="text-white font-light leading-[0.95] tracking-[-0.03em] text-[clamp(40px,10vw,100px)] text-left md:text-right">
+          <h1 className="lp-display text-left md:text-right shrink-0">
             <ScrambleIn text="One" delay={700} triggered={entranceComplete} />
             <br />
             <ScrambleIn text="Model" delay={1000} triggered={entranceComplete} />

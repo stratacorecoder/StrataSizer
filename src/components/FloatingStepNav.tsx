@@ -160,7 +160,7 @@ to resisce      <div ref={trackRef} className="vs-float-track relative flex item
                 >
                   <Icon className="w-3.5 h-3.5" aria-hidden />
                 </span>
-                <span className="vs-float-step-label text-xs sm:text-sm font-semibold whitespace-nowrap">
+                <span className="vs-float-step-label text-sm sm:text-[0.9375rem] font-semibold whitespace-nowrap">
                   {step.name}
                 </span>
               </button>

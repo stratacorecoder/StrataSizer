@@ -60,30 +60,28 @@ export const ArchitectureSection: React.FC = () => {
       ref={sectionRef}
       className="relative w-full min-h-screen bg-black flex items-center justify-center select-none"
     >
-      <div className="w-full max-w-3xl px-6 py-32 text-center flex flex-col items-center">
-        <div className="flex flex-col items-center">
-          <div className="arch-kicker text-white/40 text-[13px] sm:text-[14px] tracking-[0.2em] uppercase mb-8">
-            Workflow
-          </div>
-          <h2 className="arch-title text-white font-light text-[clamp(28px,6vw,56px)] leading-[1.15] tracking-[-0.02em] mb-10 will-change-transform">
+      <div className="w-full max-w-3xl px-6 sm:px-8 py-28 sm:py-32 text-center flex flex-col items-center">
+        <div className="flex flex-col items-center w-full">
+          <div className="arch-kicker lp-kicker mb-7 sm:mb-8">Workflow</div>
+          <h2 className="arch-title lp-title mb-8 sm:mb-10 will-change-transform">
             Three layers. Zero friction.
           </h2>
-          <p className="arch-copy text-white/45 text-[15px] sm:text-[17px] leading-relaxed max-w-xl mx-auto will-change-transform">
+          <p className="arch-copy lp-body max-w-xl mx-auto will-change-transform">
             Profile the site and use case. Size chargers against power and loads. Decide with ROI,
             payback, and BOQ outputs your stakeholders can act on.
           </p>
         </div>
 
-        <div className="mt-20 flex flex-col items-center gap-4 w-full">
+        <div className="mt-16 sm:mt-20 flex flex-col items-center gap-4 w-full">
           {LAYERS.map((item) => (
             <div
               key={item.layer}
-              className="arch-layer max-w-md w-full h-[72px] border border-white/10 rounded-lg flex items-center justify-between px-6 bg-white/[0.02] will-change-transform"
+              className="arch-layer max-w-md w-full min-h-[4.75rem] border border-white/10 rounded-lg flex items-center justify-between gap-4 px-6 sm:px-7 bg-white/[0.02] will-change-transform"
             >
-              <span className="text-white/30 text-[12px] tracking-[0.15em] uppercase">
-                {item.layer}
+              <span className="lp-label text-white/45 shrink-0">{item.layer}</span>
+              <span className="text-white text-[1.125rem] sm:text-[1.25rem] font-light text-right">
+                {item.name}
               </span>
-              <span className="text-white text-[16px] sm:text-[18px] font-light">{item.name}</span>
             </div>
           ))}
         </div>

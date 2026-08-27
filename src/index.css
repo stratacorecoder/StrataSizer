@@ -118,11 +118,11 @@
   }
 
   .vs-label {
-    @apply block text-[11px] font-semibold uppercase tracking-[0.12em] text-ink-soft mb-2;
+    @apply block text-[13px] font-semibold uppercase tracking-[0.1em] text-ink-soft mb-2;
   }
 
   .vs-hint {
-    @apply text-[11px] text-ink-soft/75 mt-2 leading-relaxed;
+    @apply text-[13px] text-ink-soft/80 mt-2 leading-relaxed;
   }
 
   .vs-input {
@@ -205,7 +205,7 @@
   }
 
   .vs-btn-soft {
-    @apply inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-md text-xs font-bold transition-[transform,background-color,border-color,filter];
+    @apply inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-md text-[13px] font-bold transition-[transform,background-color,border-color,filter];
     background: rgba(240, 124, 35, 0.12);
     color: #ffd7b0;
     border: 1px solid rgba(240, 124, 35, 0.28);
@@ -322,7 +322,7 @@
   }
 
   .vs-kpi-stat-label {
-    @apply text-[11px] text-ink-soft font-medium leading-snug min-h-[2rem] flex items-end;
+    @apply text-[13px] text-ink-soft font-medium leading-snug min-h-[2.25rem] flex items-end;
   }
 
   .vs-kpi-stat-value {
@@ -340,7 +340,7 @@
   }
 
   .vs-kpi-stat-foot {
-    @apply text-[11px] text-ink-soft font-mono border-t border-line pt-1.5 mt-auto min-h-[2.35rem] leading-snug;
+    @apply text-[13px] text-ink-soft font-mono border-t border-line pt-1.5 mt-auto min-h-[2.5rem] leading-snug;
     transition:
       opacity 0.14s ease,
       transform 0.14s ease;
@@ -377,7 +377,7 @@
   }
 
   .vs-kpi-stat-action {
-    @apply mt-2 flex items-center gap-0.5 text-[10px] font-semibold uppercase tracking-[0.06em] text-ink-soft;
+    @apply mt-2 flex items-center gap-0.5 text-[12px] font-semibold uppercase tracking-[0.06em] text-ink-soft;
     transition: color 0.2s ease;
   }
 
@@ -405,7 +405,7 @@
   }
 
   .vs-subsection-title {
-    @apply text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-soft;
+    @apply text-[13px] font-semibold uppercase tracking-[0.08em] text-ink-soft;
   }
 
   .vs-form-grid {
@@ -455,7 +455,7 @@
   }
 
   .eng-preset-chip {
-    @apply inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold transition-[transform,background-color,border-color,filter];
+    @apply inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-[13px] font-semibold transition-[transform,background-color,border-color,filter];
   }
 
   .eng-preset-chip-available {
@@ -490,15 +490,15 @@
   }
 
   .vs-step-sub {
-    @apply text-sm text-ink-soft mt-1.5 max-w-2xl leading-relaxed;
+    @apply text-base text-ink-soft mt-1.5 max-w-2xl leading-relaxed;
   }
 
   .vs-section-title {
-    @apply font-display text-base sm:text-lg font-bold text-ink tracking-tight;
+    @apply font-display text-lg sm:text-xl font-bold text-ink tracking-tight;
   }
 
   .vs-section-kicker {
-    @apply text-[10px] font-bold uppercase tracking-[0.16em] text-ink-soft mb-1;
+    @apply text-[12px] font-bold uppercase tracking-[0.14em] text-ink-soft mb-1;
   }
 
   .vs-meter {
@@ -542,7 +542,7 @@
   }
 
   .vs-chip {
-    @apply inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11px] font-semibold;
+    @apply inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[13px] font-semibold;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.08);
     color: var(--color-ink-soft);
@@ -563,7 +563,7 @@
   }
 
   .vs-kpi-label {
-    @apply text-[11px] text-ink-soft mt-1 leading-snug;
+    @apply text-[13px] text-ink-soft mt-1 leading-snug;
   }
 
   .vs-sidebar {
@@ -584,7 +584,7 @@
   }
 
   .vs-segment-btn {
-    @apply flex-1 min-w-0 px-3 py-2.5 text-xs sm:text-[13px] font-semibold text-ink-soft transition-colors text-center leading-snug;
+    @apply flex-1 min-w-0 px-3 py-2.5 text-[13px] sm:text-sm font-semibold text-ink-soft transition-colors text-center leading-snug;
   }
 
   .vs-segment-btn:hover {
@@ -748,11 +748,96 @@
     font-family: var(--font-landing);
     background: #000;
     color: #fff;
+    /* Unified landing type + rhythm scale */
+    --lp-kicker: clamp(0.9375rem, 0.88rem + 0.28vw, 1.0625rem);
+    --lp-label: clamp(0.875rem, 0.82rem + 0.25vw, 1rem);
+    --lp-body: clamp(1.0625rem, 0.98rem + 0.4vw, 1.25rem);
+    --lp-sub: clamp(1rem, 0.94rem + 0.3vw, 1.125rem);
+    --lp-nav: clamp(0.875rem, 0.84rem + 0.18vw, 0.9375rem);
+    --lp-cta: clamp(0.8125rem, 0.78rem + 0.18vw, 0.875rem);
+    --lp-display: clamp(2.5rem, 1.6rem + 4.2vw, 5.75rem);
+    --lp-title: clamp(2rem, 1.45rem + 2.4vw, 3.5rem);
+    --lp-manifesto: clamp(1.5rem, 1.05rem + 2.1vw, 2.85rem);
+    --lp-metric: clamp(3.25rem, 2.4rem + 5vw, 6.25rem);
+    --lp-space-xs: 0.75rem;
+    --lp-space-sm: 1.25rem;
+    --lp-space-md: 2rem;
+    --lp-space-lg: 3.5rem;
+    --lp-space-xl: 5rem;
   }
 
   .landing-shell ::selection {
     background: var(--color-sea);
     color: #0a0a0a;
+  }
+
+  .lp-kicker {
+    font-size: var(--lp-kicker);
+    line-height: 1.35;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .lp-label {
+    font-size: var(--lp-label);
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .lp-body {
+    font-size: var(--lp-body);
+    line-height: 1.65;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .lp-sub {
+    font-size: var(--lp-sub);
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .lp-display {
+    font-size: var(--lp-display);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+
+  .lp-title {
+    font-size: var(--lp-title);
+    font-weight: 300;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: #fff;
+  }
+
+  .lp-manifesto {
+    font-size: var(--lp-manifesto);
+    font-weight: 400;
+    line-height: 1.38;
+    letter-spacing: -0.02em;
+    color: #fff;
+    text-wrap: balance;
+  }
+
+  .lp-metric {
+    font-size: var(--lp-metric);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: #fff;
+  }
+
+  .lp-metric-label {
+    font-size: var(--lp-body);
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.62);
+    text-wrap: balance;
   }
 
 }

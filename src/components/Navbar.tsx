@@ -106,10 +106,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="leading-none tracking-[-0.03em]"
             style={{ fontFamily: 'Outfit, "Space Mono", sans-serif' }}
           >
-            <span className="text-[1.05rem] sm:text-[1.2rem] font-semibold text-white/95">
+            <span className="text-[1.125rem] sm:text-[1.25rem] font-semibold text-white/95">
               Strata
             </span>
-            <span className="text-[1.05rem] sm:text-[1.2rem] font-semibold text-sea">
+            <span className="text-[1.125rem] sm:text-[1.25rem] font-semibold text-sea">
               Sizer
             </span>
           </span>
@@ -128,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => handleLink(link)}
                 onMouseEnter={() => setHoveredLink(link.id)}
                 onMouseLeave={() => setHoveredLink(null)}
-                className={`relative px-4 py-2 text-[13px] tracking-[0.08em] uppercase transition-colors cursor-pointer ${
+                className={`relative px-4 py-2 text-[length:var(--lp-nav)] tracking-[0.08em] uppercase transition-colors cursor-pointer ${
                   link.kind === 'page' && activePage === 'pricing'
                     ? 'text-white'
                     : 'text-white/55 hover:text-white'
@@ -180,7 +180,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             onMouseLeave={() => setCtaHovered(false)}
             whileHover={{ scale: 1.02, y: -1 }}
             whileTap={{ scale: 0.98 }}
-            className="group relative h-10 sm:h-11 px-5 sm:px-7 overflow-hidden rounded-full cursor-pointer select-none"
+            className="group relative h-11 sm:h-12 px-5 sm:px-7 overflow-hidden rounded-full cursor-pointer select-none"
             style={{ fontFamily: 'Outfit, "Space Mono", sans-serif' }}
           >
             {/* Subtle orange outer glow */}
@@ -244,7 +244,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               aria-hidden
             />
 
-            <span className="relative z-10 flex items-center gap-2 text-[12px] sm:text-[13px] font-semibold tracking-[0.03em] text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.45)]">
+            <span className="relative z-10 flex items-center gap-2 text-[length:var(--lp-cta)] sm:text-[0.875rem] font-semibold tracking-[0.03em] text-white drop-shadow-[0_1px_1px_rgba(0,0,0,0.45)]">
               <ScrambleText text="Open Estimator" isHovered={ctaHovered} />
               <span
                 className={`text-[#ffc08a] transition-transform duration-300 ${
@@ -267,7 +267,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 key={link.id}
                 type="button"
                 onClick={() => handleLink(link)}
-                className={`px-5 py-3.5 text-left text-[14px] tracking-[0.06em] uppercase transition-colors ${
+                className={`px-5 py-3.5 text-left text-[length:var(--lp-nav)] tracking-[0.06em] uppercase transition-colors ${
                   link.kind === 'page' && activePage === 'pricing'
                     ? 'text-white bg-white/[0.04]'
                     : 'text-white/70 hover:text-white hover:bg-white/[0.04]'

@@ -40,7 +40,7 @@ function CapacityBar({ results }: { results: EngineeringResults }) {
         <div className="bg-sea h-full" style={{ width: pct(ev) }} title="EV demand" />
         <div className="bg-success/40 h-full" style={{ width: pct(remaining) }} title="Remaining" />
       </div>
-      <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[11px] text-ink-soft leading-snug">
+      <div className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[13px] text-ink-soft leading-snug">
         <span>Building {existing.toFixed(0)} kVA</span>
         <span>Reserved {reserved.toFixed(0)} kVA</span>
         <span>EV {ev.toFixed(0)} kVA</span>
@@ -108,7 +108,7 @@ export const EngSidebar: React.FC<EngSidebarProps> = ({
     <aside className="vs-sidebar lg:sticky lg:top-28 h-fit no-print vs-kpi-sidebar">
       <div className="space-y-1">
         <h3 className="text-[13px] font-semibold text-ink leading-snug">Live summary</h3>
-        <p className="text-[11px] text-ink-soft leading-snug">Updates as you fill things in</p>
+        <p className="text-[13px] text-ink-soft leading-snug">Updates as you fill things in</p>
       </div>
 
       <div className="rounded-lg border border-line bg-mist/20 p-4">

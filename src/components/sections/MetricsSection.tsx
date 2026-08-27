@@ -103,18 +103,18 @@ export const MetricsSection: React.FC = () => {
         }}
       />
 
-      <div className="relative z-20 w-full max-w-6xl mx-auto pt-32 pb-32 px-6 flex flex-col items-center">
-        <div className="metrics-kicker text-white/40 text-[13px] sm:text-[14px] tracking-[0.2em] uppercase mb-20 text-center">
+      <div className="relative z-20 w-full max-w-6xl mx-auto px-6 sm:px-8 py-28 sm:py-32 flex flex-col items-center">
+        <div className="metrics-kicker lp-kicker mb-16 sm:mb-20 text-center">
           Model Metrics
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-8 w-full text-center">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-14 md:gap-10 w-full items-start text-center">
           {METRICS_DATA.map((metric) => (
-            <div key={metric.label} className="metrics-item flex flex-col items-center">
-              <div className="metrics-value text-white text-[clamp(48px,10vw,96px)] font-light tracking-[-0.04em] leading-none will-change-transform">
+            <div key={metric.label} className="metrics-item flex flex-col items-center px-2">
+              <div className="metrics-value lp-metric will-change-transform">
                 {metric.value}
               </div>
-              <div className="text-white/40 text-[13px] sm:text-[15px] mt-4 tracking-wide">
+              <div className="lp-metric-label mt-5 max-w-[14rem]">
                 {metric.label}
               </div>
             </div>

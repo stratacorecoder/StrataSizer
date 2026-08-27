@@ -14,12 +14,12 @@ import {
   Tooltip,
   Legend,
 } from 'recharts';
-import { Activity, PieChart as PieChartIcon, Zap, BarChart2 } from 'lucide-react';
 import { ChartPanel, ChartEmpty } from './ChartPanel';
 import {
   CHART_AXIS,
   CHART_COLORS,
   CHART_TOOLTIP_STYLE,
+  CHART_LEGEND_STYLE,
   formatPhpKTick,
   formatPhpTooltip,
 } from './chartTheme';
@@ -60,7 +60,6 @@ export const CapacityStackChart: React.FC<CapacityStackChartProps> = ({ results 
       <ChartPanel
         title="Day vs Night Capacity"
         subtitle="Existing load, reserved, EV demand, and free kVA."
-        icon={Activity}
         height={280}
       >
         <ChartEmpty message="Complete site supply and load inputs to see capacity breakdown." />
@@ -72,7 +71,6 @@ export const CapacityStackChart: React.FC<CapacityStackChartProps> = ({ results 
     <ChartPanel
       title="Day vs Night Capacity"
       subtitle="How service kVA is allocated across existing load, reserved, EV, and spare."
-      icon={Activity}
       height={280}
     >
       <ResponsiveContainer width="100%" height="100%">
@@ -84,7 +82,7 @@ export const CapacityStackChart: React.FC<CapacityStackChartProps> = ({ results 
             formatter={(value) => `${Number(value ?? 0).toFixed(1)} kVA`}
             contentStyle={CHART_TOOLTIP_STYLE}
           />
-          <Legend />
+          <Legend wrapperStyle={CHART_LEGEND_STYLE} />
           <Bar dataKey="Existing" stackId="a" fill={CHART_COLORS.existing} />
           <Bar dataKey="Reserved" stackId="a" fill={CHART_COLORS.reserved} />
           <Bar dataKey="EV" stackId="a" fill={CHART_COLORS.ev} />
@@ -124,25 +122,52 @@ export const QuoteMixChart: React.FC<QuoteMixChartProps> = ({ results, viewRole 
 
   if (results.incomplete || rows.length === 0) {
     return (
-      <ChartPanel title="Quote Mix" subtitle="Project cost composition by category." icon={PieChartIcon} height={260}>
+      <ChartPanel title="Quote Mix" subtitle="Project cost composition by category." height={320}>
         <ChartEmpty message="Complete required inputs to see quotation breakdown." />
       </ChartPanel>
     );
   }
 
   return (
-    <ChartPanel title="Quote Mix" subtitle="Project cost composition by category." icon={PieChartIcon} height={260}>
-      <ResponsiveContainer width="100%" height="100%">
-        <PieChart>
-          <Pie data={rows} dataKey="value" nameKey="name" cx="50%" cy="50%" innerRadius={52} outerRadius={80} paddingAngle={1}>
-            {rows.map((entry) => (
-              <Cell key={entry.name} fill={entry.color} />
-            ))}
-          </Pie>
-          <Tooltip formatter={formatPhpTooltip} contentStyle={CHART_TOOLTIP_STYLE} />
-          <Legend />
-        </PieChart>
-      </ResponsiveContainer>
+    <ChartPanel title="Quote Mix" subtitle="Project cost composition by category." height={320}>
+      <div className="flex h-full flex-col items-center justify-center gap-5">
+        <div className="w-full max-w-[220px] h-[180px] shrink-0">
+          <ResponsiveContainer width="100%" height="100%">
+            <PieChart>
+              <Pie
+                data={rows}
+                dataKey="value"
+                nameKey="name"
+                cx="50%"
+                cy="50%"
+                innerRadius={48}
+                outerRadius={78}
+                paddingAngle={1}
+              >
+                {rows.map((entry) => (
+                  <Cell key={entry.name} fill={entry.color} />
+                ))}
+              </Pie>
+              <Tooltip formatter={formatPhpTooltip} contentStyle={CHART_TOOLTIP_STYLE} />
+            </PieChart>
+          </ResponsiveContainer>
+        </div>
+
+        <ul className="w-full max-w-lg grid grid-cols-2 sm:grid-cols-3 gap-x-3 gap-y-2.5 justify-items-start">
+          {rows.map((entry) => (
+            <li key={entry.name} className="flex items-center gap-2 min-w-0 w-full">
+              <span
+                className="h-2.5 w-2.5 rounded-[3px] shrink-0"
+                style={{ backgroundColor: entry.color }}
+                aria-hidden
+              />
+              <span className="text-[13px] sm:text-sm text-ink-soft leading-snug truncate">
+                {entry.name}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
     </ChartPanel>
   );
 };
@@ -164,7 +189,6 @@ export const OptionComparisonChart: React.FC<OptionComparisonChartProps> = ({ re
       <ChartPanel
         title="Option Comparison"
         subtitle="Recommended vs Maximum vs Expansion."
-        icon={BarChart2}
         height={260}
       >
         <ChartEmpty message="Add chargers to compare sizing options." />
@@ -176,7 +200,6 @@ export const OptionComparisonChart: React.FC<OptionComparisonChartProps> = ({ re
     <ChartPanel
       title="Option Comparison"
       subtitle="Ports, connected kVA, and charger CAPEX across sizing options."
-      icon={BarChart2}
       height={260}
     >
       <ResponsiveContainer width="100%" height="100%">
@@ -191,7 +214,7 @@ export const OptionComparisonChart: React.FC<OptionComparisonChartProps> = ({ re
             }
             contentStyle={CHART_TOOLTIP_STYLE}
           />
-          <Legend />
+          <Legend wrapperStyle={CHART_LEGEND_STYLE} />
           <Bar yAxisId="left" dataKey="Ports" fill={CHART_COLORS.teal} radius={[2, 2, 0, 0]} />
           <Bar yAxisId="left" dataKey="Connected kVA" fill={CHART_COLORS.warnBright} radius={[2, 2, 0, 0]} />
           <Bar yAxisId="right" dataKey="Charger CAPEX" fill={CHART_COLORS.sea} radius={[2, 2, 0, 0]} />
@@ -209,7 +232,7 @@ export const PhaseBalanceChart: React.FC<PhaseBalanceChartProps> = ({ results })
   const phase = results.selected?.phaseAllocation;
   if (!phase) {
     return (
-      <ChartPanel title="Phase Balance" subtitle="L1 / L2 / L3 current draw from selected mix." icon={Zap} height={240}>
+      <ChartPanel title="Phase Balance" subtitle="L1 / L2 / L3 current draw from selected mix." height={240}>
         <ChartEmpty message="Phase allocation available after chargers are selected on a 3-phase supply." />
       </ChartPanel>
     );
@@ -225,7 +248,6 @@ export const PhaseBalanceChart: React.FC<PhaseBalanceChartProps> = ({ results })
     <ChartPanel
       title="Phase Balance"
       subtitle={`Highest phase: ${phase.highestPhase} · Imbalance ${phase.imbalancePct.toFixed(1)}%`}
-      icon={Zap}
       height={240}
     >
       <ResponsiveContainer width="100%" height="100%">
@@ -275,7 +297,6 @@ export const EngineeringSummaryCharts: React.FC<EngineeringSummaryChartsProps> =
         <ChartPanel
           title="Payback Timeline"
           subtitle="Cash flow charts require a valid charger mix and financial assumptions."
-          icon={BarChart2}
           height={120}
         >
           <ChartEmpty message="Add chargers and complete payback inputs on the Quote step to see cash flow charts." />

@@ -33,36 +33,36 @@ function WaterfallChart({
       aria-label={`Energy economics: tariff ${tariff.toFixed(2)}, electricity −${elec.toFixed(2)}, variable OPEX −${opex.toFixed(2)}, contribution ${contrib.toFixed(2)} P/kWh`}
     >
       <div className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
-        <span className="text-[10px] font-mono text-ink-soft">{tariff.toFixed(2)}</span>
+        <span className="text-[12px] font-mono text-ink-soft">{tariff.toFixed(2)}</span>
         <div
           className="w-full max-w-12 rounded-t-md bg-white/25"
           style={{ height: toH(tariff) }}
         />
-        <span className="text-[9px] text-ink-soft text-center leading-tight">Drivers<br />pay</span>
+        <span className="text-[11px] text-ink-soft text-center leading-tight">Drivers<br />pay</span>
       </div>
       <div className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
-        <span className="text-[10px] font-mono text-danger">−{elec.toFixed(2)}</span>
+        <span className="text-[12px] font-mono text-danger">−{elec.toFixed(2)}</span>
         <div
           className="w-full max-w-12 rounded-t-md bg-danger/80"
           style={{ height: toH(elec) }}
         />
-        <span className="text-[9px] text-ink-soft text-center leading-tight">Power<br />cost</span>
+        <span className="text-[11px] text-ink-soft text-center leading-tight">Power<br />cost</span>
       </div>
       <div className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
-        <span className="text-[10px] font-mono text-sea">−{opex.toFixed(2)}</span>
+        <span className="text-[12px] font-mono text-sea">−{opex.toFixed(2)}</span>
         <div
           className="w-full max-w-12 rounded-t-md bg-sea/80"
           style={{ height: toH(opex) }}
         />
-        <span className="text-[9px] text-ink-soft text-center leading-tight">Other<br />fees</span>
+        <span className="text-[11px] text-ink-soft text-center leading-tight">Other<br />fees</span>
       </div>
       <div className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
-        <span className="text-[10px] font-mono text-success">{contrib.toFixed(2)}</span>
+        <span className="text-[12px] font-mono text-success">{contrib.toFixed(2)}</span>
         <div
           className="w-full max-w-12 rounded-t-md bg-success/80"
           style={{ height: toH(contrib) }}
         />
-        <span className="text-[9px] text-ink-soft text-center leading-tight">You<br />keep</span>
+        <span className="text-[11px] text-ink-soft text-center leading-tight">You<br />keep</span>
       </div>
     </div>
   );
@@ -104,10 +104,10 @@ export const ScenarioSidebar: React.FC<ScenarioSidebarProps> = ({
   return (
     <aside className="vs-sidebar lg:sticky lg:top-28 h-fit no-print">
       <div className="space-y-1">
-        <h3 className="text-[13px] font-semibold text-ink leading-snug">
+        <h3 className="text-sm font-semibold text-ink leading-snug">
           {step === 4 ? 'Next steps' : 'At a glance'}
         </h3>
-        <p className="text-[11px] text-ink-soft leading-snug">
+        <p className="text-[13px] text-ink-soft leading-snug">
           {preset.name} ·{' '}
           {site.mode === 'Shared' ? 'Shared with host' : 'You keep all profit'}
         </p>
@@ -135,14 +135,14 @@ export const ScenarioSidebar: React.FC<ScenarioSidebarProps> = ({
           </div>
 
           <div className="rounded-lg border border-line bg-mist/30 p-4 space-y-3">
-            <h4 className="text-xs font-semibold text-ink">Where your margin goes</h4>
+            <h4 className="text-sm font-semibold text-ink">Where your margin goes</h4>
             <WaterfallChart
               tariff={site.sellingTariffPerKwh}
               elec={site.electricityCostPerKwh}
               opex={site.variableOpexPerKwh}
               contrib={contrib}
             />
-            <p className="text-[10px] text-ink-soft leading-snug">
+            <p className="text-[13px] text-ink-soft leading-snug">
               Price drivers pay, minus power cost and fees = money left per kWh.
             </p>
           </div>

@@ -124,7 +124,7 @@ export const WorkspaceSwitch: React.FC<Props> = ({ workspace, onWorkspaceChange 
             <span className="flex flex-col items-center gap-0.5 leading-tight">
               <span>{opt.title}</span>
               <span
-                className={`text-[11px] font-normal ${
+                className={`text-[13px] font-normal ${
                   active ? 'text-ink-soft' : 'text-ink-soft/80'
                 }`}
               >

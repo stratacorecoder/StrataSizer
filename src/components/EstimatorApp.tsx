@@ -158,7 +158,7 @@ export const EstimatorApp: React.FC<EstimatorAppProps> = ({ onLogout }) => {
       </main>
 
       <footer className="border-t border-line py-5 px-4 no-print">
-        <div className="max-w-[88rem] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-soft">
+        <div className="max-w-[88rem] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[13px] text-ink-soft">
           <span className="font-display font-semibold text-ink">
             <span className="text-ink">Strata</span>
             <span className="text-sea">Sizer</span>{' '}
