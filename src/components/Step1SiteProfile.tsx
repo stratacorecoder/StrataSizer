@@ -3,17 +3,7 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import type { ClientEstimatorInputs, OperatorMode, SiteUseCase } from '../types/clientEstimator';
 import { USE_CASE_PRESETS, cloneUseCasePreset } from '../constants/clientEstimatorPresets';
-import {
-  Building2,
-  Briefcase,
-  Hotel,
-  MapPinned,
-  Route,
-  Truck,
-  Landmark,
-  Home,
-  Check,
-} from 'lucide-react';
+import { Check } from 'lucide-react';
 import { FieldLabel, HelpTip, PlainExplain } from './ui/HelpTip';
 
 gsap.registerPlugin(useGSAP);
@@ -22,17 +12,6 @@ interface Step1Props {
   inputs: ClientEstimatorInputs;
   onChange: (updated: ClientEstimatorInputs) => void;
 }
-
-const USE_CASE_ICONS: Record<SiteUseCase, React.ComponentType<{ className?: string }>> = {
-  retail_mall: Building2,
-  workplace: Briefcase,
-  hotel_destination: Hotel,
-  urban_public: MapPinned,
-  highway_corridor: Route,
-  fleet_hub: Truck,
-  lgu_civic: Landmark,
-  multifamily: Home,
-};
 
 const FRIENDLY_USE_CASE: Record<SiteUseCase, string> = {
   retail_mall: 'Shoppers park and charge while they browse.',
@@ -121,7 +100,6 @@ export const Step1SiteProfile: React.FC<Step1Props> = ({ inputs, onChange }) => 
         <div className="vs-choice-grid">
           {(Object.keys(USE_CASE_PRESETS) as SiteUseCase[]).map((id) => {
             const preset = USE_CASE_PRESETS[id];
-            const Icon = USE_CASE_ICONS[id];
             const active = inputs.useCase === id;
             return (
               <button
@@ -130,19 +108,16 @@ export const Step1SiteProfile: React.FC<Step1Props> = ({ inputs, onChange }) => 
                 onClick={() => handleUseCaseSelect(id)}
                 className={`vs-choice ${active ? 'vs-choice-active' : ''}`}
               >
-                <div className="flex items-start gap-2.5">
-                  <Icon
-                    className={`w-4 h-4 mt-0.5 shrink-0 ${active ? 'text-sea' : 'text-ink-soft'}`}
-                  />
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-xs font-semibold text-ink">{preset.name}</span>
-                      {active && <Check className="w-3 h-3 text-sea shrink-0" />}
-                    </div>
-                    <p className="vs-choice-desc text-[10px] text-ink-soft leading-snug mt-1 line-clamp-2">
-                      {FRIENDLY_USE_CASE[id]}
-                    </p>
+                <div className="min-w-0 text-left">
+                  <div className="flex items-center gap-2">
+                    <span className="text-lg sm:text-xl font-semibold leading-snug">
+                      {preset.name}
+                    </span>
+                    {active && <Check className="w-5 h-5 shrink-0 opacity-90" />}
                   </div>
+                  <p className="vs-choice-desc text-sm text-ink-soft leading-relaxed mt-1.5 line-clamp-2">
+                    {FRIENDLY_USE_CASE[id]}
+                  </p>
                 </div>
               </button>
             );

@@ -122,7 +122,7 @@ export const FloatingStepNav: React.FC<Props> = ({
 
   return (
     <nav ref={rootRef} className="vs-float-steps no-print" aria-label={label}>
-      <div ref={trackRef} className="vs-float-track relative flex items-center justify-center gap-1">
+to resisce      <div ref={trackRef} className="vs-float-track relative flex items-center w-full gap-1 sm:gap-2">
         <div
           ref={pillRef}
           className="vs-float-pill pointer-events-none absolute top-0 left-0 z-0 rounded-full"
@@ -145,30 +145,30 @@ export const FloatingStepNav: React.FC<Props> = ({
                 onClick={() => isAccessible && setStep(step.id)}
                 disabled={!isAccessible}
                 aria-current={isCurrent ? 'step' : undefined}
-                className={`vs-float-step relative z-10 inline-flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1.5 ${
+                className={`vs-float-step relative z-10 inline-flex items-center gap-2 rounded-full h-10 px-3 sm:px-4 ${
                   isAccessible ? 'cursor-pointer' : 'opacity-40 cursor-not-allowed'
                 } ${isCurrent ? 'text-sea' : isCompleted ? 'text-ink' : 'text-ink-soft'}`}
               >
                 <span
-                  className={`vs-float-step-icon flex items-center justify-center w-5 h-5 rounded-full shrink-0 ${
+                  className={`vs-float-step-icon flex items-center justify-center w-6 h-6 rounded-full shrink-0 ${
                     isCurrent
                       ? 'bg-sea text-white'
                       : isCompleted
                         ? 'bg-sea/20 text-sea'
-                        : 'bg-white/10 text-ink-soft'
+                        : 'vs-float-step-icon-idle'
                   }`}
                 >
-                  <Icon className="w-3 h-3" aria-hidden />
+                  <Icon className="w-3.5 h-3.5" aria-hidden />
                 </span>
-                <span className="vs-float-step-label text-[11px] sm:text-xs font-semibold whitespace-nowrap">
+                <span className="vs-float-step-label text-xs sm:text-sm font-semibold whitespace-nowrap">
                   {step.name}
                 </span>
               </button>
 
               {index < steps.length - 1 && (
                 <span
-                  className={`vs-float-connector w-2.5 sm:w-3.5 h-px shrink-0 relative z-10 ${
-                    currentStep > step.id ? 'bg-sea/50' : 'bg-white/15'
+                  className={`vs-float-connector flex-1 min-w-3 max-w-10 h-px shrink relative z-10 ${
+                    currentStep > step.id ? 'bg-sea/50' : 'vs-float-connector-idle'
                   }`}
                   aria-hidden
                 />

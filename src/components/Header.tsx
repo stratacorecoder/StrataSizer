@@ -16,6 +16,7 @@ import {
   PieChart,
 } from 'lucide-react';
 import { FloatingStepNav } from './FloatingStepNav';
+import { ThemeToggle } from './ThemeToggle';
 import { WorkspaceSwitch } from './WorkspaceSwitch';
 import type { WorkspaceId } from '../types/engineeringSizer';
 import StrataSizerMark from './StrataSizerMark';
@@ -128,59 +129,50 @@ export const Header: React.FC<HeaderProps> = ({
   );
 
   return (
-    <header
-      ref={headerRef}
-      className="sticky top-0 z-40 no-print border-b border-white/10"
-      style={{
-        background:
-          'linear-gradient(180deg, rgba(18,18,18,0.82) 0%, rgba(12,12,12,0.68) 100%)',
-        backdropFilter: 'blur(24px) saturate(1.4)',
-        WebkitBackdropFilter: 'blur(24px) saturate(1.4)',
-        boxShadow: 'inset 0 -1px 0 0 rgba(255,255,255,0.06)',
-      }}
-    >
-      <div className="max-w-7xl mx-auto px-4 lg:px-6 pt-3 pb-2 flex items-center justify-between gap-3">
-        <div className="vs-brand min-w-0 flex items-center gap-2.5">
-          <StrataSizerMark className="w-8 h-8 sm:w-9 sm:h-9" />
+    <header ref={headerRef} className="vs-app-header sticky top-0 z-40 no-print">
+      <div className="vs-app-header-row w-full px-5 lg:px-8 flex items-center justify-between gap-4">
+        <div className="vs-brand min-w-0 flex items-center gap-3">
+          <StrataSizerMark className="w-10 h-10 sm:w-11 sm:h-11 shrink-0" />
           <h1 className="font-display text-xl sm:text-2xl font-bold tracking-tight leading-none">
             <span className="text-ink">Strata</span>
             <span className="text-sea">Sizer</span>
           </h1>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="vs-header-actions flex items-center gap-2.5 shrink-0">
+          <ThemeToggle />
           {workspace === 'client' && onReplayTour && (
             <button
               type="button"
               onClick={onReplayTour}
-              className="vs-btn-ghost hidden md:inline-flex"
+              className="vs-btn-ghost vs-header-btn vs-header-btn-icon hidden md:inline-flex"
               title="Replay onboarding tour"
             >
-              <Sparkles className="w-4 h-4 text-sea" />
+              <Sparkles className="w-5 h-5 text-sea" />
             </button>
           )}
           <button
             type="button"
             onClick={onReset}
-            className="vs-btn-ghost"
+            className="vs-btn-ghost vs-header-btn"
             title="Reset current workspace"
           >
-            <RefreshCw className="w-3.5 h-3.5" />
+            <RefreshCw className="w-4 h-4" />
             <span className="hidden sm:inline">Reset</span>
           </button>
           <button
             type="button"
             onClick={onLogout}
-            className="vs-btn-ghost border-danger/35 text-danger hover:bg-danger/10"
+            className="vs-btn-ghost vs-header-btn border-danger/35 text-danger hover:bg-danger/10"
             title="Sign out"
           >
-            <LogOut className="w-3.5 h-3.5" />
+            <LogOut className="w-4 h-4" />
             <span className="hidden sm:inline">Logout</span>
           </button>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 lg:px-6 pb-3">
+      <div className="w-full px-5 lg:px-8 pb-3">
         <div ref={dockRef} className="vs-nav-dock">
           <div className="vs-nav-dock-left">
             <WorkspaceSwitch workspace={workspace} onWorkspaceChange={onWorkspaceChange} />

@@ -7,9 +7,7 @@ import Navbar from '../Navbar';
 import HeroSection from './HeroSection';
 import CinematicTextSection from './CinematicTextSection';
 import MetricsSection from './MetricsSection';
-import TechnologySection from './TechnologySection';
 import ArchitectureSection from './ArchitectureSection';
-import FooterSection from './FooterSection';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -121,11 +119,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <HeroSection onEntranceComplete={() => setEntranceComplete(true)} />
         <CinematicTextSection />
         <MetricsSection />
-        <TechnologySection />
         <ArchitectureSection />
       </main>
-
-      <FooterSection />
     </div>
   );
 };

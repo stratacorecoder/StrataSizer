@@ -98,7 +98,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="group flex items-center gap-2.5 sm:gap-3 select-none cursor-pointer"
           aria-label="StrataSizer home"
         >
-          <StrataSizerMark className="w-8 h-8 sm:w-9 sm:h-9 drop-shadow-[0_0_18px_rgba(240,124,35,0.4)]" />
+          <StrataSizerMark
+            forceMode="dark"
+            className="w-8 h-8 sm:w-9 sm:h-9 drop-shadow-[0_0_18px_rgba(240,124,35,0.4)]"
+          />
           <span
             className="leading-none tracking-[-0.03em]"
             style={{ fontFamily: 'Outfit, "Space Mono", sans-serif' }}

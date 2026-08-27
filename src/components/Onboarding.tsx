@@ -128,9 +128,9 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
 
       <div
         ref={panelRef}
-        className="relative w-full max-w-3xl max-h-[min(920px,100dvh)] overflow-y-auto rounded-t-md sm:rounded-md border border-line shadow-2xl"
+        className="relative w-full max-w-3xl max-h-[min(920px,100dvh)] overflow-y-auto rounded-t-md sm:rounded-md border border-white/15 shadow-2xl"
         style={{
-          background: 'linear-gradient(165deg, #16120e 0%, #0c0c0c 45%, #14100c 100%)',
+          background: 'linear-gradient(165deg, #1a1612 0%, #121212 45%, #16120e 100%)',
         }}
       >
         <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-sea-deep via-sea to-sea-bright" />
@@ -140,17 +140,17 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
             <StrataSizerMark className="w-8 h-8" />
             <div>
               <p className="font-display text-sm font-bold leading-none">
-                <span className="text-ink">Strata</span>
+                <span className="text-white">Strata</span>
                 <span className="text-sea">Sizer</span>
               </p>
-              <p className="text-[10px] uppercase tracking-[0.14em] text-ink-soft mt-1">Quick tour</p>
+              <p className="text-[10px] uppercase tracking-[0.14em] text-stone-400 mt-1">Quick tour</p>
             </div>
           </div>
 
           <button
             type="button"
             onClick={() => finish(false)}
-            className="vs-btn-ghost !px-3 !py-2 text-xs"
+            className="inline-flex items-center gap-1.5 rounded-md border border-white/25 bg-white/5 px-3 py-2 text-xs font-semibold text-white hover:bg-white/10"
             aria-label="Skip onboarding"
           >
             <X className="w-3.5 h-3.5" />
@@ -159,16 +159,16 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
         </div>
 
         <div ref={artRef} className="px-5 sm:px-6 pt-2">
-          <Illustration className="w-full h-auto rounded-md border border-line/60" />
+          <Illustration className="w-full h-auto rounded-md border border-white/15" />
         </div>
 
         <div className="px-5 sm:px-6 pt-5 pb-6 space-y-4">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-sea mb-2">{slide.kicker}</p>
-            <h2 id="onboarding-title" className="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+            <h2 id="onboarding-title" className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
               {slide.title}
             </h2>
-            <p className="text-sm text-ink-soft mt-2 leading-relaxed max-w-xl">{slide.body}</p>
+            <p className="text-sm sm:text-base text-stone-300 mt-2 leading-relaxed max-w-xl">{slide.body}</p>
           </div>
 
           <div className="flex items-center gap-1.5" aria-label={`Slide ${index + 1} of ${SLIDES.length}`}>
@@ -178,19 +178,19 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
                 type="button"
                 onClick={() => setIndex(i)}
                 className={`h-1.5 rounded-md transition-all ${
-                  i === index ? 'w-8 bg-sea' : 'w-2.5 bg-white/15 hover:bg-white/25'
+                  i === index ? 'w-8 bg-sea' : 'w-2.5 bg-white/25 hover:bg-white/40'
                 }`}
                 aria-label={`Go to slide ${i + 1}`}
               />
             ))}
           </div>
 
-          <label className="flex items-center gap-2 text-xs text-ink-soft cursor-pointer select-none">
+          <label className="flex items-center gap-2 text-sm text-stone-300 cursor-pointer select-none">
             <input
               type="checkbox"
               checked={dontShowAgain}
               onChange={(e) => setDontShowAgain(e.target.checked)}
-              className="rounded border-line accent-[#f07c23]"
+              className="rounded border-white/30 accent-[#f07c23]"
             />
             Don&apos;t show this tour again
           </label>
@@ -200,14 +200,18 @@ export const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
               type="button"
               onClick={goBack}
               disabled={index === 0}
-              className="vs-btn-ghost !px-4 !py-2.5 text-xs disabled:opacity-30 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-1 rounded-md border border-white/25 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white hover:bg-white/10 disabled:opacity-35 disabled:cursor-not-allowed"
             >
               <ChevronLeft className="w-4 h-4" />
               Back
             </button>
 
             <div className="flex items-center gap-2">
-              <button type="button" onClick={() => finish(true)} className="text-xs text-ink-soft hover:text-sea underline-offset-2 hover:underline px-2">
+              <button
+                type="button"
+                onClick={() => finish(true)}
+                className="text-sm text-stone-400 hover:text-sea underline-offset-2 hover:underline px-2"
+              >
                 Never show again
               </button>
               <button type="button" onClick={goNext} className="vs-btn-primary">

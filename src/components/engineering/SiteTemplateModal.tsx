@@ -132,7 +132,7 @@ export const SiteTemplateModal: React.FC<Props> = ({ onApply, onDismiss }) => {
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      const active = rootRef.current?.querySelector('.eng-starter-choice.vs-choice-active');
+      const active = rootRef.current?.querySelector('.eng-starter-choice.is-active');
       if (!active) return;
       gsap.fromTo(active, { scale: 0.98 }, { scale: 1, duration: 0.28, ease: 'back.out(1.4)' });
     },
@@ -183,22 +183,22 @@ export const SiteTemplateModal: React.FC<Props> = ({ onApply, onDismiss }) => {
       <div
         ref={panelRef}
         tabIndex={-1}
-        className="relative w-full max-w-3xl max-h-[min(920px,100dvh)] overflow-y-auto rounded-t-md sm:rounded-md border border-line shadow-2xl outline-none"
+        className="eng-starter-modal relative w-full max-w-3xl max-h-[min(920px,100dvh)] overflow-y-auto rounded-t-md sm:rounded-md border border-white/10 shadow-2xl outline-none"
         style={{
-          background: 'linear-gradient(165deg, #16120e 0%, #0c0c0c 45%, #14100c 100%)',
+          background: 'linear-gradient(165deg, #1a1612 0%, #101010 45%, #16120e 100%)',
         }}
       >
         <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-sea-deep via-sea to-sea-bright" />
 
-        <div className="flex items-start justify-between gap-3 px-5 sm:px-6 pt-5 pb-3">
-          <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-sea mb-1.5">
+        <div className="flex items-start justify-between gap-4 px-5 sm:px-6 pt-6 pb-3">
+          <div className="min-w-0">
+            <p className="text-sm font-bold uppercase tracking-[0.14em] text-sea mb-2">
               Site Sizing
             </p>
-            <h2 id="eng-starter-title" className="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">
+            <h2 id="eng-starter-title" className="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
               How do you want to start?
             </h2>
-            <p className="text-sm text-ink-soft mt-2 leading-relaxed max-w-xl">
+            <p className="text-base sm:text-lg text-stone-300 mt-3 leading-relaxed max-w-xl">
               Load a Philippine market template, or enter the site by hand. You can change every
               number later.
             </p>
@@ -206,25 +206,25 @@ export const SiteTemplateModal: React.FC<Props> = ({ onApply, onDismiss }) => {
           <button
             type="button"
             onClick={() => finish(onDismiss)}
-            className="vs-btn-ghost !px-3 !py-2 text-xs shrink-0 min-h-11 min-w-11"
+            className="inline-flex items-center justify-center rounded-md border border-white/20 bg-white/5 text-white hover:bg-white/10 shrink-0 min-h-11 min-w-11"
             aria-label="Close starting point"
             disabled={exiting}
           >
-            <X className="w-4 h-4" />
+            <X className="w-5 h-5" />
           </button>
         </div>
 
         <div className="px-5 sm:px-6 pb-2">
-          <div className="vs-segment max-w-md" role="tablist" aria-label="Starting point">
+          <div className="vs-segment max-w-lg" role="tablist" aria-label="Starting point">
             <button
               type="button"
               role="tab"
               aria-selected={tab === 'template'}
-              className={`vs-segment-btn min-h-11 ${tab === 'template' ? 'vs-segment-btn-active' : ''}`}
+              className={`vs-segment-btn min-h-12 text-base ${tab === 'template' ? 'vs-segment-btn-active' : ''}`}
               onClick={() => setTab('template')}
             >
-              <span className="inline-flex items-center justify-center gap-1.5">
-                <LayoutTemplate className="w-3.5 h-3.5" />
+              <span className="inline-flex items-center justify-center gap-2">
+                <LayoutTemplate className="w-5 h-5" />
                 Use a template
               </span>
             </button>
@@ -232,11 +232,11 @@ export const SiteTemplateModal: React.FC<Props> = ({ onApply, onDismiss }) => {
               type="button"
               role="tab"
               aria-selected={tab === 'manual'}
-              className={`vs-segment-btn min-h-11 ${tab === 'manual' ? 'vs-segment-btn-active' : ''}`}
+              className={`vs-segment-btn min-h-12 text-base ${tab === 'manual' ? 'vs-segment-btn-active' : ''}`}
               onClick={() => setTab('manual')}
             >
-              <span className="inline-flex items-center justify-center gap-1.5">
-                <PenLine className="w-3.5 h-3.5" />
+              <span className="inline-flex items-center justify-center gap-2">
+                <PenLine className="w-5 h-5" />
                 Enter manually
               </span>
             </button>
@@ -246,7 +246,7 @@ export const SiteTemplateModal: React.FC<Props> = ({ onApply, onDismiss }) => {
         <div ref={bodyRef}>
           {tab === 'template' ? (
             <div className="px-5 sm:px-6 pt-3 pb-6 space-y-4">
-              <div className="vs-choice-grid">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {ENGINEERING_SITE_TEMPLATES.map((tpl) => {
                   const Icon = ICONS[tpl.id];
                   const active = selectedId === tpl.id;
@@ -255,19 +255,21 @@ export const SiteTemplateModal: React.FC<Props> = ({ onApply, onDismiss }) => {
                       key={tpl.id}
                       type="button"
                       onClick={() => setSelectedId(tpl.id)}
-                      className={`vs-choice eng-starter-choice min-h-11 ${active ? 'vs-choice-active' : ''}`}
+                      className={`eng-starter-card eng-starter-choice min-h-[6.5rem] ${active ? 'is-active' : ''}`}
                       aria-pressed={active}
                     >
-                      <div className="flex items-start gap-2.5">
-                        <Icon
-                          className={`w-4 h-4 mt-0.5 shrink-0 ${active ? 'text-white' : 'text-ink-soft'}`}
-                        />
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <span className="text-xs font-semibold">{tpl.name}</span>
-                            {active && <Check className="w-3 h-3 shrink-0" />}
+                      <div className="flex items-start gap-3">
+                        <span className={`eng-starter-card-icon ${active ? 'is-active' : ''}`}>
+                          <Icon className="w-5 h-5" />
+                        </span>
+                        <div className="min-w-0 text-left">
+                          <div className="flex items-center gap-2">
+                            <span className="text-base font-semibold leading-snug">
+                              {tpl.name}
+                            </span>
+                            {active && <Check className="w-5 h-5 shrink-0" />}
                           </div>
-                          <p className="vs-choice-desc text-[10px] text-ink-soft leading-snug mt-1 line-clamp-2">
+                          <p className="eng-starter-card-desc text-sm leading-relaxed mt-1.5 line-clamp-2">
                             {tpl.description}
                           </p>
                         </div>
@@ -277,14 +279,14 @@ export const SiteTemplateModal: React.FC<Props> = ({ onApply, onDismiss }) => {
                 })}
               </div>
 
-              <div className="rounded-xl border border-line bg-white/[0.03] px-4 py-3.5 space-y-2">
-                <p className="text-[13px] font-semibold text-ink">{selected.name}</p>
-                <p className="text-[12px] text-ink-soft leading-relaxed">{selected.description}</p>
-                <p className="text-[11px] text-ink-soft">
+              <div className="eng-starter-detail rounded-xl px-4 py-4 space-y-2">
+                <p className="text-lg font-semibold text-white">{selected.name}</p>
+                <p className="text-base text-stone-300 leading-relaxed">{selected.description}</p>
+                <p className="text-sm sm:text-base text-stone-400">
                   {selected.locationHint} · {selected.serviceCapacityKva} kVA ·{' '}
                   {selected.chargers.map(chargerLabel).join(', ')}
                 </p>
-                <p className="text-[11px] text-ink-soft/90 leading-relaxed">{selected.sourceNote}</p>
+                <p className="text-sm text-stone-400 leading-relaxed">{selected.sourceNote}</p>
               </div>
 
               <div className="flex justify-end">
@@ -300,9 +302,9 @@ export const SiteTemplateModal: React.FC<Props> = ({ onApply, onDismiss }) => {
             </div>
           ) : (
             <div className="px-5 sm:px-6 pt-3 pb-6 space-y-4">
-              <div className="rounded-xl border border-line bg-white/[0.03] px-4 py-4 space-y-2">
-                <p className="text-[13px] font-semibold text-ink">Blank engineering study</p>
-                <p className="text-sm text-ink-soft leading-relaxed">
+              <div className="eng-starter-detail rounded-xl px-4 py-4 space-y-2">
+                <p className="text-lg font-semibold text-white">Blank engineering study</p>
+                <p className="text-base text-stone-300 leading-relaxed">
                   Starts at 300 kVA, three-phase, with one 30 kW DC charger. Enter the nameplate,
                   building loads, and charger counts yourself.
                 </p>

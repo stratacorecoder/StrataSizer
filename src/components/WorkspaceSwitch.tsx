@@ -95,7 +95,7 @@ export const WorkspaceSwitch: React.FC<Props> = ({ workspace, onWorkspaceChange 
   return (
     <div
       ref={trackRef}
-      className="vs-workspace-switch relative inline-flex w-full sm:w-auto items-stretch gap-0.5 p-1 rounded-2xl"
+      className="vs-workspace-switch relative inline-flex w-full sm:w-auto items-stretch gap-0.5 p-1.5 rounded-2xl"
       role="tablist"
       aria-label="Workspace"
     >
@@ -115,7 +115,7 @@ export const WorkspaceSwitch: React.FC<Props> = ({ workspace, onWorkspaceChange 
             }}
             type="button"
             role="tab"
-            className={`vs-workspace-btn relative z-10 flex-1 sm:flex-none px-4 sm:px-5 py-2 sm:py-2.5 rounded-xl text-[13px] sm:text-sm font-semibold leading-snug transition-colors duration-300 ${
+            className={`vs-workspace-btn relative z-10 flex-1 sm:flex-none px-5 sm:px-6 py-2 rounded-xl text-sm font-semibold leading-none transition-colors duration-300 ${
               active ? 'text-ink' : 'text-ink-soft hover:text-ink'
             }`}
             onClick={() => onWorkspaceChange(opt.id)}
@@ -124,7 +124,7 @@ export const WorkspaceSwitch: React.FC<Props> = ({ workspace, onWorkspaceChange 
             <span className="flex flex-col items-center gap-0.5 leading-tight">
               <span>{opt.title}</span>
               <span
-                className={`text-[10px] font-normal ${
+                className={`text-[11px] font-normal ${
                   active ? 'text-ink-soft' : 'text-ink-soft/80'
                 }`}
               >

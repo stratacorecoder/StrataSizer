@@ -21,7 +21,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({
   }, []);
 
   return (
-    <div className="landing-shell min-h-[100dvh] w-full flex flex-col overflow-x-hidden selection:bg-sea selection:text-sand bg-background">
+    <div className="landing-shell min-h-[100dvh] w-full flex flex-col overflow-x-hidden selection:bg-sea selection:text-sand bg-black text-white">
       <Navbar
         entranceComplete={entranceComplete}
         activePage="pricing"

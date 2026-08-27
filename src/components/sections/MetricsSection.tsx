@@ -2,19 +2,19 @@ import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { LANDING_MEDIA } from '../../constants/landingMedia';
+import metricsBg from '@/assets/bg/stratasizer_bg.png';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const METRICS_DATA = [
   { value: '60 mo', label: 'Recovery Horizon' },
   { value: '1', label: 'Unified Money Model' },
-  { value: '8', label: 'Site Use-Case Presets' },
+  { value: '8', label: 'Site Use Case Presets' },
 ];
 
 export const MetricsSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const bgRef = useRef<HTMLImageElement | null>(null);
 
   useGSAP(
     () => {
@@ -59,13 +59,13 @@ export const MetricsSection: React.FC = () => {
         },
       });
 
-      if (videoRef.current) {
+      if (bgRef.current) {
         gsap.fromTo(
-          videoRef.current,
-          { scale: 1.15, yPercent: -4 },
+          bgRef.current,
+          { scale: 1.12, yPercent: -3 },
           {
             scale: 1,
-            yPercent: 4,
+            yPercent: 3,
             ease: 'none',
             scrollTrigger: {
               trigger: section,
@@ -86,22 +86,20 @@ export const MetricsSection: React.FC = () => {
       ref={sectionRef}
       className="relative w-full min-h-screen overflow-hidden bg-black flex items-center justify-center select-none"
     >
-      <video
-        ref={videoRef}
-        src={LANDING_MEDIA.metrics}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="auto"
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0 opacity-45 will-change-transform"
+      <img
+        ref={bgRef}
+        src={metricsBg}
+        alt=""
+        aria-hidden
+        draggable={false}
+        className="absolute inset-0 w-full h-full object-cover pointer-events-none z-0 will-change-transform"
       />
-      <div className="absolute inset-0 bg-black/55 pointer-events-none z-10" />
+      <div className="absolute inset-0 bg-black/45 pointer-events-none z-10" />
       <div
         className="absolute inset-0 pointer-events-none z-10"
         style={{
           background:
-            'radial-gradient(ellipse 70% 50% at 50% 40%, rgba(240,124,35,0.1), transparent 60%)',
+            'radial-gradient(ellipse 70% 50% at 50% 40%, rgba(240,124,35,0.12), transparent 60%)',
         }}
       />
 

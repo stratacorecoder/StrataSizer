@@ -133,7 +133,7 @@ function PricingCard({ plan, billing, onGetStarted }: PricingCardProps) {
         )}
 
         <FadeUp delay={0}>
-          <div className="text-[11px] uppercase tracking-[0.2em] text-foreground/60">
+          <div className="text-[11px] uppercase tracking-[0.2em] text-white/70">
             {plan.name}
           </div>
         </FadeUp>
@@ -141,16 +141,16 @@ function PricingCard({ plan, billing, onGetStarted }: PricingCardProps) {
 
         <FadeUp delay={0.1}>
           <div className="mt-10 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-            <span className="text-[2.75rem] leading-none font-normal tracking-tight text-foreground whitespace-nowrap">
+            <span className="text-[2.75rem] leading-none font-normal tracking-tight text-white whitespace-nowrap">
               ₱<PriceSwap value={plan.price} billing={billing} />
             </span>
             {plan.originalPrice ? (
-              <span className="text-lg text-foreground/40 line-through decoration-foreground/40 whitespace-nowrap">
+              <span className="text-lg text-white/40 line-through decoration-white/40 whitespace-nowrap">
                 ₱<PriceSwap value={plan.originalPrice} billing={billing} />
               </span>
             ) : null}
             {plan.price !== '0' && (
-              <span className="text-sm text-foreground/45">/ mo</span>
+              <span className="text-sm text-white/50">/ mo</span>
             )}
           </div>
           {plan.price !== '0' && (
@@ -162,7 +162,7 @@ function PricingCard({ plan, billing, onGetStarted }: PricingCardProps) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.28, ease: EASE }}
-                  className="absolute inset-0 text-[11px] text-foreground/35"
+                  className="absolute inset-0 text-[11px] text-white/50"
                 >
                   {billing === 'annual'
                     ? 'Effective monthly · billed yearly'
@@ -182,7 +182,7 @@ function PricingCard({ plan, billing, onGetStarted }: PricingCardProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.32, ease: EASE }}
-                className="text-sm leading-relaxed text-foreground/60"
+                className="text-sm leading-relaxed text-white/75"
               >
                 {plan.description}
               </motion.p>
@@ -197,7 +197,11 @@ function PricingCard({ plan, billing, onGetStarted }: PricingCardProps) {
                 Get Started
               </PrimaryButton>
             ) : (
-              <SecondaryButton size="sm" onClick={onGetStarted}>
+              <SecondaryButton
+                size="sm"
+                onClick={onGetStarted}
+                className="bg-white/10 hover:bg-white/16 border-white/15 text-white"
+              >
                 Get Started
               </SecondaryButton>
             )}
@@ -212,21 +216,21 @@ function PricingCard({ plan, billing, onGetStarted }: PricingCardProps) {
                 className={cn(
                   'flex items-center gap-3 py-4 text-sm',
                   i !== 0 && 'border-t border-white/10',
-                  f.included ? 'text-foreground/85' : 'text-foreground/40'
+                  f.included ? 'text-white' : 'text-white/45'
                 )}
               >
                 <span
                   className={cn(
                     'flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full border',
                     f.included
-                      ? 'border-white/20 bg-white/[0.06]'
+                      ? 'border-white/25 bg-white/[0.08]'
                       : 'border-white/10 bg-transparent'
                   )}
                 >
                   {f.included ? (
-                    <MIcon name="check" size={12} className="text-foreground" />
+                    <MIcon name="check" size={12} className="text-white" />
                   ) : (
-                    <MIcon name="close" size={12} className="text-foreground/50" />
+                    <MIcon name="close" size={12} className="text-white/40" />
                   )}
                 </span>
                 {f.text}
@@ -259,31 +263,31 @@ export const PricingSection: FC<PricingSectionProps> = ({
   return (
     <section
       id="pricing"
-      className="relative w-full bg-background py-12 sm:py-16 font-inter"
+      className="relative w-full bg-black py-12 sm:py-16 font-inter text-white"
     >
       <div className="mx-auto max-w-[1080px] px-4 sm:px-6">
         <div className="mb-14 flex flex-col items-start gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <FadeUp>
-              <span className="mb-6 inline-flex items-center gap-2 rounded-full bg-landing-surface border border-white/10 px-3 py-1 text-xs text-foreground/80 backdrop-blur">
-                <span className="h-1.5 w-1.5 rounded-full bg-foreground/70" />
+              <span className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/10 px-3 py-1 text-xs text-white/80 backdrop-blur">
+                <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
                 Pricing
               </span>
             </FadeUp>
             <FadeUp delay={0.1}>
-              <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] leading-[1.05] text-foreground">
+              <h2 className="text-3xl sm:text-4xl font-normal tracking-[-0.02em] leading-[1.05] text-white">
                 Clear pricing plans
                 <br className="hidden sm:block" /> that scale with you.
               </h2>
             </FadeUp>
           </div>
           <FadeUp delay={0.2} className="flex flex-col items-start gap-4 lg:items-end">
-            <p className="max-w-sm text-sm sm:text-base text-foreground/60 lg:text-right">
+            <p className="max-w-sm text-sm sm:text-base text-white/70 lg:text-right">
               Monthly billing in PHP. Pick the plan that fits how far you want to
               go — cancel anytime.
             </p>
             <div
-              className="relative inline-flex items-center gap-1 rounded-full border border-landing-border bg-landing-surface p-1"
+              className="relative inline-flex items-center gap-1 rounded-full border border-white/15 bg-white/10 p-1"
               role="tablist"
               aria-label="Billing period"
             >
@@ -298,7 +302,7 @@ export const PricingSection: FC<PricingSectionProps> = ({
                     onClick={() => setBilling(opt.id)}
                     className={cn(
                       'relative z-10 rounded-full px-3.5 py-1.5 text-xs font-medium cursor-pointer transition-colors duration-300',
-                      active ? 'text-black' : 'text-foreground/55 hover:text-foreground'
+                      active ? 'text-black' : 'text-white/55 hover:text-white'
                     )}
                   >
                     {active && (
@@ -328,7 +332,7 @@ export const PricingSection: FC<PricingSectionProps> = ({
         </div>
 
         <FadeUp delay={0.15}>
-          <p className="mt-10 text-center text-xs text-foreground/35 max-w-xl mx-auto">
+          <p className="mt-10 text-center text-xs text-white/40 max-w-xl mx-auto">
             Enterprise portfolios, LGU rollouts, and custom tariff packs on request · VAT exclusive.
           </p>
         </FadeUp>

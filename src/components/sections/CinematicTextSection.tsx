@@ -2,20 +2,20 @@ import React, { useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { LANDING_MEDIA } from '../../constants/landingMedia';
+import aboutBg from '@/assets/bg/strasize_bg2.png';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export const CinematicTextSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const textRef = useRef<HTMLParagraphElement | null>(null);
-  const videoWrapRef = useRef<HTMLDivElement | null>(null);
+  const bgWrapRef = useRef<HTMLDivElement | null>(null);
 
   useGSAP(
     () => {
       const section = sectionRef.current;
       const text = textRef.current;
-      const videoWrap = videoWrapRef.current;
+      const bgWrap = bgWrapRef.current;
       if (!section || !text) return;
 
       gsap.set(text, {
@@ -26,7 +26,6 @@ export const CinematicTextSection: React.FC = () => {
         force3D: true,
       });
 
-      // One scrubbed timeline — enter → hold → soft exit (no conflicting tweens)
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
         scrollTrigger: {
@@ -56,9 +55,9 @@ export const CinematicTextSection: React.FC = () => {
           duration: 0.9,
         });
 
-      if (videoWrap) {
+      if (bgWrap) {
         gsap.fromTo(
-          videoWrap,
+          bgWrap,
           { yPercent: -8, scale: 1.08 },
           {
             yPercent: 8,
@@ -87,21 +86,19 @@ export const CinematicTextSection: React.FC = () => {
       className="relative w-full h-screen h-[100dvh] overflow-hidden bg-black flex items-center justify-center select-none"
     >
       <div
-        ref={videoWrapRef}
+        ref={bgWrapRef}
         className="absolute inset-[-8%] z-0 will-change-transform"
       >
-        <video
-          src={LANDING_MEDIA.cinematic}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          className="absolute inset-0 w-full h-full object-cover pointer-events-none opacity-70"
+        <img
+          src={aboutBg}
+          alt=""
+          aria-hidden
+          draggable={false}
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
         />
       </div>
 
-      <div className="absolute inset-0 bg-black/40 pointer-events-none z-[5]" />
+      <div className="absolute inset-0 bg-black/45 pointer-events-none z-[5]" />
       <div
         className="absolute inset-0 pointer-events-none z-[5]"
         style={{
@@ -127,7 +124,7 @@ export const CinematicTextSection: React.FC = () => {
           style={{ transformStyle: 'preserve-3d' }}
         >
           Model charger economics and electrical fit before you build. StrataSizer runs site
-          economics for Philippine charging projects — then sizes supply, loads, and charger mix
+          economics for Philippine charging projects. It sizes supply, loads, and charger mix
           so payback and power capacity stay on the same page.
         </p>
       </div>

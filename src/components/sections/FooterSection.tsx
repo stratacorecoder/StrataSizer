@@ -65,7 +65,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
           }`}
         >
           <div className="flex items-center gap-3 min-w-0">
-            <StrataSizerMark className={compact ? 'w-5 h-5 shrink-0' : 'w-6 h-6 shrink-0'} />
+            <StrataSizerMark forceMode="dark" className={compact ? 'w-5 h-5 shrink-0' : 'w-6 h-6 shrink-0'} />
             <div className="min-w-0">
               <p
                 className={`font-medium tracking-tight leading-none ${
@@ -111,7 +111,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
         <div className="footer-copy w-full md:w-1/2 flex flex-col justify-between p-10 sm:p-16">
           <div>
             <div className="flex items-center gap-2.5 mb-8">
-              <StrataSizerMark className="w-7 h-7" />
+              <StrataSizerMark forceMode="dark" className="w-7 h-7" />
               <span className="text-[15px] font-medium tracking-tight">
                 <span className="text-white/70">Strata</span>
                 <span className="text-sea">Sizer</span>

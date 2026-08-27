@@ -10,10 +10,10 @@ export const CHART_COLORS = {
   warnBright: '#f59e0b',
   danger: '#ef4444',
   success: '#22c55e',
-  inkSoft: '#a8a29e',
-  grid: '#2a2a2a',
-  panelBg: '#141414',
-  panelBorder: '#2a2a2a',
+  inkSoft: 'var(--chart-muted, #a8a29e)',
+  grid: 'var(--chart-grid, #2a2a2a)',
+  panelBg: 'var(--chart-panel, #141414)',
+  panelBorder: 'var(--chart-border, #2a2a2a)',
   existing: 'rgba(168, 162, 158, 0.6)',
   reserved: 'rgba(245, 158, 11, 0.7)',
   ev: '#f07c23',
@@ -31,7 +31,7 @@ export const CHART_TOOLTIP_STYLE: CSSProperties = {
 
 export const CHART_AXIS = {
   stroke: CHART_COLORS.inkSoft,
-  tick: { fontSize: 11 },
+  tick: { fontSize: 11, fill: 'var(--chart-muted, #a8a29e)' },
 };
 
 export function formatPhpKTick(val: number): string {
