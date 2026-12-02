@@ -1,4 +1,5 @@
 import React from 'react';
+import { NumericInput } from './ui/NumericInput';
 import type { ClientEstimatorInputs } from '../types/clientEstimator';
 import { FieldLabel, HelpTip, PlainExplain } from './ui/HelpTip';
 
@@ -23,11 +24,10 @@ function NumField({
   return (
     <label className="vs-field-stack">
       <FieldLabel label={label} hint={hint} />
-      <input
-        type="number"
+      <NumericInput
         step={step}
         value={Number.isFinite(value) ? value : 0}
-        onChange={(e) => onChange(Number(e.target.value))}
+        onChange={onChange}
         className="vs-input w-full font-mono tabular-nums"
       />
     </label>

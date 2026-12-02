@@ -421,11 +421,11 @@
   }
 
   .vs-choice-grid {
-    @apply grid grid-cols-2 md:grid-cols-4 gap-3;
+    @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3;
   }
 
   .vs-kpi-grid {
-    @apply grid grid-cols-2 gap-3;
+    @apply grid grid-cols-1 sm:grid-cols-2 gap-3;
   }
 
   .vs-kpi-sidebar .vs-kpi {
