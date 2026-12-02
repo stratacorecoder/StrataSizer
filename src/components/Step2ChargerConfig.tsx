@@ -170,8 +170,8 @@ export const Step2ChargerConfig: React.FC<Step2Props> = ({ inputs, onChange }) =
           return (
             <section
               key={group.name}
-              className={`vs-step-section vs-anim-item transition-all ${
-                !isActive ? 'opacity-75 hover:opacity-100' : ''
+              className={`vs-step-section transition-opacity ${
+                !isActive ? 'opacity-80 hover:opacity-100' : ''
               }`}
             >
               {/* Interactive Group Header */}

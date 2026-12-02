@@ -122,7 +122,7 @@ export const FloatingStepNav: React.FC<Props> = ({
 
   return (
     <nav ref={rootRef} className="vs-float-steps no-print" aria-label={label}>
-to resisce      <div ref={trackRef} className="vs-float-track relative flex items-center w-full gap-1 sm:gap-2">
+      <div ref={trackRef} className="vs-float-track relative flex items-center w-full gap-1 sm:gap-2">
         <div
           ref={pillRef}
           className="vs-float-pill pointer-events-none absolute top-0 left-0 z-0 rounded-full"

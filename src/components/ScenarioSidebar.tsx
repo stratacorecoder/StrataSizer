@@ -145,7 +145,7 @@ function WaterfallChart({
 function SnapMetric({ value, label }: { value: string; label: string }) {
   return (
     <div className="vs-kpi">
-      <p className="vs-kpi-value truncate">{value}</p>
+      <p className="vs-kpi-value">{value}</p>
       <p className="vs-kpi-label">{label}</p>
     </div>
   );
